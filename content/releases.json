@@ -1,0 +1,496 @@
+{
+  "fetchedAt": "2026-11-28T06:14:42.114Z",
+  "apps": {
+    "artlock": {
+      "repo": {
+        "description": "The glorious return of Android 10-style lock screen album artwork.",
+        "license": null,
+        "defaultBranch": "master",
+        "pushedAt": "2026-11-14T22:46:59Z",
+        "stars": 0
+      },
+      "releases": [
+        {
+          "tag": "1.2.0",
+          "name": "1.2.0",
+          "date": "2026-11-07T23:46:00Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/artlock/releases/tag/1.2.0",
+          "bodyHtml": "<h1>Artlock 1.2.0</h1>\n<p>A full redesign in Material 3 Expressive, smarter artwork selection, and a large round of stability fixes.</p>\n<h2>New</h2>\n<ul>\n<li><strong>Material 3 Expressive redesign.</strong> The app now uses segmented list groups, Google Sans Flex, dynamic color, and an in-content title that scrolls with the page instead of a top app bar.</li>\n<li><strong>Live wallpaper preview.</strong> The Wallpaper row shows what your lock screen is currently displaying: the playing track's art with your blur and dimming applied, or your background as-is.</li>\n<li><strong>Background preview.</strong> The Background row shows your chosen image.</li>\n<li><strong>Now Playing card.</strong> Shows the current track with spinning, scalloped album art, plus details on the artwork in use: resolution, file size, and whether it came from the music app or iTunes.</li>\n<li><strong>Option to turn off online artwork lookup.</strong> When it's off, Artlock only uses artwork from your music app and never contacts iTunes. You'll be asked to confirm, since many apps supply low-resolution art.</li>\n<li><strong>Redesigned Music Apps screen.</strong> Selected apps are grouped at the top, there's a pill-shaped search field with a clear button, and the list animates as you toggle apps.</li>\n<li><strong>Predictive back.</strong> Going back shrinks the screen into a rounded card and follows your back gesture.</li>\n<li><strong>Setup steps.</strong> Setup is laid out as numbered steps, each with a check mark once it's done.</li>\n<li><strong>Credits footer</strong> with links to the project and its authors.</li>\n</ul>\n<h2>Artwork</h2>\n<ul>\n<li><strong>iTunes is now only a fallback.</strong> Artlock uses the music app's own artwork when it's at least 600px. iTunes is queried only when that artwork is missing, too small, or a placeholder.</li>\n<li><strong>Placeholder art is detected.</strong> Generic \"no artwork\" images, such as Spotify's grey disc, are recognized and replaced. When the real cover arrives in a later notification update, it's picked up automatically.</li>\n<li><strong>Better iTunes matching.</strong> Results by the playing artist are preferred (another artist's song with the same title no longer wins), then the playing album. Album releases are preferred over singles and EPs.</li>\n<li>Artwork from the music app's media session is preferred over the smaller notification icon.</li>\n</ul>\n<h2>Fixes</h2>\n<ul>\n<li>Fixed a crash when a track change interrupted the wallpaper crossfade.</li>\n<li>The Wallpaper setup step now checks what your lock screen is actually showing. Before, it stayed checked if Artlock was only your home screen wallpaper.</li>\n<li>The \"Nothing showing up?\" hint no longer appears when you back out of the wallpaper picker without changing anything.</li>\n<li>The lock screen no longer keeps showing the last album art when music stops while the screen is off.</li>\n<li>The default background is no longer saved over a new track if you pause and quickly resume or skip.</li>\n<li>Pausing or dismissing a different music app no longer resets the wallpaper of the app that's playing.</li>\n<li>Tracks with non-Latin titles (Cyrillic, Japanese, etc.) no longer share artwork files, and very long titles no longer fail to save. The artwork cache is capped at 40 files.</li>\n<li>Network errors are no longer remembered as \"no artwork found\", so the lookup is retried.</li>\n<li>Blur on Android 9–11 keeps the correct aspect ratio and is much cheaper to render.</li>\n<li>The Dimming and Blur sliders no longer jump while you drag them.</li>\n<li>Picking a new background only removes the old one after the new image has been copied, and shows an error if the copy fails.</li>\n<li>Toggling an app on the Music Apps screen before your saved selection finished loading could reset the list. This no longer happens.</li>\n<li>English is now the default language. Portuguese and Russian translations were updated and fixed.</li>\n</ul>\n<h2>Under the hood</h2>\n<ul>\n<li>Target SDK 37. Upgraded to Gradle 9.8, AGP 9.5, Kotlin 2.4, Retrofit 3, and OkHttp 5, plus the latest AndroidX libraries.</li>\n<li>Removed unused dependencies (ExoPlayer, AppCompat, Material Components, ConstraintLayout) and dead code, for a smaller app.</li>\n<li>Release builds strip debug logging, so track titles never reach the system log.</li>\n<li>Added unit tests for iTunes title cleanup and result matching.</li>\n</ul>",
+          "assets": [
+            {
+              "name": "artlock-1.2.0-release.apk",
+              "size": 5637393,
+              "url": "https://github.com/draumaz/artlock/releases/download/1.2.0/artlock-1.2.0-release.apk",
+              "digest": "sha256:1e2a71467433e6d16870bd08e9cd1bd0ca76079d14eff52883fcbbc5612fd82c"
+            }
+          ]
+        },
+        {
+          "tag": "1.1",
+          "name": "1.1",
+          "date": "2026-08-03T05:54:21Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/artlock/releases/tag/1.1",
+          "bodyHtml": "<ul>\n<li>Expand appearance settings by default</li>\n<li>Dramatically shrink .apk size (~50MB -&gt; ~5MB)</li>\n</ul>",
+          "assets": [
+            {
+              "name": "artlock-1.1-release.apk",
+              "size": 5431519,
+              "url": "https://github.com/draumaz/artlock/releases/download/1.1/artlock-1.1-release.apk",
+              "digest": "sha256:9ab8d9638ab3e09e2c1cc82cdac60c19fe85421a4ead8e463442f951f31516e1"
+            }
+          ]
+        },
+        {
+          "tag": "1.0",
+          "name": "1.0",
+          "date": "2026-08-03T05:17:49Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/artlock/releases/tag/1.0",
+          "bodyHtml": "<p>Initial release, full functionality implemented with blur and dim filters</p>\n<p><strong>Full Changelog</strong>: <a href=\"https://github.com/draumaz/artlock/commits/1.0\">https://github.com/draumaz/artlock/commits/1.0</a></p>",
+          "assets": [
+            {
+              "name": "artlock-1.0-release.apk",
+              "size": 55988443,
+              "url": "https://github.com/draumaz/artlock/releases/download/1.0/artlock-1.0-release.apk",
+              "digest": "sha256:547a0bd0204c15bb763b5e800e87fe5c57ae27c7ef4fba33c7c28d271d0000b9"
+            }
+          ]
+        }
+      ]
+    },
+    "flick": {
+      "repo": {
+        "description": "PW3+ wrist/hand gestures backported to PW2 (possibly PW1 as well)",
+        "license": null,
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-28T06:04:37Z",
+        "stars": 0
+      },
+      "releases": []
+    },
+    "jaffamod": {
+      "repo": {
+        "description": "Open source commit of our jaffa mod.",
+        "license": null,
+        "defaultBranch": "master",
+        "pushedAt": "2026-10-29T23:13:46Z",
+        "stars": 0
+      },
+      "releases": []
+    },
+    "lull": {
+      "repo": {
+        "description": "A cozy little terminal radio for Monstercat Silk's 24/7 livestreams.",
+        "license": "GPL-3.0",
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-25T04:18:57Z",
+        "stars": 0
+      },
+      "releases": []
+    },
+    "hidenav": {
+      "repo": {
+        "description": "HideNav hides the gesture navigation pill on Pixel phones without root using Shizuku.",
+        "license": "GPL-3.0",
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-23T12:30:41Z",
+        "stars": 2
+      },
+      "releases": [
+        {
+          "tag": "1.0.2",
+          "name": "1.0.2",
+          "date": "2026-11-23T12:30:41Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/hidenav/releases/tag/1.0.2",
+          "bodyHtml": "<h1>HideNav v1.0.2</h1>\n<p>This release focuses on <strong>reliability</strong> and <strong>gesture smoothness</strong> since v1.0.1—keeping HideNav alive in the background, fixing Circle to Search breakage after duplicate Shizuku daemons, and removing unnecessary screen captures on swipe gestures.</p>\n<h2>What's Changed</h2>\n<h3>Reliability &amp; Background Survival</h3>\n<ul>\n<li><strong>Special-use foreground service (<code>KeepAliveService</code>)</strong>: Keeps HideNav's process at perceptible priority even when the overlay is hidden (lock screen, screen off, or apps that hide non-system overlays). No notification permission prompt is needed on Android 13+.</li>\n<li><strong>Automatic battery / background exemption</strong>: Through Shizuku, HideNav now automatically whitelists itself from Doze / App Standby (<code>deviceidle whitelist</code>) and allows <code>RUN_ANY_IN_BACKGROUND</code> / <code>RUN_IN_BACKGROUND</code> so Adaptive Battery stops demoting and killing it.</li>\n<li><strong>Hardened app respawn watchdog</strong>: If Android still kills HideNav, the shell service now restarts it via <code>am start-foreground-service</code> (falling back to <code>content call</code>) and retries with exponential backoff if the app doesn't re-attach within 10 seconds.</li>\n<li><strong>Shell-side fallback for \"Show outside apps\"</strong>: If the app process is temporarily gone while \"Show outside apps\" is enabled, the shell service continues toggling the pill directly on task and keyguard changes so the pill never gets stuck in the wrong state.</li>\n</ul>\n<h3>Bug Fixes</h3>\n<ul>\n<li><strong>Fixed Circle to Search stopping after duplicate Shizuku daemons</strong>: Starting a new shell daemon now terminates stale copies of itself (seen with Nightzuku after an OTA), dropping orphaned <code>DISABLE_HOME</code> records that prevented Launcher from accepting replayed long presses.</li>\n<li><strong>Fixed touch zone getting stuck untouchable</strong>: Re-syncs <code>FLAG_NOT_TOUCHABLE</code> when re-showing the overlay in case a tap pass-through was interrupted mid-flight.</li>\n<li><strong>Fixed stale pill-cover flash</strong>: Cancels in-flight async colour samples when returning to the home screen before the cover animation starts.</li>\n<li><strong>Guarded shell helper commands</strong>: Added a 5-second timeout and proper stream cleanup in <code>HideNavUserService</code> so a stalled shell command can't block the service handler thread.</li>\n<li><strong>Fixed edge-to-edge scrolling in HideNav's own UI</strong>: Disabled the system navigation bar contrast scrim and moved system-bar inset padding inside the scroll container so content scrolls cleanly behind the navigation bar.</li>\n</ul>\n<h3>Performance</h3>\n<ul>\n<li><strong>Smoother home &amp; back swipes</strong>: Deferred screen luminance sampling by 20 ms from <code>ACTION_DOWN</code> and cancelled it as soon as a touch becomes a swipe, avoiding an extra SurfaceFlinger capture pass at the start of every gesture animation.</li>\n<li><strong>Lower overhead in the shell service</strong>: Cached reflected framework methods across task/keyguard events and display captures, avoided per-pixel boxing when averaging luminance, and disabled offscreen layer allocation when fading the pill copy.</li>\n</ul>\n<p><strong>Full Changelog</strong>: <a class=\"commit-link\" href=\"https://github.com/draumaz/hidenav/compare/v1.0.1...v1.0.2\"><tt>v1.0.1...v1.0.2</tt></a></p>",
+          "assets": [
+            {
+              "name": "hidenav-1.0.2-release.apk",
+              "size": 1834780,
+              "url": "https://github.com/draumaz/hidenav/releases/download/1.0.2/hidenav-1.0.2-release.apk",
+              "digest": "sha256:d46c2046afc2df292e19536c079147acfd3adb3344fc3a13a69eff7d1b694909"
+            }
+          ]
+        },
+        {
+          "tag": "1.0.1",
+          "name": "1.0.1",
+          "date": "2026-11-09T03:26:31Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/hidenav/releases/tag/1.0.1",
+          "bodyHtml": "<h2>What's new</h2>\n<h3>Show on home and lock screen</h3>\n<p align=\"center\">\n  <gh:secured-asset-reference resource_type=\"UserAsset\" resource_id=\"699248973\"></gh:secured-asset-reference></p><details open=\"\" class=\"details-reset border rounded-2\">\n  <summary class=\"tmp-px-3 py-2\">\n    <svg aria-hidden=\"true\" data-component=\"Octicon\" height=\"16\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" data-view-component=\"true\" class=\"octicon octicon-device-camera-video\">\n    <path d=\"M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z\"></path>\n</svg>\n    <span class=\"m-1\">show-outside-apps.mp4</span>\n    <span class=\"dropdown-caret\"></span>\n  </summary>\n\n  <video src=\"https://github.com/user-attachments/assets/6249b4ad-bfaa-4ced-8d5f-c9145e1d5f33\" data-canonical-src=\"https://github.com/user-attachments/assets/6249b4ad-bfaa-4ced-8d5f-c9145e1d5f33\" controls=\"controls\" muted=\"muted\" class=\"d-block rounded-bottom-2 border-top width-fit\" style=\"max-height:640px; min-height: 200px\">\n\n  </video>\n</details>\n\n<p></p>\n<p>A new <strong>Show outside apps</strong> setting keeps the pill visible on the home screen, in Recents and on the lock screen, and hides it once an app opens. On the home screen, the launcher handles long presses itself as usual.</p>\n<h3>No more pill flash during Circle to Search</h3>\n<p align=\"center\">\n  <gh:secured-asset-reference resource_type=\"UserAsset\" resource_id=\"699248969\"></gh:secured-asset-reference></p><details open=\"\" class=\"details-reset border rounded-2\">\n  <summary class=\"tmp-px-3 py-2\">\n    <svg aria-hidden=\"true\" data-component=\"Octicon\" height=\"16\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" data-view-component=\"true\" class=\"octicon octicon-device-camera-video\">\n    <path d=\"M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z\"></path>\n</svg>\n    <span class=\"m-1\">circle-to-search-dark.mp4</span>\n    <span class=\"dropdown-caret\"></span>\n  </summary>\n\n  <video src=\"https://github.com/user-attachments/assets/0204bddb-3c19-4fd6-bfe4-6e88470ef9e8\" data-canonical-src=\"https://github.com/user-attachments/assets/0204bddb-3c19-4fd6-bfe4-6e88470ef9e8\" controls=\"controls\" muted=\"muted\" class=\"d-block rounded-bottom-2 border-top width-fit\" style=\"max-height:640px; min-height: 200px\">\n\n  </video>\n</details>\n\n  <details open=\"\" class=\"details-reset border rounded-2\">\n  <summary class=\"tmp-px-3 py-2\">\n    <svg aria-hidden=\"true\" data-component=\"Octicon\" height=\"16\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" data-view-component=\"true\" class=\"octicon octicon-device-camera-video\">\n    <path d=\"M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z\"></path>\n</svg>\n    <span class=\"m-1\">circle-to-search-light.mp4</span>\n    <span class=\"dropdown-caret\"></span>\n  </summary>\n\n  <video src=\"https://private-user-images.githubusercontent.com/77967471/699248961-d6fd30da-f706-42e1-8304-aea14f151b8a.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTU4NDY3ODMsIm5iZiI6MTc5NTg0NjQ4MywicGF0aCI6Ii83Nzk2NzQ3MS82OTkyNDg5NjEtZDZmZDMwZGEtZjcwNi00MmUxLTgzMDQtYWVhMTRmMTUxYjhhLm1wND9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjExMjglMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMTI4VDA2MTQ0M1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWJjYjZmNDMwOGQ2MTE4ZThkNjIxZDFjNzcxMDcyOWEwYzhhMDJiOWYzMGJkYThlYTUwYzM0ZmM4ZTE3NWI4MTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRm1wNCJ9.UV4MOGBe2IsEWRYe75KyhkSR-b4T9x6iU9HWZbGrb-c\" data-canonical-src=\"https://private-user-images.githubusercontent.com/77967471/699248961-d6fd30da-f706-42e1-8304-aea14f151b8a.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTU4NDY3ODMsIm5iZiI6MTc5NTg0NjQ4MywicGF0aCI6Ii83Nzk2NzQ3MS82OTkyNDg5NjEtZDZmZDMwZGEtZjcwNi00MmUxLTgzMDQtYWVhMTRmMTUxYjhhLm1wND9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjExMjglMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMTI4VDA2MTQ0M1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWJjYjZmNDMwOGQ2MTE4ZThkNjIxZDFjNzcxMDcyOWEwYzhhMDJiOWYzMGJkYThlYTUwYzM0ZmM4ZTE3NWI4MTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRm1wNCJ9.UV4MOGBe2IsEWRYe75KyhkSR-b4T9x6iU9HWZbGrb-c\" controls=\"controls\" muted=\"muted\" class=\"d-block rounded-bottom-2 border-top width-fit\" style=\"max-height:640px; min-height: 200px\">\n\n  </video>\n</details>\n\n<p></p>\n<p>Holding to start Circle to Search used to flash Launcher's pill for a moment. HideNav now fades in its own copy of the pill to cover it, then fades it out smoothly. The copy matches what's behind it: white over dark content, black over light content. Circle to Search is just as fast as before (about 640 ms on a Pixel 9).</p>\n<h3>Survives being killed while locked</h3>\n<p>On the lock screen, Android could kill HideNav to free memory. Circle to Search and \"Show outside apps\" then stayed broken until you opened the app again. Now the Shizuku service restarts HideNav in the background after you unlock. It backs off if the app keeps dying, and it never restarts an app you force-stopped.</p>\n<h3>Other changes</h3>\n<ul>\n<li>Added a Russian translation (Circle to Search uses Google's name, «Обвести и найти»)</li>\n<li>The whole settings page now scrolls as one, with the footer at the bottom</li>\n<li>The footer now credits the author and links to their GitHub profile</li>\n</ul>\n<h2>Upgrading</h2>\n<p>Install over 1.0.0 as usual. Shizuku restarts HideNav's shell service after the update, so the new behaviour works right away without re-authorizing.</p>\n<p><strong>Full changelog:</strong> <a class=\"commit-link\" href=\"https://github.com/draumaz/hidenav/compare/1.0.0...1.0.1\"><tt>1.0.0...1.0.1</tt></a></p>",
+          "assets": [
+            {
+              "name": "hidenav-1.0.1-release.apk",
+              "size": 1784580,
+              "url": "https://github.com/draumaz/hidenav/releases/download/1.0.1/hidenav-1.0.1-release.apk",
+              "digest": "sha256:8f2bfbc2d8c7c29ba6573ec33155ed206a39c1354295157dbeae44d6e478f4b8"
+            }
+          ]
+        },
+        {
+          "tag": "1.0.0",
+          "name": "1.0.0",
+          "date": "2026-11-08T00:09:15Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/hidenav/releases/tag/1.0.0",
+          "bodyHtml": "<p>Initial release</p>",
+          "assets": [
+            {
+              "name": "hidenav-1.0.0-release.apk",
+              "size": 1730916,
+              "url": "https://github.com/draumaz/hidenav/releases/download/1.0.0/hidenav-1.0.0-release.apk",
+              "digest": "sha256:173935d8248f39a3f6f67d9ceb3c152f625b858adbdd09ac3deaa94ad6bc4f6c"
+            }
+          ]
+        }
+      ]
+    },
+    "tabletop": {
+      "repo": {
+        "description": "Run Android apps in tablet layout, in their own window on your Linux desktop. A small scrcpy wrapper.",
+        "license": "GPL-3.0",
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-25T03:03:38Z",
+        "stars": 0
+      },
+      "releases": []
+    },
+    "wearos-expandnotif": {
+      "repo": {
+        "description": null,
+        "license": null,
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-28T04:49:46Z",
+        "stars": 0
+      },
+      "releases": []
+    },
+    "lexeme": {
+      "repo": {
+        "description": "A Material 3 Expressive Wiktionary client for Android: inflection tables, stroke order and branching etymologies.",
+        "license": "GPL-3.0",
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-26T04:34:45Z",
+        "stars": 1
+      },
+      "releases": [
+        {
+          "tag": "1.0.3",
+          "name": "1.0.3",
+          "date": "2026-11-23T11:32:35Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/lexeme/releases/tag/1.0.3",
+          "bodyHtml": "<h2>Lexeme 1.0.3</h2>\n<h3>Category pages</h3>\n<p><code>Category:</code> links now open in Lexeme instead of the browser.</p>\n<ul>\n<li>Each category shows Wiktionary's description, the trail of categories above it, its<br>\nsubcategories, and its parent categories. Its pages load in batches as you scroll.</li>\n<li>The categories at the end of an entry are grouped by language.</li>\n<li>Long lists in the Latin, Cyrillic or Greek alphabet (100 pages or more) get an <strong>A–Z sidebar</strong>.<br>\nDrag along it to jump by letter: a bubble shows the letter, with a tick for each one you pass.<br>\nLetters that are already loaded scroll as you drag. Letters further on load the list from that<br>\nletter, labelled \"Pages from M\", with a button back to the start.</li>\n</ul>\n<h3>More than words</h3>\n<p>Search now finds <strong>Category</strong>, <strong>Reconstruction</strong>, <strong>Thesaurus</strong> and <strong>Appendix</strong> pages as well as<br>\nentries. Typing \"English nouns\" or \"Proto-Germanic/wat\" finds them, and Enter opens the closest<br>\nreal match rather than one of the search engine's looser guesses. These pages appear under their<br>\nplain name with a small label above it, such as \"Reconstruction · Proto-Germanic\" over \"*watōr\",<br>\nin suggestions, page headers and Recent.</p>\n<h3>Find on page</h3>\n<p>A new <strong>Find on page</strong> button sits just above the search button. It opens a bar above the<br>\nkeyboard that counts and highlights every match on the page. Stepping through them scrolls each<br>\nmatch into view, and opens any section, fold or \"show all\" list hiding it.</p>\n<h3>Select and copy</h3>\n<p>Press and hold any reading text to select and copy it, one section at a time.</p>\n<h3>Pictures</h3>\n<ul>\n<li>When an entry has several photos, they show in a <strong>carousel</strong> you can swipe through, with each<br>\ncaption beneath its photo. Single pictures and line art get compact cards.</li>\n<li>Picture galleries that sit next to each other merge into one, so pictures no longer stack up<br>\nabove the definitions. Picture dictionaries become a single gallery of sharp, captioned images.</li>\n<li>Tap a picture to open it full size. Tap anywhere or go back to close it.</li>\n</ul>\n<h3>Getting around</h3>\n<ul>\n<li>The bottom bar's Home button is now <strong>Back</strong>. One page in, it still shows the Home icon. Deeper<br>\nin, it shows a back arrow and steps back one page. Press and hold it to go straight home.</li>\n<li>The search button tucks away while you read down a page, and comes back when you scroll up or<br>\nstop scrolling for a moment.</li>\n<li>The search bar that was pinned to the top of entries is gone. Pages now scroll up under the<br>\nstatus bar, and the language picker stays pinned just below it.</li>\n<li>On tablets and foldables, each language in the contents list now starts collapsed. Tap the<br>\narrow to open it, or tap the language to jump there.</li>\n</ul>\n<h3>Looks</h3>\n<ul>\n<li>On Android 17 QPR2 and later, the language picker and the A–Z sidebar are frosted glass. On the<br>\nhome screen, a blur deepens smoothly toward the bottom behind your recent words. Older versions<br>\nof Android get solid colours instead.</li>\n<li>The home screen logo and wordmark stay in place however many recent words you have. Extra rows<br>\nrun down under the blur.</li>\n<li>Press and hold the logo to wind it up until it pops.</li>\n<li>The Settings back button moves like the Settings button on the home screen.</li>\n<li>The Lexeme wordmark is a little lighter.</li>\n</ul>\n<h3>Removed</h3>\n<ul>\n<li><strong>Surprise me</strong> is gone.</li>\n</ul>\n<h3>Under the hood</h3>\n<ul>\n<li>Lookups are cancelled as soon as you leave a page, instead of finishing in the background.</li>\n<li>Updated to Gradle 9.9.2, Android Gradle Plugin 9.5.2, Compose BOM 2026.11.01 and the stable release<br>\nof Material 3 1.5.0.</li>\n</ul>",
+          "assets": [
+            {
+              "name": "lexeme-1.0.3-release.apk",
+              "size": 5469653,
+              "url": "https://github.com/draumaz/lexeme/releases/download/1.0.3/lexeme-1.0.3-release.apk",
+              "digest": "sha256:7a44c41c9bc72b15242a67f8bffa4275c69e0c9168ec3b6a08fa7afa6e804f94"
+            }
+          ]
+        },
+        {
+          "tag": "1.0.2",
+          "name": "1.0.2",
+          "date": "2026-11-13T13:54:48Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/lexeme/releases/tag/1.0.2",
+          "bodyHtml": "<h2>Lexeme 1.0.2</h2>\n<h3>Lookups that load everywhere</h3>\n<p>On some networks every lookup failed with \"Couldn't load this page\" and <strong>HTTP 403</strong>: Wikimedia<br>\nwas turning the app away as an anonymous bot. Lexeme now identifies itself the way Wikimedia asks,<br>\nwith a link back to the project, and those lookups load again.</p>\n<h3>Tablets, foldables and dual screens</h3>\n<p>On a tablet, an unfolded foldable or a Surface Duo, Lexeme now uses two panes side by side.</p>\n<ul>\n<li><strong>Entries</strong> put the word and a <strong>contents list</strong> on one side and the entry itself on the other.<br>\nThe contents list shows every language on the page, and the one you're reading opens into its<br>\nsections: Etymology, Pronunciation, Noun and so on. It follows along as you scroll, highlighting<br>\nwhere you are, and tapping any language or section jumps straight there.</li>\n<li><strong>Home</strong> puts the logo and Surprise me on one side, and your recent words and the search button<br>\non the other.</li>\n<li>Settings and the search field open in the reading pane, beside what you were looking at.</li>\n<li>On foldables and dual-screen phones the panes split exactly at the fold or hinge, so nothing sits<br>\non the crease or disappears behind the hinge. Turn the device on its side and they stack top and<br>\nbottom instead.</li>\n</ul>\n<p>Phones keep the single-column layout they had.</p>\n<h3>Smoother</h3>\n<ul>\n<li>Scrolling does less work per frame: the screen is no longer painted several times over before<br>\nanything is drawn, and entries, etymology trees and tables do less redundant drawing.</li>\n<li>The spinning badges and buttons now stop while you scroll, so the page gets the frame time.<br>\nThey don't just freeze: they slam to a stop with a little overshoot, then wind back up to speed<br>\nonce the page comes to rest.</li>\n</ul>\n<h3>Fixes</h3>\n<ul>\n<li>Opening a word you'd already looked up now records its real title in Recent, rather than the<br>\nspelling you typed (for example \"water\", not \"Water\").</li>\n<li>TalkBack now announces the Material You setting as a switch.</li>\n</ul>",
+          "assets": [
+            {
+              "name": "lexeme-1.0.2-release.apk",
+              "size": 5191761,
+              "url": "https://github.com/draumaz/lexeme/releases/download/1.0.2/lexeme-1.0.2-release.apk",
+              "digest": "sha256:8769dfdbd3038242ef945e68acb9d3e51f9df66918f77fcb1dc558ec5dfdfcb6"
+            }
+          ]
+        },
+        {
+          "tag": "1.0.1",
+          "name": "1.0.1",
+          "date": "2026-11-12T23:43:15Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/lexeme/releases/tag/1.0.1",
+          "bodyHtml": "<h2>Lexeme 1.0.1</h2>\n<h3>Tables that fit</h3>\n<p>Declension and conjugation tables now fit your screen. Wide tables narrow their columns first and,<br>\nif needed, scale down slightly, so most of them fit without scrolling. Tables too wide even then<br>\nstill scroll sideways, but now there's a clear sign that they do: the edges fade where the table<br>\ncontinues, and a scroll bar underneath shows where you are, with arrows you can tap to move along.</p>\n<h3>A tidier toolbar</h3>\n<ul>\n<li>The entry toolbar is now just <strong>Home</strong> and <strong>Share</strong> on either side of the search button. Random<br>\nstays on the home screen as <strong>Surprise me</strong>, and links still open Wiktionary in your browser.</li>\n<li>Home, Share and the up button are small spinning scallops in the same frosted glass as the<br>\nsearch button. Like it, they squish when pressed and spin when tapped.</li>\n<li>The up button now <strong>jumps up one language section</strong> instead of all the way to the top, and only<br>\nappears once you've scrolled a screen or more down the page.</li>\n</ul>\n<h3>Feel</h3>\n<ul>\n<li>Navigation buttons vibrate when tapped: the toolbar, back buttons, Surprise me, the About links<br>\nin Settings, and \"Did you mean\" suggestions.</li>\n</ul>",
+          "assets": [
+            {
+              "name": "lexeme-1.0.1-release.apk",
+              "size": 5142613,
+              "url": "https://github.com/draumaz/lexeme/releases/download/1.0.1/lexeme-1.0.1-release.apk",
+              "digest": "sha256:68568e1d33547cb77315431091d4057c1325aa259e7281917d071766a897dfd2"
+            }
+          ]
+        },
+        {
+          "tag": "1.0.0",
+          "name": "1.0.0",
+          "date": "2026-11-07T23:38:27Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/lexeme/releases/tag/1.0.0",
+          "bodyHtml": "<p>Initial release</p>",
+          "assets": [
+            {
+              "name": "lexeme-1.0.0-release.apk",
+              "size": 5142617,
+              "url": "https://github.com/draumaz/lexeme/releases/download/1.0.0/lexeme-1.0.0-release.apk",
+              "digest": "sha256:716308ff4b1b092ae387c4f9614f1f88782ccda91a96ee7904facc1cf449aeb5"
+            }
+          ]
+        }
+      ]
+    },
+    "wristbridge": {
+      "repo": {
+        "description": "Home Assistant Wear OS Tiles, served ad-hoc via your phone",
+        "license": null,
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-23T13:09:32Z",
+        "stars": 0
+      },
+      "releases": [
+        {
+          "tag": "1.0.0",
+          "name": "1.0.0",
+          "date": "2026-11-23T12:55:31Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/wristbridge/releases/tag/1.0.0",
+          "bodyHtml": "<h1>WristBridge 1.0.0</h1>\n<p align=\"center\">\n  <a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://raw.githubusercontent.com/draumaz/wristbridge/main/docs/social-preview.png\"><img src=\"https://raw.githubusercontent.com/draumaz/wristbridge/main/docs/social-preview.png\" alt=\"WristBridge: Home Assistant Wear OS tiles, proxied through your phone\" style=\"max-width: 100%;\"></a>\n</p>\n<p><strong>WristBridge is a Home Assistant companion for Wear OS that never talks to Home Assistant directly. Every request goes through your phone.</strong></p>\n<p>If your Home Assistant server is only reachable over your phone's VPN (Tailscale, WireGuard, etc.), watch clients that open their own connection stop working as soon as you leave home. WristBridge sidesteps that. The watch app doesn't even request the <code>INTERNET</code> permission. It sends each command to the phone over the Wearable Data Layer, and the phone makes the call to Home Assistant using its own network and VPN.</p>\n<p>This is the first stable release.</p>\n<h2>What's in the box</h2>\n<h3>🎛️ Controls tile</h3>\n<ul>\n<li>Up to <strong>6 Home Assistant entities</strong> as glyph-only, Material 3 Expressive scalloped buttons, with no header or ON/OFF text.</li>\n<li>A filled scallop means <strong>on</strong>, an outlined one means <strong>off</strong>. Taps respond instantly with a springy bounce, a gear-spin animation, and haptic feedback.</li>\n<li>Sends explicit <code>turn_on</code> / <code>turn_off</code> calls (no blind <code>toggle</code>), so the watch and Home Assistant can't drift out of sync.</li>\n<li>Supports <code>switch</code>, <code>light</code>, <code>input_boolean</code>, <code>fan</code>, <code>lock</code>, <code>cover</code>, <code>button</code>, <code>input_button</code>, <code>script</code> and <code>scene</code>.</li>\n</ul>\n<h3>📷 Camera tile + live viewer</h3>\n<ul>\n<li>Shows the latest snapshot from any <code>camera.*</code> entity. The phone downscales and re-encodes it so it transfers quickly over Bluetooth.</li>\n<li>Tap <strong>Refresh</strong> for a new frame, or <strong>Live</strong> to open a fullscreen viewer that refreshes every <strong>2–30 s</strong> while the screen is on and stops as soon as you leave it.</li>\n<li>Choose between three quality presets: Fast, Balanced and Sharp.</li>\n</ul>\n<h3>📱 Phone companion app</h3>\n<ul>\n<li>Paste your Home Assistant URL and Long-Lived Access Token, or <strong>scan the token's QR code</strong>. The scanner runs through Google Play Services, so the app needs no camera permission.</li>\n<li>The token is stored encrypted on the phone and is excluded from cloud backups and device transfers.</li>\n<li>A searchable, reorderable entity picker and camera settings.</li>\n<li>A background relay service answers the watch even when the phone app is closed.</li>\n</ul>\n<h2>Requirements</h2>\n<table>\n<thead>\n<tr>\n<th></th>\n<th>Minimum</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Phone</td>\n<td>Android 8.0 (API 26) with Google Play Services</td>\n</tr>\n<tr>\n<td>Watch</td>\n<td>Wear OS 3 (API 30) or newer</td>\n</tr>\n<tr>\n<td>Home Assistant</td>\n<td>Reachable from the phone (LAN, VPN or public URL) and a Long-Lived Access Token</td>\n</tr>\n</tbody>\n</table>\n<h2>Getting started</h2>\n<ol>\n<li>Install the <strong>phone APK</strong> on your Android phone and the <strong>watch APK</strong> on your Wear OS watch. Both are attached below and are signed with the same key, which the Wearable Data Layer requires to pair them.</li>\n<li>On the phone, open WristBridge, enter your Home Assistant URL, and paste or scan a Long-Lived Access Token (<em>Home Assistant → Profile → Security → Long-lived access tokens</em>).</li>\n<li>Pick the entities you want on your wrist and, optionally, a camera.</li>\n<li>On the watch, long-press the watch face or swipe to the end of your tiles, then add <strong>HA Controls</strong> and/or <strong>HA Camera</strong>.</li>\n</ol>\n<h2>Privacy</h2>\n<ul>\n<li>The watch app has <strong>no network access</strong>. Everything goes through your own phone.</li>\n<li>WristBridge has no analytics, no telemetry and no third-party servers. The phone only ever talks to the Home Assistant URL you entered.</li>\n</ul>\n<hr>\n<p>Feedback and bug reports are welcome in <a href=\"https://github.com/draumaz/wristbridge/issues\">Issues</a>.</p>",
+          "assets": [
+            {
+              "name": "wristbridge-1.0.0-release.apk",
+              "size": 15811378,
+              "url": "https://github.com/draumaz/wristbridge/releases/download/1.0.0/wristbridge-1.0.0-release.apk",
+              "digest": "sha256:3d386fc625f9bee7b612835c171f6cadb74d56be980f5fd5b6f721b3fc724a98"
+            },
+            {
+              "name": "wristbridge-1.0.0-wear-release.apk",
+              "size": 50633678,
+              "url": "https://github.com/draumaz/wristbridge/releases/download/1.0.0/wristbridge-1.0.0-wear-release.apk",
+              "digest": "sha256:25e390883a3569a2c032a4fb327025a93d104cc90bcad98fdf3765ac444f3992"
+            }
+          ]
+        }
+      ]
+    },
+    "nickel": {
+      "repo": {
+        "description": "Cozy little expense tracker for Android",
+        "license": "MIT",
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-23T11:59:41Z",
+        "stars": 1
+      },
+      "releases": [
+        {
+          "tag": "1.0.3",
+          "name": "1.0.3",
+          "date": "2026-11-23T11:59:41Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/nickel/releases/tag/1.0.3",
+          "bodyHtml": "<h2>Nickel 1.0.3</h2>\n<h3>New</h3>\n<ul>\n<li><strong>Pick which apps auto-add listens to.</strong> A new <strong>Apps to watch</strong> card under <strong>Settings → Automation</strong> opens a picker with search, per-app checkboxes and a Select all switch. Notifications from apps that aren't picked are ignored.\n<ul>\n<li>If you already had auto-add on, every app starts out picked, so nothing you were capturing from stops working. If you turn auto-add on for the first time, only apps that look like banks, payment apps or text-message apps are picked.</li>\n<li>Newly installed banking and payment apps join the list on their own, and Nickel posts a \"Now watching\" notification so you can take them back out. An app you've unticked stays off.</li>\n<li>Nickel only sees apps that have a launcher icon. It doesn't ask for the \"see all apps\" permission.</li>\n</ul>\n</li>\n<li><strong>Choose what a widget tap does.</strong> Tapping a home-screen widget still opens a new entry by default. Turn off <strong>Settings → Automation → Open a new entry from the widget</strong> to have a tap just open the app instead.</li>\n</ul>\n<h3>Improved</h3>\n<ul>\n<li><strong>Smaller widgets.</strong> The Balance and Today widgets now start at 2×1 instead of 3×2, and both can shrink to that size. At one row they show just the total, centered.</li>\n<li>With nothing logged yet, the widgets no longer cut off their empty message. One-row widgets use a shorter version (\"Nothing today\").</li>\n<li>Moved to the stable Material 3 Expressive components. Settings and transaction rows use the new segmented lists. In the currency and backup interval dialogs, your current choice is highlighted. Checkboxes use the current Material 3 style.</li>\n<li>Accessibility: the Home filter bar is now read out as a single group of choices.</li>\n</ul>\n<h3>Fixed</h3>\n<ul>\n<li>The Settings footer showed version 1.0.1 even on 1.0.2. It now always shows the version you have installed.</li>\n</ul>\n<p><strong>Full changelog:</strong> <a class=\"commit-link\" href=\"https://github.com/draumaz/nickel/compare/1.0.2...1.0.3\"><tt>1.0.2...1.0.3</tt></a></p>",
+          "assets": [
+            {
+              "name": "nickel-1.0.3-release.apk",
+              "size": 4576740,
+              "url": "https://github.com/draumaz/nickel/releases/download/1.0.3/nickel-1.0.3-release.apk",
+              "digest": "sha256:b7fdb01cc54a0a1f4ff56e47cad3fbe2983b4ea2fdb339580a0b92eb17733d69"
+            }
+          ]
+        },
+        {
+          "tag": "1.0.2",
+          "name": "1.0.2",
+          "date": "2026-11-12T00:42:20Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/nickel/releases/tag/1.0.2",
+          "bodyHtml": "<h2>Nickel 1.0.2</h2>\n<h3>New</h3>\n<ul>\n<li><strong>Today widget.</strong> A second home-screen widget shows today's net total and your latest few transactions from today, with the time each one happened. It rolls over to the new day at midnight. Like the Balance widget, tapping it opens a new entry.</li>\n</ul>\n<h3>Improved</h3>\n<ul>\n<li><strong>Smarter notification capture.</strong> Captured payments now land in the category you last used for that name, the same way typing a note in the entry sheet does, instead of always going to \"Other.\" When Google Wallet's receipt fills in the store name after a card app's alert, the category is guessed again from the store name, but never over a category you've already picked.</li>\n</ul>",
+          "assets": [
+            {
+              "name": "nickel-1.0.2-release.apk",
+              "size": 4504371,
+              "url": "https://github.com/draumaz/nickel/releases/download/1.0.2/nickel-1.0.2-release.apk",
+              "digest": "sha256:6e90b2a7771c32b134afdb4d07c55ce79dc080c91ae4762b02ad377da1b0a38c"
+            }
+          ]
+        },
+        {
+          "tag": "1.0.1",
+          "name": "1.0.1",
+          "date": "2026-11-11T04:27:46Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/nickel/releases/tag/1.0.1",
+          "bodyHtml": "<h2>Nickel 1.0.1</h2>\n<blockquote>\n<p><strong>Heads up:</strong> Nickel now requires <strong>Android 17</strong> (previously Android 10). The frosted glass needs Android 17 QPR2; earlier Android 17 builds get the same look with solid surfaces.</p>\n</blockquote>\n<h3>New</h3>\n<ul>\n<li><strong>Frosted glass.</strong> The + button, header buttons, coin logo and income/expense pills are now tinted glass that blurs whatever moves behind them. The entry sheet is a glass panel too, and the screen frosts over behind it as it grows out of the +.</li>\n<li><strong>Automatic backups.</strong> Pick a folder and Nickel saves a dated CSV every 1, 2 or 3 days, keeping the newest 7. No storage permission needed. Find it under Settings → Your data, along with a \"Back up now\" button.</li>\n<li><strong>Widget shortcut.</strong> Tapping the home-screen widget opens a new entry with the keypad ready.</li>\n<li><strong>Better notification capture.</strong> Google Wallet tap-to-pay purchases are now picked up, amounts in other number formats (like <code>1.234,56 €</code>) are read correctly, and a payment announced by two apps (say, Wallet and Cash App) only counts once.</li>\n</ul>\n<h3>Improved</h3>\n<ul>\n<li>The + button is bigger and always stays put while you scroll.</li>\n<li>You can scroll the list right away while the entry sheet is still closing.</li>\n<li>Pulling the entry sheet closed keeps your finger's speed instead of stalling.</li>\n<li>The import dialog's text no longer jitters while the card resizes.</li>\n<li>The list now runs edge to edge, under the status bar.</li>\n<li>The settings and back buttons tick when pressed.</li>\n</ul>\n<h3>Fixed</h3>\n<ul>\n<li>Swiping a transaction toward \"duplicate\" and dragging it back no longer duplicates it anyway, and can no longer leave the row ignoring taps.</li>\n</ul>\n<h3>Removed</h3>\n<ul>\n<li>Pull-to-refresh. It didn't add anything: the ledger already refreshes whenever you return to the app.</li>\n<li>The undo snackbar after deleting a transaction. Swipe left deletes immediately.</li>\n</ul>",
+          "assets": [
+            {
+              "name": "nickel-1.0.1-release.apk",
+              "size": 4501919,
+              "url": "https://github.com/draumaz/nickel/releases/download/1.0.1/nickel-1.0.1-release.apk",
+              "digest": "sha256:5458fe7903e2c134cb05f53c216d02557bdc4f56cf0f8e4a80a6ae6b977c7fcf"
+            }
+          ]
+        },
+        {
+          "tag": "1.0.0",
+          "name": "1.0.0",
+          "date": "2026-11-08T00:01:25Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/nickel/releases/tag/1.0.0",
+          "bodyHtml": "<p>Initial release</p>",
+          "assets": [
+            {
+              "name": "nickel-1.0.0-release.apk",
+              "size": 4797100,
+              "url": "https://github.com/draumaz/nickel/releases/download/1.0.0/nickel-1.0.0-release.apk",
+              "digest": "sha256:3556df3c8b4d46d19b1dfdc2ac929a2b8751bea63dc5cff04e887d86edc6e53d"
+            }
+          ]
+        }
+      ]
+    },
+    "sustenance": {
+      "repo": {
+        "description": "Your beautiful, offline nutrition summary, powered by Health Connect.",
+        "license": "GPL-3.0",
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-27T00:08:14Z",
+        "stars": 1
+      },
+      "releases": [
+        {
+          "tag": "1.9.4",
+          "name": "1.9.4",
+          "date": "2026-11-23T12:09:26Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/sustenance/releases/tag/1.9.4",
+          "bodyHtml": "<h2>What's new in 1.9.4</h2>\n<h3>⌚ Wear OS companion</h3>\n<p>Sustenance now has a watch app. Health Connect keeps a separate store on each device and never syncs between them, so your phone sends a snapshot of today's dashboard to a paired watch.</p>\n<ul>\n<li><strong>Watch app</strong>: every metric with the same headline your phone shows (e.g. \"1,234kcal (766 left)\"), a progress bar towards each goal, and when it last updated. Opening it with no data, or yesterday's, asks the phone for a fresh copy.</li>\n<li><strong>Macro tile</strong>: the home-screen widget's six metrics (calories, food, protein, carbs, fat, fibre) in a 2×3 grid of cells that fill towards your goals. Tapping a cell opens the app at that metric.</li>\n<li>The phone updates the watch after every food log and dashboard refresh, and every 30 minutes. If the watch is out of range, it catches up when it reconnects. After midnight the watch shows zeros until the phone reports the new day.</li>\n<li>Install <strong><code>sustenance-wear-*.apk</code></strong> on the watch alongside the phone APK. Both must come from the same release because they're signed with the same key; otherwise they won't connect.</li>\n</ul>\n<h3>⏱️ Fasting timer widget</h3>\n<ul>\n<li>A new home-screen widget fills from left to right as your current fast approaches your fasting goal, with a bubbling edge while the fast is under way.</li>\n<li>Shows the time since your last fast-breaking meal, updated every minute, plus your goal and when the fast started (e.g. \"Goal 16h · since 20:14\").</li>\n<li>Changing your fasting goal in Settings updates the widget straight away.</li>\n</ul>\n<h3>🧩 Widgets</h3>\n<ul>\n<li>Both widgets have a roomier layout at large sizes, such as 4×2 and up or the lock-screen hub. Dashboard tiles show each metric's name above a bigger number, and the fasting timer spreads out with a progress percentage and a larger clock.</li>\n</ul>\n<h3>🐛 Fixes</h3>\n<ul>\n<li>Background refreshes no longer get stuck retrying when Health Connect refuses a background read and a caloric-balance goal is set.</li>\n<li>Cancelled Health Connect reads are now treated as cancelled instead of as \"no data\". Before, a refresh replaced by a newer one could briefly act on empty results.</li>\n</ul>\n<h3><g-emoji class=\"g-emoji\" alias=\"warning\">⚠️</g-emoji> Heads-up</h3>\n<ul>\n<li>The app now uses Google Play services (<code>play-services-wearable</code>) to talk to the watch. F-Droid is no longer a target.</li>\n</ul>\n<p><strong>Full changelog</strong>: <a class=\"commit-link\" href=\"https://github.com/draumaz/sustenance/compare/1.9.3...1.9.4\"><tt>1.9.3...1.9.4</tt></a></p>",
+          "assets": [
+            {
+              "name": "sustenance-1.9.4-release.apk",
+              "size": 9559308,
+              "url": "https://github.com/draumaz/sustenance/releases/download/1.9.4/sustenance-1.9.4-release.apk",
+              "digest": "sha256:758858dd6911ceb711b823e8101870d7652e89c2986104a978830c35ae906a5c"
+            },
+            {
+              "name": "sustenance-1.9.4-wear-release.apk",
+              "size": 2375054,
+              "url": "https://github.com/draumaz/sustenance/releases/download/1.9.4/sustenance-1.9.4-wear-release.apk",
+              "digest": "sha256:bb2a868d64fff23467707bf370f54422926ae4cf672e7ebcebee8a5d48b9542b"
+            }
+          ]
+        },
+        {
+          "tag": "1.9.3",
+          "name": "1.9.3",
+          "date": "2026-11-17T01:50:54Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/sustenance/releases/tag/1.9.3",
+          "bodyHtml": "<h2>Sustenance 1.9.3</h2>\n<h3>New</h3>\n<ul>\n<li><strong>Search your food history.</strong> While History is open, a search box grows out of the navigation pill. It filters by food name, ignoring case, and shows \"No matching foods\" when nothing matches.</li>\n<li><strong>Web lookups for text-only logs.</strong> If you type a food in batch mode without taking a photo, Gemini now uses Google Search to find the product's published nutrition facts. It copies them exactly, scales them to any quantity you give, and names its source in the explanation. Terse entries like \"c4 cereal killer\" are read as a brand plus a product.\n<ul>\n<li>Search has its own quota, which is very small or zero on Gemini's free tier. If a search request is refused, it's retried without search using the model's own knowledge, and the explanation says so. Photo logging and plain requests aren't affected, and the quota-exceeded toast no longer appears just because search was refused.</li>\n</ul>\n</li>\n</ul>\n<h3>Changed</h3>\n<ul>\n<li><strong>History works in batch mode.</strong> The batch toolbar's gallery button now opens History. Tapping Add there takes you back to the viewfinder and keeps your batch. The gallery is now a button next to the flashlight in the viewfinder.</li>\n<li><strong>Back closes the camera in one step.</strong> It used to stop at single-shot capture first. Now it always goes straight back to Today, even while an analysis is running.</li>\n<li><strong>Logging from History takes you to Today.</strong> Once the entry is saved, History and the camera close so you can see the food on Today. If saving fails, History stays open so you can try again.</li>\n</ul>\n<h3>Fixed</h3>\n<ul>\n<li>When you back out of batch mode, the gallery button no longer disappears early. It now animates out together with the flashlight.</li>\n<li>Settings rows no longer replay their reveal animations and switch movements each time you scroll back to them. They now animate only once, when Settings opens.</li>\n</ul>\n<h3>Other</h3>\n<ul>\n<li>The README screenshots were retaken from the current build.</li>\n</ul>",
+          "assets": [
+            {
+              "name": "sustenance-1.9.3-release.apk",
+              "size": 9263716,
+              "url": "https://github.com/draumaz/sustenance/releases/download/1.9.3/sustenance-1.9.3-release.apk",
+              "digest": "sha256:3d2eb4ad5ca9e3d888a84e0669dcc6417d39076c315c3cc927a00abdebc0df73"
+            }
+          ]
+        },
+        {
+          "tag": "1.9.2",
+          "name": "1.9.2",
+          "date": "2026-11-10T01:39:54Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/sustenance/releases/tag/1.9.2",
+          "bodyHtml": "<h2>What's new</h2>\n<h3>Insights day summary</h3>\n<ul>\n<li>With AI features on, <strong>Insights now opens with a Gemini summary of your day</strong>. It covers which goals went over or fell short, which foods caused it, and a gentle tip or two for tomorrow. It's written in the app's language, and you tap it to expand.</li>\n<li><strong>Before your first log of the day, it looks back at yesterday</strong> instead, with tips for today. Once you log something, it switches to a fresh summary of today.</li>\n<li>The summary is cached in memory only (never on disk or in backups). It's only requested again when a log, goal or over/under status changes, or after 30 minutes, so it doesn't use up a free-tier quota.</li>\n</ul>\n<h3>Food logging</h3>\n<ul>\n<li><strong>Logging from text alone now looks the food up on the web.</strong> If you type entries like \"c4 cereal killer\" in batch mode with no photos, Gemini reads them as brand + product and copies the published nutrition facts, scaled to any quantity you give, and names its source. If your key's free tier doesn't allow search, it quietly retries without search and says the numbers come from its own knowledge.</li>\n<li><strong>History is now in batch mode's toolbar.</strong> The gallery button moved into the viewfinder, next to the flashlight. Pressing Add in History takes you back to the viewfinder and keeps your batch.</li>\n<li><strong>Logging a food from History takes you straight back to Today</strong> so you can see it added. If the save fails, History stays open so you can try again.</li>\n<li><strong>Back now closes the camera in one step</strong>, even from batch mode, and the gallery and flashlight buttons animate out together.</li>\n</ul>\n<h3>Gemini</h3>\n<ul>\n<li><strong>A clear message when your free Gemini limit runs out</strong>, suggesting you try tomorrow or another model, instead of the raw <code>429 RESOURCE_EXHAUSTED</code> error.</li>\n<li><strong>Settings now explains that on the free tier, Google may use food photos to improve its products</strong>, and that keys with billing enabled keep them out.</li>\n</ul>\n<h3>Fixes</h3>\n<ul>\n<li>Settings rows no longer replay their reveal animation and switch flicker when you scroll</li>\n</ul>\n<p><strong>Full changelog:</strong> <a class=\"commit-link\" href=\"https://github.com/draumaz/sustenance/compare/1.9.1...v1.9.2\"><tt>1.9.1...v1.9.2</tt></a></p>",
+          "assets": [
+            {
+              "name": "sustenance-1.9.2-release.apk",
+              "size": 9263624,
+              "url": "https://github.com/draumaz/sustenance/releases/download/1.9.2/sustenance-1.9.2-release.apk",
+              "digest": "sha256:0174a67ff9e094f58f02ff927a10c542efc3bf8a003558bd7b56b113645d513e"
+            }
+          ]
+        },
+        {
+          "tag": "1.9.1",
+          "name": "1.9.1",
+          "date": "2026-11-09T04:07:00Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/sustenance/releases/tag/1.9.1",
+          "bodyHtml": "<h2>Sustenance 1.9.1</h2>\n<p>A gentler, smoother Sustenance: binge check-ins, a friendlier camera, and motion and haptics throughout.</p>\n<h3>New</h3>\n<ul>\n<li><strong>Binge check-ins.</strong> Log the same food again within an hour and Sustenance pauses to check in, with no judgement. You can still log it: hold the button for five seconds while a fill sweeps across it and a rattle builds under your thumb.</li>\n<li><strong>Batch mode by default.</strong> +Log now opens the camera ready for several photos. Turn off <em>Always batch</em> in Settings if you prefer single shots.</li>\n<li><strong>Flashlight button</strong> at the bottom of the viewfinder.</li>\n<li><strong>Daily goals, any time.</strong> Edit your goals from Settings. Goal setup now explains every nutrient, with stricter default limits.</li>\n<li><strong>Tap an Insights card</strong> to open that metric's details.</li>\n<li><g-emoji class=\"g-emoji\" alias=\"warning\">⚠️</g-emoji> <strong>Clearer Gemini limits.</strong> Running out of free Gemini quota now tells you so, instead</li>\n</ul>\n<h3>Polish</h3>\n<ul>\n<li>Card-style predictive back, and the same motion when opening a metric or your goals.</li>\n<li>Food log entries unfold in with a soft glow and fold away when deleted, with no more pauss up.</li>\n<li>Settings rows unfold when you turn on the toggle that reveals them, and every toggle give</li>\n<li>The navigation pill is built on Material 3 Expressive's floating toolbar, drop shadow inc</li>\n<li><em>Judgemental Mode</em> is now <strong>Limit heads-up</strong>, and <em>Misc</em> settings are now <strong>AI</strong>, at the</li>\n<li>Fiber is spelled \"Fibre\" in British-spelling regions.</li>\n</ul>\n<h3>Privacy</h3>\n<ul>\n<li><g-emoji class=\"g-emoji\" alias=\"warning\">⚠️</g-emoji> The API key field now says plainly that on Gemini's free tier, Google may use your foocts, and that keys with billing turned on keep them out.</li>\n</ul>\n<h3>Fixes</h3>\n<ul>\n<li>Food logged by other apps, like a watch, now shows up on its own, and fasting notificatio.</li>\n<li>Fasting notifications are no longer cancelled when a Health Connect read fails.</li>\n<li>Health Connect sync works when only some permissions are granted, and reads every page of</li>\n<li><em>Manage access</em> falls back to opening Health Connect's settings for the app.</li>\n<li>Backing out of batch mode no longer closes the camera.</li>\n<li>Layout fixes for the detail header, goal text under the status bar, and check-in buttons.</li>\n</ul>\n<p><strong>Full changelog:</strong> <a class=\"commit-link\" href=\"https://github.com/draumaz/sustenance/compare/v1.9.0...v1.9.1\"><tt>v1.9.0...v1.9.1</tt></a></p>",
+          "assets": [
+            {
+              "name": "sustenance-1.9.1-release.apk",
+              "size": 9229804,
+              "url": "https://github.com/draumaz/sustenance/releases/download/1.9.1/sustenance-1.9.1-release.apk",
+              "digest": "sha256:22f1ac28689169a4d9f8b8a94f539b85911a8f57be660186fff3e49a83567d2a"
+            }
+          ]
+        },
+        {
+          "tag": "1.9.0",
+          "name": "1.9.0",
+          "date": "2026-11-07T23:55:44Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/sustenance/releases/tag/1.9.0",
+          "bodyHtml": "<h2>Sustenance 1.9.0</h2>\n<h3>New</h3>\n<ul>\n<li><strong>Binge check-ins.</strong> If you log a food with the same name as one you logged in the last hour, Sustenance pauses and lets you decide whether to log it or hold off. It's on by default, and you can turn it off in Settings under \"Binge check-ins\".</li>\n<li><strong>Goal setup explains each nutrient.</strong> Every goal now has a short note on what that nutrient does for or against your health. Default limits follow US health agencies, using the stricter figure where they disagree: 1,500 mg sodium, 13 g saturated fat, 25 g sugar, 225 g carbs and 65 g fat.</li>\n<li><strong>Daily goals in Settings.</strong> You can reopen the goal setup screen whenever you like, not</li>\n<li><strong>Insights cards open details.</strong> Tapping a card on Insights opens that metric's detail view for today, and the nav bar keeps Insights selected while you're there.</li>\n<li><strong>Card-style back animations.</strong> The predictive back gesture now shrinks the screen into aur finger. Opening a metric plays the same motion in reverse.</li>\n</ul>\n<h3>Improved</h3>\n<ul>\n<li><strong>Food logged by other apps shows up on its own.</strong> Sustenance checks Health Connect for outside changes every 30 seconds while it's open, so food logged by a watch or another app appears without a manual<br>\nrefresh. This also works when some permissions aren't granted.</li>\n<li><strong>Fasting notifications follow outside logs in the background.</strong> The widget's background refresh now recalculates the fasting schedule from live Health Connect data.</li>\n<li><strong>Gemini always explains its estimates.</strong> Photo analyses always come with an explanation, and nutrients a label doesn't print are now estimated instead of being recorded as 0.</li>\n<li><strong>Net Carb Mode measures progress against total carbs.</strong> It still headlines net carbs, bund over-limit warnings use total carbs, and goal setup says so.</li>\n<li><strong>Widget preview.</strong> The widget picker shows a real preview instead of a loading spinner t</li>\n<li><strong>\"Fibre\" in British-spelling regions.</strong> The fiber metric now follows your device's region everywhere, including the Nutrition Facts panel, which used to say \"Fibre\" even in the US.</li>\n<li><strong>Navigation pill.</strong> It's now built on Material 3 Expressive's floating toolbar components and drop shadow.</li>\n<li><strong>Dynamic color now starts off</strong> for new installs.</li>\n</ul>\n<h3>Fixed</h3>\n<ul>\n<li>Fasting notifications are no longer cancelled when a Health Connect read fails.</li>\n<li>Long date ranges (history charts, the repeat-food check, longest fast) no longer silently drop records past Health Connect's 1,000-records-per-read limit.</li>\n<li>\"Manage access\" opens Health Connect's settings again when every permission is already gr</li>\n<li>Back from batch capture now returns to single capture first, and a second back closes thesing when you leave batch mode is no longer sent to Gemini on its own.</li>\n<li>The metric detail header no longer cuts off the goal line in languages with taller letterent stays vertically centred.</li>\n<li>Goal text no longer scrolls under the status bar during setup or in Settings.</li>\n</ul>\n<h3>Under the hood</h3>\n<ul>\n<li>Material 3 1.5.0-rc01, Compose BOM 2026.09.00 (Compose 1.12), compileSdk 37 (targetSdk is</li>\n<li>Android Gradle Plugin 9.5.0, Gradle 9.8.2.</li>\n<li>Two Health Connect fixes ported from upstream Heartwood: the 1,000-record limit and the \"</li>\n</ul>\n<p><strong>Full changelog:</strong> <a class=\"commit-link\" href=\"https://github.com/draumaz/sustenance/compare/1.8...v1.9.0\"><tt>1.8...v1.9.0</tt></a></p>",
+          "assets": [
+            {
+              "name": "sustenance-1.9.0-release.apk",
+              "size": 9179168,
+              "url": "https://github.com/draumaz/sustenance/releases/download/1.9.0/sustenance-1.9.0-release.apk",
+              "digest": "sha256:65aad05fb517106e70d419d11885d0d5f5d205b7b6228a4944dde3deb0d0ac9f"
+            }
+          ]
+        },
+        {
+          "tag": "1.8",
+          "name": "1.8",
+          "date": "2026-10-30T17:16:38Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/sustenance/releases/tag/1.8",
+          "bodyHtml": "<h1>Sustenance 1.8.0</h1>\n<p>Changes since 1.7 (<a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/draumaz/sustenance/commit/fc741bd9f3e22e98c875834b22bb883c5197bd38/hovercard\" href=\"https://github.com/draumaz/sustenance/commit/fc741bd9f3e22e98c875834b22bb883c5197bd38\"><tt>fc741bd</tt></a>).</p>\n<h2>New</h2>\n<ul>\n<li><strong>Goal setup on first run.</strong> After linking Health Connect, you set your calorie, macro and micro goals before the dashboard loads. Choose \"Not now\" and Settings keeps a reminder card until you save goals.</li>\n<li><strong>Gemini reads nutrition labels.</strong> Values printed on a label are copied exactly, and Gemini only estimates what the label doesn't list. Photos are sent at higher resolution so label text stays legible.</li>\n<li><strong>See what Gemini guessed.</strong> A \"?\" button next to Log food lists each estimated value, the evidence for it, and the amount.</li>\n<li><strong>Choose your Gemini model</strong> in Settings, with buttons to test the model and API key.</li>\n<li><strong>Adjustable gram steps</strong> for the +/− buttons when reviewing food. Hold a button to change the amount quickly, with haptic feedback.</li>\n<li><strong>Pull up on Today to see the previous day</strong>, including your fasting history.</li>\n<li><strong>Pull down to refresh</strong> data from Health Connect.</li>\n<li><strong>Zoom</strong> in the camera when logging food.</li>\n<li><strong>Fully resizable widget</strong> that works without a \"tap to connect\" step.</li>\n</ul>\n<h2>Improved</h2>\n<ul>\n<li>Redesigned nutrition facts in the food review dialog: every macro fits without scrolling and shows its % of your daily goal.</li>\n<li>Rebuilt floating navigation bar using Material 3 Expressive components, with springier motion.</li>\n<li>New font: Google Sans Flex.</li>\n<li>Transparent headers, and Settings and Insights cards are now the same width as Today's.</li>\n<li>Faster startup: today's data and time fasted are cached.</li>\n<li>Back cancels a food log in progress.</li>\n<li>Keto Mode is now Net Carb Mode.</li>\n<li>Choose the app language in Android's per-app language settings instead of inside the app.</li>\n<li>Clearer, more accurate wording throughout the app.</li>\n<li>Removed the refresh buttons from Today and Insights; pull to refresh replaces them.</li>\n</ul>\n<h2>Fixed</h2>\n<ul>\n<li>Setup no longer hangs on a loading spinner if you decline a Health Connect permission.</li>\n<li>Deleting a log no longer crashes when Health Connect refuses the change, for example after write access is revoked.</li>\n<li>Settings fields no longer reset while you type (e.g. a \"16.5\" fasting goal became \"165\").</li>\n<li>Goal fields accept comma decimals, and serving sizes accept decimals.</li>\n<li>The caloric balance card no longer shows a deficit when you're in surplus.</li>\n<li>The widget's food goal matches the dashboard when you use a caloric-balance goal.</li>\n<li>Rotating the screen no longer reopens the camera or re-imports shared photos.</li>\n<li>Tapping the fasting notification opens the app.</li>\n<li>Fasts no longer start or stop at midnight on the previous day.</li>\n<li>Metric cards no longer get stuck behind the blur when tapped.</li>\n<li>Entry times follow your 12/24-hour setting, and day labels are localized.</li>\n<li>Fixed the History screen's serving choice, the Detail screen's refresh spinner, Gemini model defaults, card contrast, widget colors, and several alignment and animation glitches.</li>\n</ul>\n<h2>Privacy and security</h2>\n<ul>\n<li>The Gemini API key and the cached dashboard data are excluded from cloud backup and device transfer.</li>\n<li>Food notes, Gemini responses and permission lists are no longer written to the system log, and release builds strip debug logging.</li>\n<li>Gemini error messages are sanitized before they're shown.</li>\n<li>The store listing and welcome screen no longer claim the app is read-only or offline. Sustenance logs food to Health Connect, and photos are sent to Gemini when you use photo logging.</li>\n</ul>\n<h2>Under the hood</h2>\n<ul>\n<li>Updated the Android Gradle Plugin.</li>\n<li>Fixed CI release signing (the release workflow exported the wrong environment variable names, so release builds came out unsigned).</li>\n<li>Consolidated duplicated Gemini, camera and settings logic, and removed dead code, unused resources and the unreachable export feature.</li>\n<li>The debug build has its own launcher icon with a wrench badge.</li>\n</ul>",
+          "assets": [
+            {
+              "name": "sustenance-1.8-release.apk",
+              "size": 9107315,
+              "url": "https://github.com/draumaz/sustenance/releases/download/1.8/sustenance-1.8-release.apk",
+              "digest": "sha256:229612acc9a668f66dce99512380323fb0ee0946a9a517aeaa21122602364f59"
+            }
+          ]
+        }
+      ]
+    },
+    "twopane": {
+      "repo": {
+        "description": "Surface Duo-optimized eReader app, designed in Material 3 Expressive",
+        "license": "GPL-3.0",
+        "defaultBranch": "main",
+        "pushedAt": "2026-11-23T12:24:33Z",
+        "stars": 0
+      },
+      "releases": [
+        {
+          "tag": "1.0.0",
+          "name": "1.0.0",
+          "date": "2026-11-23T12:24:33Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/twopane/releases/tag/1.0.0",
+          "bodyHtml": "<h1>TwoPane 1.0.0</h1>\n<p><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://raw.githubusercontent.com/draumaz/twopane/main/docs/social-preview.png\"><img src=\"https://raw.githubusercontent.com/draumaz/twopane/main/docs/social-preview.png\" alt=\"TwoPane, an e-reader for the Surface Duo and wide foldables\" style=\"max-width: 100%;\"></a></p>\n<p>TwoPane is an e-reader for Android, made for the Surface Duo and other wide foldables. Span the<br>\napp across both screens and a book opens like a real one: two pages side by side, with the<br>\nhinge as the spine. On a single screen or a phone it shows one page at a time.</p>\n<p>This is the first stable release.</p>\n<h2>What it does</h2>\n<ul>\n<li><strong>Reads EPUB 2, EPUB 3 and plain text</strong>, including Project Gutenberg files, with their<br>\nlicence header and footer trimmed away.</li>\n<li><strong>Two-page spreads</strong> when spanned or on a wide tablet; nothing is ever drawn into the hinge.</li>\n<li><strong>A page curl that follows your finger</strong>, even across the Duo's hinge from one screen to the other.</li>\n<li><strong>Book-quality typesetting</strong>: justified, hyphenated text with widow and orphan control and<br>\nno indent on a chapter's first paragraph.</li>\n<li><strong>Contents and bookmarks</strong>, with page numbers, and a scrubber to move anywhere in the book.</li>\n<li><strong>Your choice of type and paper</strong>: type size, serif or sans, line spacing, justification and<br>\nsix paper colours (Auto, Paper, Sepia, Dusk, Night and Black).</li>\n<li><strong>Volume keys turn pages</strong> (and this can be turned off).</li>\n<li><strong>Material 3 Expressive</strong>, with Material You colours from your wallpaper or TwoPane's own<br>\npalette, and light, dark or system theme.</li>\n</ul>\n<h2>Getting books in</h2>\n<ul>\n<li>Tap <strong>Add books</strong> in the library and pick EPUB or text files.</li>\n<li>Open a book with TwoPane from a file manager, or share one to it from another app.</li>\n<li>Or push files over adb to <code>Android/data/xyz.draumaz.twopane/files/import/</code>; they're added the<br>\nnext time the app starts.</li>\n</ul>\n<p>Everything stays on your device: TwoPane needs no account and no internet permission.</p>\n<h2>Install</h2>\n<p>Download the APK attached below and open it on your device. TwoPane needs Android 10 or later.</p>\n<h2>License</h2>\n<p>TwoPane is free software under the GNU General Public License v3.0. Google Sans Flex is under<br>\nthe SIL Open Font License.</p>",
+          "assets": [
+            {
+              "name": "twopane-1.0.0-release.apk",
+              "size": 4487246,
+              "url": "https://github.com/draumaz/twopane/releases/download/1.0.0/twopane-1.0.0-release.apk",
+              "digest": "sha256:166a7a2b6065da7d40437a7297ccb9dc8d37901aa64f9a38730115e14f0c93e7"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

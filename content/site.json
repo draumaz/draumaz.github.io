@@ -1,0 +1,13 @@
+{
+  "title": "draumaz",
+  "description": "Apps and small tools, mostly for Android and Wear OS. All of them are open source.",
+  "intro": "Apps and small tools, mostly for Android and Wear OS. Everything here is open source, and every download comes straight from GitHub Releases.",
+  "github": "draumaz",
+  "color": "#5B6B3A",
+  "platforms": [
+    { "id": "android", "name": "Android", "icon": "android", "blurb": "Phone apps. Install the APK, or build from source." },
+    { "id": "wear", "name": "Wear OS", "icon": "watch", "blurb": "For the watch. Tested on a Pixel Watch 2." },
+    { "id": "desktop", "name": "Linux & macOS", "icon": "terminal", "blurb": "Command-line and desktop tools." },
+    { "id": "java", "name": "Minecraft: Java Edition", "icon": "deployed_code", "blurb": "Mods." }
+  ]
+}

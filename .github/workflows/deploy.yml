@@ -1,0 +1,51 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  # Pick up new app releases even when this repo hasn't changed.
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  # An app repo's release workflow can trigger a rebuild right away (see AGENTS.md).
+  repository_dispatch:
+    types: [app-released]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch release data from GitHub
+        # On failure the committed content/releases.json is kept for the apps that failed.
+        run: npm run sync || echo "::warning::Release sync failed for some apps; using committed data for those"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
