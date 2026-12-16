@@ -223,6 +223,15 @@ main {
   display: block;
 }
 
+.project-icon--kuu {
+  overflow: hidden;
+}
+
+.project-icon--kuu img {
+  object-fit: contain;
+  transform: scale(1.15);
+}
+
 .project-icon--symbol {
   display: grid;
   place-items: center;
