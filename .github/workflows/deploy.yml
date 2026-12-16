@@ -37,7 +37,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run build
       - name: Serve the landing page at the site root
-        run: cp index.html styles.css theme.css kuu-logo.webp dist/
+        run: cp index.html styles.css theme.css kuu-symbol.webp dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

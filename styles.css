@@ -223,13 +223,9 @@ main {
   display: block;
 }
 
-.project-icon--kuu {
-  overflow: hidden;
-}
-
 .project-icon--kuu img {
-  object-fit: contain;
-  transform: scale(1.15);
+  object-fit: cover;
+  image-rendering: pixelated;
 }
 
 .project-icon--symbol {
