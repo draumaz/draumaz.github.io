@@ -223,10 +223,14 @@ main {
   display: block;
 }
 
+.project-icon--kuu {
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
 .project-icon--kuu img {
-  object-fit: cover;
+  object-fit: contain;
   image-rendering: pixelated;
-  transform: scale(1.75);
+  transform: scale(0.62);
 }
 
 .project-icon--symbol {
