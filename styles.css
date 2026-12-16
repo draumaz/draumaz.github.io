@@ -226,6 +226,7 @@ main {
 .project-icon--kuu img {
   object-fit: cover;
   image-rendering: pixelated;
+  transform: scale(1.75);
 }
 
 .project-icon--symbol {
