@@ -36,6 +36,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run build
+      - name: Serve the landing page at the site root
+        run: cp index.html styles.css theme.css dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
