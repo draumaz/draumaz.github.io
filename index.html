@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emma (draumaz)</title>
+    <meta name="description" content="Emma (draumaz): Android developer and heritage Linux user/sysadmin in Seattle, WA." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/77967471?v=4&s=64" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..900&display=swap" />
+
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "https://cdn.jsdelivr.net/npm/lit@3/index.js",
+          "lit/": "https://cdn.jsdelivr.net/npm/lit@3/",
+          "@lit/localize": "https://cdn.jsdelivr.net/npm/@lit/localize/lit-localize.js",
+          "@lit/reactive-element": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2/reactive-element.js",
+          "@lit/reactive-element/": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2/",
+          "lit-element/lit-element.js": "https://cdn.jsdelivr.net/npm/lit-element@4/lit-element.js",
+          "lit-html": "https://cdn.jsdelivr.net/npm/lit-html@3/lit-html.js",
+          "lit-html/": "https://cdn.jsdelivr.net/npm/lit-html@3/",
+          "material/": "https://cdn.jsdelivr.net/gh/material-esm/material@3/"
+        }
+      }
+    </script>
+    <script type="module">
+      import 'material/app/bar.js'
+      import 'material/buttons/button.js'
+      import 'material/buttons/icon-button.js'
+      import 'material/card/card.js'
+      import 'material/chips/chip-set.js'
+      import 'material/chips/chip.js'
+      import 'material/divider/divider.js'
+      import 'material/icon/icon.js'
+    </script>
+  </head>
+
+  <body>
+    <!-- Expressive shapes, built from a polar "wave" so the edges stay smooth at any size. -->
+    <svg class="shape-defs" aria-hidden="true" width="0" height="0">
+      <clipPath id="shape-cookie" clipPathUnits="objectBoundingBox"><path data-lobes="9" data-depth="0.04" /></clipPath>
+      <clipPath id="shape-sunny" clipPathUnits="objectBoundingBox"><path data-lobes="8" data-depth="0.022" /></clipPath>
+    </svg>
+    <script>
+      for (const path of document.querySelectorAll('.shape-defs path')) {
+        const lobes = +path.dataset.lobes
+        const depth = +path.dataset.depth
+        const steps = lobes * 24
+        let d = ''
+        for (let i = 0; i < steps; i++) {
+          const t = (i / steps) * 2 * Math.PI
+          const r = 0.5 - depth + depth * Math.cos(lobes * t)
+          d += `${i ? 'L' : 'M'}${(0.5 + r * Math.cos(t)).toFixed(4)} ${(0.5 + r * Math.sin(t)).toFixed(4)}`
+        }
+        path.setAttribute('d', d + 'Z')
+      }
+    </script>
+
+    <md-app-bar headline="draumaz" scroll-behavior="scroll" scroll-target="window">
+      <div slot="action-items">
+        <md-icon-button href="#projects" aria-label="Projects"><md-icon>apps</md-icon></md-icon-button>
+        <md-icon-button href="https://github.com/draumaz" target="_blank" aria-label="GitHub profile">
+          <md-icon>code</md-icon>
+        </md-icon-button>
+      </div>
+    </md-app-bar>
+
+    <main>
+      <section class="hero">
+        <div class="hero-avatar">
+          <div class="hero-avatar-backdrop" aria-hidden="true"></div>
+          <img src="https://avatars.githubusercontent.com/u/77967471?v=4&s=480" alt="Emma's avatar" width="240" height="240" />
+        </div>
+
+        <div class="hero-text">
+          <p class="eyebrow">Hi, I'm</p>
+          <h1 class="display">Emma</h1>
+          <p class="lede">
+            Android developer, heritage Linux user and sysadmin. I make small, private, beautiful apps that
+            bring back the parts of Android I miss.
+          </p>
+
+          <md-chip-set class="hero-chips">
+            <md-chip type="assist" label="Seattle, WA"><md-icon slot="icon">location_on</md-icon></md-chip>
+            <md-chip type="assist" label="Android"><md-icon slot="icon">android</md-icon></md-chip>
+            <md-chip type="assist" label="Linux"><md-icon slot="icon">terminal</md-icon></md-chip>
+          </md-chip-set>
+
+          <div class="hero-actions">
+            <md-button color="filled" size="medium" href="#projects">
+              <md-icon slot="icon">arrow_downward</md-icon>
+              See my projects
+            </md-button>
+            <md-button color="tonal" size="medium" href="https://github.com/draumaz" target="_blank">
+              <md-icon slot="icon">open_in_new</md-icon>
+              GitHub
+            </md-button>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="projects">
+        <header class="section-header">
+          <h2 class="headline">Projects</h2>
+          <p class="section-sub">Featured apps, followed by everything else I maintain — mostly Android, Wear OS, Linux tools and Surface Duo experiments.</p>
+        </header>
+
+        <!-- Sustenance -->
+        <md-card type="filled" class="project project--primary">
+          <div class="project-body">
+            <div class="project-head">
+              <div class="project-icon">
+                <img src="https://raw.githubusercontent.com/draumaz/sustenance/HEAD/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" alt="" width="72" height="72" />
+              </div>
+              <div>
+                <h3 class="title">Sustenance</h3>
+                <p class="tagline">Your beautiful, offline nutrition summary, powered by Health Connect.</p>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/sustenance/releases/latest" target="_blank">Version 1.9.8</a>
+                  · <time datetime="2026-12">Dec 2026</time>
+                </p>
+              </div>
+            </div>
+
+            <p>
+              Sustenance is a private, local nutrition tracker. Out of the box it's read-only: it takes the
+              nutrition and energy data already in Health Connect and shows it with goals you set yourself.
+              Add a Google AI Studio key and it can log food too. Snap a photo and Gemini works out the
+              nutrition facts, then writes them back to Health Connect.
+            </p>
+
+            <ul class="features">
+              <li><md-icon>today</md-icon><span><strong>Today:</strong> daily progress, context-aware greetings and quick chips.</span></li>
+              <li><md-icon>donut_large</md-icon><span><strong>Summary:</strong> daily averages against your goals, with progress rings and a comparison to yesterday.</span></li>
+              <li><md-icon>swipe_up</md-icon><span><strong>Pull-to-Yesterday:</strong> pull up on the dashboard to flip back a day.</span></li>
+              <li><md-icon>photo_camera</md-icon><span><strong>Optional AI logging:</strong> off by default, so you have to turn it on yourself.</span></li>
+            </ul>
+
+            <md-chip-set class="tech">
+              <md-chip type="assist" label="Kotlin"></md-chip>
+              <md-chip type="assist" label="Jetpack Compose"></md-chip>
+              <md-chip type="assist" label="Material 3"></md-chip>
+              <md-chip type="assist" label="Health Connect"></md-chip>
+              <md-chip type="assist" label="CameraX"></md-chip>
+              <md-chip type="assist" label="Glance widgets"></md-chip>
+            </md-chip-set>
+
+            <div class="project-actions">
+              <md-button color="filled" href="https://github.com/draumaz/sustenance" target="_blank">
+                <md-icon slot="icon">code</md-icon>
+                Source
+              </md-button>
+              <md-button color="outlined" href="https://github.com/draumaz/sustenance/releases/latest" target="_blank">
+                <md-icon slot="icon">download</md-icon>
+                Latest release
+              </md-button>
+            </div>
+            <p class="credit">
+              Forked from <a href="https://github.com/GuyOnWifi/heartwood" target="_blank">heartwood</a> by
+              GuyOnWifi. GPL-3.0-or-later.
+            </p>
+          </div>
+
+          <div class="project-gallery" role="list" aria-label="Sustenance screenshots">
+            <figure role="listitem">
+              <img src="https://raw.githubusercontent.com/draumaz/sustenance/HEAD/img/sust-today.jpg" alt="Sustenance Today screen" loading="lazy" />
+              <figcaption>Today</figcaption>
+            </figure>
+            <figure role="listitem">
+              <img src="https://raw.githubusercontent.com/draumaz/sustenance/HEAD/img/sust-summary.jpg" alt="Sustenance Insights view" loading="lazy" />
+              <figcaption>Insights</figcaption>
+            </figure>
+            <figure role="listitem">
+              <img src="https://raw.githubusercontent.com/draumaz/sustenance/HEAD/img/sust-food.jpg" alt="Sustenance food details" loading="lazy" />
+              <figcaption>Food details</figcaption>
+            </figure>
+          </div>
+        </md-card>
+
+        <!-- Artlock -->
+        <md-card type="filled" class="project project--tertiary">
+          <div class="project-body">
+            <div class="project-head">
+              <div class="project-icon">
+                <img src="https://raw.githubusercontent.com/draumaz/artlock/HEAD/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" alt="" width="72" height="72" />
+              </div>
+              <div>
+                <h3 class="title">Artlock</h3>
+                <p class="tagline">The glorious return of Android 10-style lock screen album artwork.</p>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/artlock/releases/latest" target="_blank">Version 1.2.0</a>
+                  · <time datetime="2026-11">Nov 2026</time>
+                </p>
+              </div>
+            </div>
+
+            <p>
+              Android 11 dropped full-screen album art on the lock screen, and I never stopped missing it.
+              Artlock watches what's playing, grabs the artwork and sets it as your lock screen background,
+              like the good ol' days. When the music stops, it goes back to a wallpaper you choose.
+            </p>
+
+            <ul class="features">
+              <li><md-icon>notifications</md-icon><span><strong>Notification access</strong> lets it see what's playing in any media app.</span></li>
+              <li><md-icon>wallpaper</md-icon><span><strong>Pick a fallback</strong> background for when nothing is playing.</span></li>
+              <li><md-icon>lock</md-icon><span><strong>Set it as your lock screen</strong> and it keeps up with your music on its own.</span></li>
+            </ul>
+
+            <md-chip-set class="tech">
+              <md-chip type="assist" label="Kotlin"></md-chip>
+              <md-chip type="assist" label="Android"></md-chip>
+              <md-chip type="assist" label="Media sessions"></md-chip>
+              <md-chip type="assist" label="Wallpaper"></md-chip>
+            </md-chip-set>
+
+            <div class="project-actions">
+              <md-button color="filled" href="https://github.com/draumaz/artlock" target="_blank">
+                <md-icon slot="icon">code</md-icon>
+                Source
+              </md-button>
+              <md-button color="outlined" href="https://github.com/draumaz/artlock/releases/latest" target="_blank">
+                <md-icon slot="icon">download</md-icon>
+                Latest release
+              </md-button>
+            </div>
+          </div>
+
+          <div class="project-gallery" role="list" aria-label="Artlock screenshots">
+            <figure role="listitem">
+              <img src="https://raw.githubusercontent.com/draumaz/artlock/HEAD/img/off.jpg" alt="Lock screen with Artlock disabled" loading="lazy" />
+              <figcaption>Nothing playing</figcaption>
+            </figure>
+            <figure role="listitem">
+              <img src="https://raw.githubusercontent.com/draumaz/artlock/HEAD/img/on.jpg" alt="Lock screen showing album artwork with Artlock" loading="lazy" />
+              <figcaption>Now playing</figcaption>
+            </figure>
+          </div>
+        </md-card>
+
+        <header class="section-header subsection-header">
+          <h3 class="subheadline">More projects</h3>
+          <p class="section-sub">Apps, tools and experiments across Android, Wear OS, Linux and Minecraft.</p>
+        </header>
+
+        <h4 class="category-title">Android</h4>
+        <div class="project-grid">
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>swipe_up</md-icon></div>
+              <div>
+                <h5 class="card-title">SplitSwipe</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/splitswipe/releases/latest" target="_blank">Version 1.0.0</a>
+                  · <time datetime="2026-12">Dec 2026</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">A rootless two-finger swipe-up split screen gesture for Pixels, powered by Shizuku.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/splitswipe" target="_blank">Source</a>
+              <a href="https://github.com/draumaz/splitswipe/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>dictionary</md-icon></div>
+              <div>
+                <h5 class="card-title">Lexeme</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/lexeme/releases/latest" target="_blank">Version 1.0.5</a>
+                  · <time datetime="2026-12">Dec 2026</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">A Material 3 Expressive Wiktionary client with inflection tables, stroke order and etymology trees.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/lexeme" target="_blank">Source</a>
+              <a href="https://github.com/draumaz/lexeme/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>forum</md-icon></div>
+              <div>
+                <h5 class="card-title">Kestrel</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/kestrel/releases/latest" target="_blank">Version 1.0.0</a>
+                  · <time datetime="2026-12">Dec 2026</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">A native Material 3 Expressive Reddit client with an on-device For You feed.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/kestrel" target="_blank">Source</a>
+              <a href="https://github.com/draumaz/kestrel/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>menu_book</md-icon></div>
+              <div>
+                <h5 class="card-title">TwoPane</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/twopane/releases/latest" target="_blank">Version 1.0.0</a>
+                  · <time datetime="2026-11">Nov 2026</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">An e-reader built for the Surface Duo and wide foldables, where the hinge is the spine.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/twopane" target="_blank">Source</a>
+              <a href="https://github.com/draumaz/twopane/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>savings</md-icon></div>
+              <div>
+                <h5 class="card-title">Nickel</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/nickel/releases/latest" target="_blank">Version 1.0.3</a>
+                  · <time datetime="2026-11">Nov 2026</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">A cozy expense tracker for Android that never goes online.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/nickel" target="_blank">Source</a>
+              <a href="https://github.com/draumaz/nickel/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>visibility_off</md-icon></div>
+              <div>
+                <h5 class="card-title">HideNav</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/hidenav/releases/latest" target="_blank">Version 1.0.3</a>
+                  · <time datetime="2026-12">Dec 2026</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">Hides the gesture navigation pill on Pixel phones without root, using Shizuku.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/hidenav" target="_blank">Source</a>
+              <a href="https://github.com/draumaz/hidenav/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>home</md-icon></div>
+              <div>
+                <h5 class="card-title">Hearth</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/hearth/releases/latest" target="_blank">Version 1.0.1</a>
+                  · <time datetime="2026-12">Dec 2026</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">A native Kotlin and Compose Home Assistant client for Android, with no WebView.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/hearth" target="_blank">Source</a>
+              <a href="https://github.com/draumaz/hearth/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+        </div>
+
+        <h4 class="category-title">Wear OS</h4>
+        <div class="project-grid">
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>developer_mode</md-icon></div>
+              <div>
+                <h5 class="card-title">ADB Tile</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/adbtile/releases/latest" target="_blank">Version 1.0.0</a>
+                  · <time datetime="2026-11">Nov 2026</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">A Wear OS tile with one big button that turns wireless debugging on and off.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/adbtile" target="_blank">Source</a>
+              <a href="https://github.com/draumaz/adbtile/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>gesture</md-icon></div>
+              <div>
+                <h5 class="card-title">Flick</h5>
+                <p class="project-meta">No release · Updated <time datetime="2026-11">Nov 2026</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Pixel Watch 3 wrist and double-pinch gestures backported to the Pixel Watch 2.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/flick" target="_blank">Source</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>lightbulb</md-icon></div>
+              <div>
+                <h5 class="card-title">snapswitch</h5>
+                <p class="project-meta">No release · Updated <time datetime="2026-12">Dec 2026</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Point at a Home Assistant device and snap your fingers to switch it, from Wear OS.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/snapswitch" target="_blank">Source</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>notifications_active</md-icon></div>
+              <div>
+                <h5 class="card-title">wearos-expandnotif</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/wearos-expandnotif/releases/latest" target="_blank">Version 1.0.0</a>
+                  · <time datetime="2026-11">Nov 2026</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">Opens new Wear OS notifications full screen, even while you're inside an app.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/wearos-expandnotif" target="_blank">Source</a>
+              <a href="https://github.com/draumaz/wearos-expandnotif/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+        </div>
+
+        <h4 class="category-title">Linux &amp; desktop</h4>
+        <div class="project-grid">
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>power_settings_new</md-icon></div>
+              <div>
+                <h5 class="card-title">agentic-keepawake</h5>
+                <p class="project-meta">No release · Updated <time datetime="2026-12">Dec 2026</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Keeps a Linux machine awake with its displays off for long-running agent sessions.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/agentic-keepawake" target="_blank">Source</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>screen_share</md-icon></div>
+              <div>
+                <h5 class="card-title">kdeconnect-scrcpy</h5>
+                <p class="project-meta">No release · Updated <time datetime="2026-11">Nov 2026</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Opens your Android phone in scrcpy straight from a KDE Connect notification.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/kdeconnect-scrcpy" target="_blank">Source</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>radio</md-icon></div>
+              <div>
+                <h5 class="card-title">lull</h5>
+                <p class="project-meta">No release · Updated <time datetime="2026-11">Nov 2026</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">A cozy little terminal radio for Monstercat Silk's 24/7 livestreams.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/lull" target="_blank">Source</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>tablet</md-icon></div>
+              <div>
+                <h5 class="card-title">tabletop</h5>
+                <p class="project-meta">No release · Updated <time datetime="2026-12">Dec 2026</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Runs Android apps in tablet layout, each in its own window on your Linux desktop.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/tabletop" target="_blank">Source</a>
+            </div>
+          </md-card>
+        </div>
+
+        <h4 class="category-title">Surface Duo &amp; Android platform</h4>
+        <div class="project-grid">
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>memory</md-icon></div>
+              <div>
+                <h5 class="card-title">kernel_microsoft_surfaceduo</h5>
+                <p class="project-meta">No release · Updated <time datetime="2026-12">Dec 2026</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Maintained kernel sources for the Surface Duo 1, on the 4.14 and 5.4 branches.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/kernel_microsoft_surfaceduo" target="_blank">Source</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>devices</md-icon></div>
+              <div>
+                <h5 class="card-title">duo-de</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/duo-de/releases/latest" target="_blank">v2026.12.13</a>
+                  · <time datetime="2026-12">Dec 2026</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">A GSI-based Android 17 ROM for the Surface Duo, with desktop mode and dual-screen tweaks.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/duo-de" target="_blank">Source</a>
+              <a href="https://github.com/draumaz/duo-de/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>build</md-icon></div>
+              <div>
+                <h5 class="card-title">treble_experimentations</h5>
+                <p class="project-meta">No release · Updated <time datetime="2026-12">Dec 2026</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Build scripts and CI for TrebleDroid GSI releases, including an Android 17 target.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/treble_experimentations" target="_blank">Source</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>receipt_long</md-icon></div>
+              <div>
+                <h5 class="card-title">treble_manifest</h5>
+                <p class="project-meta">No release · Updated <time datetime="2026-12">Dec 2026</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Repo manifest for building the Android 17 TrebleDroid GSIs.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/treble_manifest" target="_blank">Source</a>
+            </div>
+          </md-card>
+        </div>
+
+        <h4 class="category-title">Minecraft: Java Edition</h4>
+        <div class="project-grid">
+          <md-card type="filled" class="project-card">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>cookie</md-icon></div>
+              <div>
+                <h5 class="card-title">jaffamod</h5>
+                <p class="project-meta">No release · Updated <time datetime="2026-10">Oct 2026</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Jaffa Cakes for Minecraft 26.3: oranges, limes, chocolate and a different kind of bread.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/jaffamod" target="_blank">Source</a>
+            </div>
+          </md-card>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <md-divider></md-divider>
+      <p>
+        © <span id="year">2026</span> Emma ·
+        <a href="https://github.com/draumaz" target="_blank">github.com/draumaz</a> · Built with
+        <a href="https://github.com/material-esm/material" target="_blank">material-esm</a>
+        · Release data last fetched <time datetime="2026-12-15">15 December 2026</time>
+      </p>
+    </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear()</script>
+  </body>
+</html>
