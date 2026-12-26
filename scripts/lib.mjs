@@ -36,8 +36,37 @@ export function loadApps() {
 }
 
 export function loadReleases() {
-  if (!existsSync(releasesFile)) return { fetchedAt: null, apps: {} };
-  return JSON.parse(readFileSync(releasesFile, "utf8"));
+  if (!existsSync(releasesFile)) return { fetchedAt: null, apps: {}, repos: {} };
+  const data = JSON.parse(readFileSync(releasesFile, "utf8"));
+  return { fetchedAt: data.fetchedAt ?? null, apps: data.apps ?? {}, repos: data.repos ?? {} };
+}
+
+/** Extracts unique `data-repo="owner/name"` entries from the root index.html in document order. */
+export function loadLandingRepos() {
+  const indexPath = join(root, "index.html");
+  if (!existsSync(indexPath)) return [];
+  const html = readFileSync(indexPath, "utf8");
+  const seen = new Set();
+  for (const m of html.matchAll(/\bdata-repo="([^"]+)"/g)) seen.add(m[1]);
+  return [...seen];
+}
+
+export const formatVersion = (tag) => String(tag ?? "").replace(/^v/i, "");
+
+export const latestReleaseOf = (list) => (list ?? []).find((r) => !r.prerelease) ?? (list ?? [])[0] ?? null;
+
+export function maxIsoDate(...isos) {
+  let best = null;
+  let bestMs = -Infinity;
+  for (const iso of isos) {
+    if (!iso) continue;
+    const ms = Date.parse(iso);
+    if (Number.isFinite(ms) && ms > bestMs) {
+      bestMs = ms;
+      best = iso;
+    }
+  }
+  return best;
 }
 
 export const esc = (s) =>

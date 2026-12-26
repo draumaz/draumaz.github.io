@@ -1,15 +1,31 @@
 {
-  "fetchedAt": "2026-12-22T00:21:17.555Z",
+  "fetchedAt": "2026-12-26T06:30:44.509Z",
   "apps": {
     "artlock": {
       "repo": {
         "description": "The glorious return of Android 10-style lock screen album artwork.",
         "license": null,
         "defaultBranch": "master",
-        "pushedAt": "2026-12-16T02:30:56Z",
+        "pushedAt": "2026-12-26T06:19:32Z",
         "stars": 0
       },
       "releases": [
+        {
+          "tag": "1.2.1",
+          "name": "1.2.1",
+          "date": "2026-12-26T06:19:46Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/artlock/releases/tag/1.2.1",
+          "bodyHtml": "<h1>Artlock 1.2.1</h1>\n<p>Your wallpaper preview now follows the dimming slider all the way down to zero. This update also improves how Artlock picks the right cover when you switch music apps.</p>\n<h2>Setup and previews</h2>\n<ul>\n<li>Step 1 shows your original background at full brightness. Step 2 previews blur and dimming as you drag the sliders.</li>\n<li>Removed the dark overlay from both previews. Text shadows keep the labels readable.</li>\n<li>Refreshed Now Playing and the music app picker, and added a Support on Ko-fi button in Settings.</li>\n</ul>\n<h2>Playback and artwork</h2>\n<ul>\n<li>Artlock follows the player you most recently started or resumed. Pausing another player no longer interrupts the active one.</li>\n<li>Artlock can pick up better artwork when it arrives after playback starts.</li>\n<li>Online artwork lookup respects your preference from the first track and gives matching song titles priority over other tracks on the same album.</li>\n</ul>\n<h3>Downloads</h3>\n<p>Download <strong>artlock-1.2.1-release.apk</strong> below for Android 9 or newer.</p>\n<p><a href=\"https://github.com/draumaz/artlock/compare/1.2.0...1.2.1\">Full changelog</a></p>",
+          "assets": [
+            {
+              "name": "artlock-1.2.1-release.apk",
+              "size": 5677496,
+              "url": "https://github.com/draumaz/artlock/releases/download/1.2.1/artlock-1.2.1-release.apk",
+              "digest": "sha256:d5eef3362b631f02a8d919eaaf9673cab91cbf3ae18945cfbbec37014784fbc8"
+            }
+          ]
+        },
         {
           "tag": "1.2.0",
           "name": "1.2.0",
@@ -112,10 +128,26 @@
         "description": "HideNav hides the gesture navigation pill on Pixel phones without root using Shizuku.",
         "license": "GPL-3.0",
         "defaultBranch": "main",
-        "pushedAt": "2026-12-16T02:25:55Z",
-        "stars": 2
+        "pushedAt": "2026-12-25T23:01:35Z",
+        "stars": 4
       },
       "releases": [
+        {
+          "tag": "1.0.4",
+          "name": "1.0.4",
+          "date": "2026-12-25T23:01:38Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/hidenav/releases/tag/1.0.4",
+          "bodyHtml": "<h1>HideNav v1.0.4</h1>\n<p>A reliability, polish, and dependency update release since v1.0.3.</p>\n<h2>What's Changed</h2>\n<h3>Reliability &amp; Bug Fixes</h3>\n<ul>\n<li><strong>Serialized shell service flag changes and Circle to Search replay</strong>: <code>DISABLE_HOME</code> updates, <code>checkForeground</code> fallback, and <code>longPressHandle</code> replay now all run on the shell handler thread with a <code>liftingForReplay</code> guard and <code>finally</code> cleanup so concurrent toggles can't race or leave replay stuck. Fixed injected tap <code>ACTION_UP</code> timing and clamped negative delays.</li>\n<li><strong>Non-blocking app respawn</strong>: Moved app-respawn shell commands off the shell handler thread onto a dedicated executor with <code>/dev/null</code> I/O redirection so task and gesture handling never stalls.</li>\n<li><strong>No startup/respawn pill flicker</strong>: With \"Show outside apps\" enabled, HideNav now waits for the initial foreground report before toggling the pill on startup or respawn.</li>\n<li><strong>Improved bridge and keep-alive recovery</strong>: Moved <code>SYSTEM_ALERT_WINDOW</code> shell grants off the main thread, improved dead-binder recovery and bind timeouts, and tracked <code>KeepAliveService</code> live state so HideNav self-heals if the service is stopped externally.</li>\n<li><strong>Touch zone hardening &amp; dynamic sizing</strong>: Prevented tap pass-through self-tap loops, fixed cover-fade vs. hold and multi-touch edge cases, and switched overlay sizing to public <code>WindowMetrics</code> with dynamic configuration updates.</li>\n<li><strong>Hardened luminance capture</strong>: Guarded against invalid crop rects and bitmap leaks, with fallback from Android 17's <code>ScreenCaptureInternal</code> to Android 14–16's <code>ScreenCapture</code> API.</li>\n</ul>\n<h3>UI &amp; Polish</h3>\n<ul>\n<li><strong>Localization &amp; semantics</strong>: Localized the \"Support on Ko-fi\" button (including Russian) and removed dead click feedback and disabled wrapper semantics on non-interactive status and switch rows.</li>\n<li><strong>Lint &amp; manifest cleanup</strong>: Validated <code>BootReceiver</code> broadcast actions, added explicit <code>dataExtractionRules</code> for <code>settings.xml</code>, and removed obsolete API-level resource qualifiers.</li>\n</ul>\n<h3>Dependencies</h3>\n<ul>\n<li>Updated Gradle to 9.9.4, AGP to 9.5.3, Kotlin to 2.5.0, <code>core-ktx</code> to 1.20.0, <code>activity-compose</code> to 1.13.1, and Compose BOM to <code>2026.12.00</code>.</li>\n</ul>\n<p><strong>Full Changelog</strong>: <a class=\"commit-link\" href=\"https://github.com/draumaz/hidenav/compare/1.0.3...1.0.4\"><tt>1.0.3...1.0.4</tt></a></p>\n<h3>Downloads</h3>\n<ul>\n<li><code>hidenav-1.0.4-release.apk</code></li>\n</ul>",
+          "assets": [
+            {
+              "name": "hidenav-1.0.4-release.apk",
+              "size": 1852264,
+              "url": "https://github.com/draumaz/hidenav/releases/download/1.0.4/hidenav-1.0.4-release.apk",
+              "digest": "sha256:26254a89f35ff4032f018729e506d27906ad3efc1a2e5c9f36e177e07e3133b2"
+            }
+          ]
+        },
         {
           "tag": "1.0.3",
           "name": "1.0.3",
@@ -154,7 +186,7 @@
           "date": "2026-11-09T03:26:31Z",
           "prerelease": false,
           "url": "https://github.com/draumaz/hidenav/releases/tag/1.0.1",
-          "bodyHtml": "<h2>What's new</h2>\n<h3>Show on home and lock screen</h3>\n<p align=\"center\">\n  <gh:secured-asset-reference resource_type=\"UserAsset\" resource_id=\"699248973\"></gh:secured-asset-reference></p><details open=\"\" class=\"details-reset border rounded-2\">\n  <summary class=\"tmp-px-3 py-2\">\n    <svg aria-hidden=\"true\" data-component=\"Octicon\" height=\"16\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" data-view-component=\"true\" class=\"octicon octicon-device-camera-video\">\n    <path d=\"M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z\"></path>\n</svg>\n    <span class=\"m-1\">show-outside-apps.mp4</span>\n    <span class=\"dropdown-caret\"></span>\n  </summary>\n\n  <video src=\"https://github.com/user-attachments/assets/6249b4ad-bfaa-4ced-8d5f-c9145e1d5f33\" data-canonical-src=\"https://github.com/user-attachments/assets/6249b4ad-bfaa-4ced-8d5f-c9145e1d5f33\" controls=\"controls\" muted=\"muted\" class=\"d-block rounded-bottom-2 border-top width-fit\" style=\"max-height:640px; min-height: 200px\">\n\n  </video>\n</details>\n\n<p></p>\n<p>A new <strong>Show outside apps</strong> setting keeps the pill visible on the home screen, in Recents and on the lock screen, and hides it once an app opens. On the home screen, the launcher handles long presses itself as usual.</p>\n<h3>No more pill flash during Circle to Search</h3>\n<p align=\"center\">\n  <gh:secured-asset-reference resource_type=\"UserAsset\" resource_id=\"699248969\"></gh:secured-asset-reference></p><details open=\"\" class=\"details-reset border rounded-2\">\n  <summary class=\"tmp-px-3 py-2\">\n    <svg aria-hidden=\"true\" data-component=\"Octicon\" height=\"16\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" data-view-component=\"true\" class=\"octicon octicon-device-camera-video\">\n    <path d=\"M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z\"></path>\n</svg>\n    <span class=\"m-1\">circle-to-search-dark.mp4</span>\n    <span class=\"dropdown-caret\"></span>\n  </summary>\n\n  <video src=\"https://github.com/user-attachments/assets/0204bddb-3c19-4fd6-bfe4-6e88470ef9e8\" data-canonical-src=\"https://github.com/user-attachments/assets/0204bddb-3c19-4fd6-bfe4-6e88470ef9e8\" controls=\"controls\" muted=\"muted\" class=\"d-block rounded-bottom-2 border-top width-fit\" style=\"max-height:640px; min-height: 200px\">\n\n  </video>\n</details>\n\n  <details open=\"\" class=\"details-reset border rounded-2\">\n  <summary class=\"tmp-px-3 py-2\">\n    <svg aria-hidden=\"true\" data-component=\"Octicon\" height=\"16\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" data-view-component=\"true\" class=\"octicon octicon-device-camera-video\">\n    <path d=\"M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z\"></path>\n</svg>\n    <span class=\"m-1\">circle-to-search-light.mp4</span>\n    <span class=\"dropdown-caret\"></span>\n  </summary>\n\n  <video src=\"https://private-user-images.githubusercontent.com/77967471/699248961-d6fd30da-f706-42e1-8304-aea14f151b8a.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTc4OTkxNzgsIm5iZiI6MTc5Nzg5ODg3OCwicGF0aCI6Ii83Nzk2NzQ3MS82OTkyNDg5NjEtZDZmZDMwZGEtZjcwNi00MmUxLTgzMDQtYWVhMTRmMTUxYjhhLm1wND9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMjIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjIyVDAwMjExOFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNkYjQ4YWQ3MmM3OWRiN2VmMjllN2Q0MTg5YmQzYmFiOTA4OWViYjI4ODhmY2U4MzYyZjdmOGY3MTYwMzYyODkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRm1wNCJ9.VT_uXEZBC7RYqKFj90tE_yv9fTNEnTXFdRN8qx5lSAw\" data-canonical-src=\"https://private-user-images.githubusercontent.com/77967471/699248961-d6fd30da-f706-42e1-8304-aea14f151b8a.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTc4OTkxNzgsIm5iZiI6MTc5Nzg5ODg3OCwicGF0aCI6Ii83Nzk2NzQ3MS82OTkyNDg5NjEtZDZmZDMwZGEtZjcwNi00MmUxLTgzMDQtYWVhMTRmMTUxYjhhLm1wND9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMjIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjIyVDAwMjExOFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNkYjQ4YWQ3MmM3OWRiN2VmMjllN2Q0MTg5YmQzYmFiOTA4OWViYjI4ODhmY2U4MzYyZjdmOGY3MTYwMzYyODkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRm1wNCJ9.VT_uXEZBC7RYqKFj90tE_yv9fTNEnTXFdRN8qx5lSAw\" controls=\"controls\" muted=\"muted\" class=\"d-block rounded-bottom-2 border-top width-fit\" style=\"max-height:640px; min-height: 200px\">\n\n  </video>\n</details>\n\n<p></p>\n<p>Holding to start Circle to Search used to flash Launcher's pill for a moment. HideNav now fades in its own copy of the pill to cover it, then fades it out smoothly. The copy matches what's behind it: white over dark content, black over light content. Circle to Search is just as fast as before (about 640 ms on a Pixel 9).</p>\n<h3>Survives being killed while locked</h3>\n<p>On the lock screen, Android could kill HideNav to free memory. Circle to Search and \"Show outside apps\" then stayed broken until you opened the app again. Now the Shizuku service restarts HideNav in the background after you unlock. It backs off if the app keeps dying, and it never restarts an app you force-stopped.</p>\n<h3>Other changes</h3>\n<ul>\n<li>Added a Russian translation (Circle to Search uses Google's name, «Обвести и найти»)</li>\n<li>The whole settings page now scrolls as one, with the footer at the bottom</li>\n<li>The footer now credits the author and links to their GitHub profile</li>\n</ul>\n<h2>Upgrading</h2>\n<p>Install over 1.0.0 as usual. Shizuku restarts HideNav's shell service after the update, so the new behaviour works right away without re-authorizing.</p>\n<p><strong>Full changelog:</strong> <a class=\"commit-link\" href=\"https://github.com/draumaz/hidenav/compare/1.0.0...1.0.1\"><tt>1.0.0...1.0.1</tt></a></p>",
+          "bodyHtml": "<h2>What's new</h2>\n<h3>Show on home and lock screen</h3>\n<p align=\"center\">\n  <gh:secured-asset-reference resource_type=\"UserAsset\" resource_id=\"699248973\"></gh:secured-asset-reference></p><details open=\"\" class=\"details-reset border rounded-2\">\n  <summary class=\"tmp-px-3 py-2\">\n    <svg aria-hidden=\"true\" data-component=\"Octicon\" height=\"16\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" data-view-component=\"true\" class=\"octicon octicon-device-camera-video\">\n    <path d=\"M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z\"></path>\n</svg>\n    <span class=\"m-1\">show-outside-apps.mp4</span>\n    <span class=\"dropdown-caret\"></span>\n  </summary>\n\n  <video src=\"https://github.com/user-attachments/assets/6249b4ad-bfaa-4ced-8d5f-c9145e1d5f33\" data-canonical-src=\"https://github.com/user-attachments/assets/6249b4ad-bfaa-4ced-8d5f-c9145e1d5f33\" controls=\"controls\" muted=\"muted\" class=\"d-block rounded-bottom-2 border-top width-fit\" style=\"max-height:640px; min-height: 200px\">\n\n  </video>\n</details>\n\n<p></p>\n<p>A new <strong>Show outside apps</strong> setting keeps the pill visible on the home screen, in Recents and on the lock screen, and hides it once an app opens. On the home screen, the launcher handles long presses itself as usual.</p>\n<h3>No more pill flash during Circle to Search</h3>\n<p align=\"center\">\n  <gh:secured-asset-reference resource_type=\"UserAsset\" resource_id=\"699248969\"></gh:secured-asset-reference></p><details open=\"\" class=\"details-reset border rounded-2\">\n  <summary class=\"tmp-px-3 py-2\">\n    <svg aria-hidden=\"true\" data-component=\"Octicon\" height=\"16\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" data-view-component=\"true\" class=\"octicon octicon-device-camera-video\">\n    <path d=\"M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z\"></path>\n</svg>\n    <span class=\"m-1\">circle-to-search-dark.mp4</span>\n    <span class=\"dropdown-caret\"></span>\n  </summary>\n\n  <video src=\"https://github.com/user-attachments/assets/0204bddb-3c19-4fd6-bfe4-6e88470ef9e8\" data-canonical-src=\"https://github.com/user-attachments/assets/0204bddb-3c19-4fd6-bfe4-6e88470ef9e8\" controls=\"controls\" muted=\"muted\" class=\"d-block rounded-bottom-2 border-top width-fit\" style=\"max-height:640px; min-height: 200px\">\n\n  </video>\n</details>\n\n  <details open=\"\" class=\"details-reset border rounded-2\">\n  <summary class=\"tmp-px-3 py-2\">\n    <svg aria-hidden=\"true\" data-component=\"Octicon\" height=\"16\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" data-view-component=\"true\" class=\"octicon octicon-device-camera-video\">\n    <path d=\"M16 3.75v8.5a.75.75 0 0 1-1.136.643L11 10.575v.675A1.75 1.75 0 0 1 9.25 13h-7.5A1.75 1.75 0 0 1 0 11.25v-6.5C0 3.784.784 3 1.75 3h7.5c.966 0 1.75.784 1.75 1.75v.675l3.864-2.318A.75.75 0 0 1 16 3.75Zm-6.5 1a.25.25 0 0 0-.25-.25h-7.5a.25.25 0 0 0-.25.25v6.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-6.5ZM11 8.825l3.5 2.1v-5.85l-3.5 2.1Z\"></path>\n</svg>\n    <span class=\"m-1\">circle-to-search-light.mp4</span>\n    <span class=\"dropdown-caret\"></span>\n  </summary>\n\n  <video src=\"https://private-user-images.githubusercontent.com/77967471/699248961-d6fd30da-f706-42e1-8304-aea14f151b8a.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTgyNjY5NDUsIm5iZiI6MTc5ODI2NjY0NSwicGF0aCI6Ii83Nzk2NzQ3MS82OTkyNDg5NjEtZDZmZDMwZGEtZjcwNi00MmUxLTgzMDQtYWVhMTRmMTUxYjhhLm1wND9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMjYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjI2VDA2MzA0NVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTllNmRlYzAzNTlkY2FjMjAyNDBmNTA4MGM2ZmVkYWNlNjY4NDhjYzg5NWMxZDA1ODgzNTgxNjBmODc0Njk1ZjMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRm1wNCJ9.uwtP2x27xJSQNLh7Zs9oco3S_DXG0CJHngJb0ihiNYE\" data-canonical-src=\"https://private-user-images.githubusercontent.com/77967471/699248961-d6fd30da-f706-42e1-8304-aea14f151b8a.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTgyNjY5NDUsIm5iZiI6MTc5ODI2NjY0NSwicGF0aCI6Ii83Nzk2NzQ3MS82OTkyNDg5NjEtZDZmZDMwZGEtZjcwNi00MmUxLTgzMDQtYWVhMTRmMTUxYjhhLm1wND9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMjYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjI2VDA2MzA0NVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTllNmRlYzAzNTlkY2FjMjAyNDBmNTA4MGM2ZmVkYWNlNjY4NDhjYzg5NWMxZDA1ODgzNTgxNjBmODc0Njk1ZjMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRm1wNCJ9.uwtP2x27xJSQNLh7Zs9oco3S_DXG0CJHngJb0ihiNYE\" controls=\"controls\" muted=\"muted\" class=\"d-block rounded-bottom-2 border-top width-fit\" style=\"max-height:640px; min-height: 200px\">\n\n  </video>\n</details>\n\n<p></p>\n<p>Holding to start Circle to Search used to flash Launcher's pill for a moment. HideNav now fades in its own copy of the pill to cover it, then fades it out smoothly. The copy matches what's behind it: white over dark content, black over light content. Circle to Search is just as fast as before (about 640 ms on a Pixel 9).</p>\n<h3>Survives being killed while locked</h3>\n<p>On the lock screen, Android could kill HideNav to free memory. Circle to Search and \"Show outside apps\" then stayed broken until you opened the app again. Now the Shizuku service restarts HideNav in the background after you unlock. It backs off if the app keeps dying, and it never restarts an app you force-stopped.</p>\n<h3>Other changes</h3>\n<ul>\n<li>Added a Russian translation (Circle to Search uses Google's name, «Обвести и найти»)</li>\n<li>The whole settings page now scrolls as one, with the footer at the bottom</li>\n<li>The footer now credits the author and links to their GitHub profile</li>\n</ul>\n<h2>Upgrading</h2>\n<p>Install over 1.0.0 as usual. Shizuku restarts HideNav's shell service after the update, so the new behaviour works right away without re-authorizing.</p>\n<p><strong>Full changelog:</strong> <a class=\"commit-link\" href=\"https://github.com/draumaz/hidenav/compare/1.0.0...1.0.1\"><tt>1.0.0...1.0.1</tt></a></p>",
           "assets": [
             {
               "name": "hidenav-1.0.1-release.apk",
@@ -471,10 +503,32 @@
         "description": "Your beautiful, offline nutrition summary, powered by Health Connect.",
         "license": "GPL-3.0",
         "defaultBranch": "main",
-        "pushedAt": "2026-12-21T04:33:32Z",
+        "pushedAt": "2026-12-26T06:09:51Z",
         "stars": 1
       },
       "releases": [
+        {
+          "tag": "1.9.9",
+          "name": "1.9.9",
+          "date": "2026-12-25T22:54:34Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/sustenance/releases/tag/1.9.9",
+          "bodyHtml": "<h2>Changes since 1.9.8</h2>\n<h3>Weight tracking</h3>\n<ul>\n<li>Today now shows your latest weight from Health Connect. Choose pounds or kilograms in Settings.</li>\n<li>Set an optional target in Daily goals. The progress bar fills as you approach your target from either direction. Leave it blank to track trends without a goal.</li>\n</ul>\n<h3>Optional multi-device sync</h3>\n<ul>\n<li>Run the <a href=\"https://github.com/draumaz/sustenance/tree/1.9.9/server#quick-start\">self-hosted sync server</a> with Docker Compose to sync food logs, daily calories burned and weight across Android devices. Sustenance still works locally without a server.</li>\n<li>Choose whether to sync daily goals and app preferences, including fasting rules and pinned foods. When you enable either option, Sustenance checks the server for existing values first. AI API keys stay on your device.</li>\n<li>With sync enabled, pull down on Today or reopen the app to fetch changes. Settings shows progress and lets you stop a sync or start a full re-sync.</li>\n<li>The server includes a web dashboard with a calendar for browsing past days and an admin panel. Compressed transfers and daily burn totals reduce the amount of data sent.</li>\n</ul>\n<h3>Dashboard and navigation</h3>\n<ul>\n<li>Dynamic colours bring stronger contrast to cards and menus. Metric values stay readable across partially filled progress bars, and the fasting timer now matches the other tiles.</li>\n<li>Long values and nutrient rows adapt to narrow screens and larger text. Goal fields, food review controls and navigation labels also have more room.</li>\n<li>Swiping back from Settings or Insights fades into Today with a subtle sweep that follows your gesture. The pencil buttons in Insights now give tap feedback.</li>\n</ul>\n<h3>Home screen widgets</h3>\n<ul>\n<li>Widget text adapts to the available space, including small tiles and larger system fonts.</li>\n<li>The fasting widget fills to the edge and shows rising bubbles when you reach your goal.</li>\n</ul>\n<h3>AI food logging</h3>\n<ul>\n<li>Sustenance retries temporary Gemini failures and distinguishes a busy model from an invalid model name.</li>\n<li>OpenRouter now shows more specific provider errors and retries with a simpler JSON request when a provider rejects the response schema.</li>\n</ul>\n<h3>Downloads</h3>\n<ul>\n<li><strong>Android phone or foldable</strong> — <code>sustenance-v1.9.9.apk</code></li>\n<li><strong>Wear OS companion</strong> — <code>sustenance-wear-v1.9.9.apk</code></li>\n</ul>\n<p>Both APKs use the same signing key so the watch can sync with the phone over the Wear OS Data Layer.</p>",
+          "assets": [
+            {
+              "name": "sustenance-v1.9.9.apk",
+              "size": 9274749,
+              "url": "https://github.com/draumaz/sustenance/releases/download/1.9.9/sustenance-v1.9.9.apk",
+              "digest": "sha256:cb26c9c034184024e6d79c4f9f8943109d767f619371ed2aa78b1dbb4c540e0f"
+            },
+            {
+              "name": "sustenance-wear-v1.9.9.apk",
+              "size": 2424400,
+              "url": "https://github.com/draumaz/sustenance/releases/download/1.9.9/sustenance-wear-v1.9.9.apk",
+              "digest": "sha256:e4df1165257c97990f55fcfcccb57ef56d6d8b42c05179bcf88c9bf99b313644"
+            }
+          ]
+        },
         {
           "tag": "1.9.8",
           "name": "1.9.8",
@@ -584,22 +638,6 @@
               "digest": "sha256:bb2a868d64fff23467707bf370f54422926ae4cf672e7ebcebee8a5d48b9542b"
             }
           ]
-        },
-        {
-          "tag": "1.9.3",
-          "name": "1.9.3",
-          "date": "2026-11-17T01:50:54Z",
-          "prerelease": false,
-          "url": "https://github.com/draumaz/sustenance/releases/tag/1.9.3",
-          "bodyHtml": "<h2>Sustenance 1.9.3</h2>\n<h3>New</h3>\n<ul>\n<li><strong>Search your food history.</strong> While History is open, a search box grows out of the navigation pill. It filters by food name, ignoring case, and shows \"No matching foods\" when nothing matches.</li>\n<li><strong>Web lookups for text-only logs.</strong> If you type a food in batch mode without taking a photo, Gemini now uses Google Search to find the product's published nutrition facts. It copies them exactly, scales them to any quantity you give, and names its source in the explanation. Terse entries like \"c4 cereal killer\" are read as a brand plus a product.\n<ul>\n<li>Search has its own quota, which is very small or zero on Gemini's free tier. If a search request is refused, it's retried without search using the model's own knowledge, and the explanation says so. Photo logging and plain requests aren't affected, and the quota-exceeded toast no longer appears just because search was refused.</li>\n</ul>\n</li>\n</ul>\n<h3>Changed</h3>\n<ul>\n<li><strong>History works in batch mode.</strong> The batch toolbar's gallery button now opens History. Tapping Add there takes you back to the viewfinder and keeps your batch. The gallery is now a button next to the flashlight in the viewfinder.</li>\n<li><strong>Back closes the camera in one step.</strong> It used to stop at single-shot capture first. Now it always goes straight back to Today, even while an analysis is running.</li>\n<li><strong>Logging from History takes you to Today.</strong> Once the entry is saved, History and the camera close so you can see the food on Today. If saving fails, History stays open so you can try again.</li>\n</ul>\n<h3>Fixed</h3>\n<ul>\n<li>When you back out of batch mode, the gallery button no longer disappears early. It now animates out together with the flashlight.</li>\n<li>Settings rows no longer replay their reveal animations and switch movements each time you scroll back to them. They now animate only once, when Settings opens.</li>\n</ul>\n<h3>Other</h3>\n<ul>\n<li>The README screenshots were retaken from the current build.</li>\n</ul>",
-          "assets": [
-            {
-              "name": "sustenance-1.9.3-release.apk",
-              "size": 9263716,
-              "url": "https://github.com/draumaz/sustenance/releases/download/1.9.3/sustenance-1.9.3-release.apk",
-              "digest": "sha256:3d2eb4ad5ca9e3d888a84e0669dcc6417d39076c315c3cc927a00abdebc0df73"
-            }
-          ]
         }
       ]
     },
@@ -655,6 +693,164 @@
         "stars": 0
       },
       "releases": []
+    }
+  },
+  "repos": {
+    "draumaz/artlock": {
+      "pushedAt": "2026-12-26T06:19:32Z",
+      "latestRelease": {
+        "tag": "1.2.1",
+        "date": "2026-12-26T06:19:46Z",
+        "url": "https://github.com/draumaz/artlock/releases/tag/1.2.1"
+      }
+    },
+    "draumaz/flick": {
+      "pushedAt": "2026-12-16T02:30:58Z",
+      "latestRelease": null
+    },
+    "draumaz/jaffamod": {
+      "pushedAt": "2026-10-29T23:13:46Z",
+      "latestRelease": null
+    },
+    "draumaz/lull": {
+      "pushedAt": "2026-12-16T05:32:50Z",
+      "latestRelease": {
+        "tag": "v1.0.0",
+        "date": "2026-12-16T05:32:56Z",
+        "url": "https://github.com/draumaz/lull/releases/tag/v1.0.0"
+      }
+    },
+    "draumaz/hidenav": {
+      "pushedAt": "2026-12-25T23:01:35Z",
+      "latestRelease": {
+        "tag": "1.0.4",
+        "date": "2026-12-25T23:01:38Z",
+        "url": "https://github.com/draumaz/hidenav/releases/tag/1.0.4"
+      }
+    },
+    "draumaz/tabletop": {
+      "pushedAt": "2026-12-09T01:42:56Z",
+      "latestRelease": null
+    },
+    "draumaz/wearos-expandnotif": {
+      "pushedAt": "2026-12-16T02:30:59Z",
+      "latestRelease": {
+        "tag": "v1.0.0",
+        "date": "2026-11-29T05:33:28Z",
+        "url": "https://github.com/draumaz/wearos-expandnotif/releases/tag/v1.0.0"
+      }
+    },
+    "draumaz/kuu-root": {
+      "pushedAt": "2026-12-21T23:13:20Z",
+      "latestRelease": null
+    },
+    "draumaz/lexeme": {
+      "pushedAt": "2026-12-16T02:30:49Z",
+      "latestRelease": {
+        "tag": "1.0.5",
+        "date": "2026-12-15T05:38:44Z",
+        "url": "https://github.com/draumaz/lexeme/releases/tag/1.0.5"
+      }
+    },
+    "draumaz/wristbridge": {
+      "pushedAt": "2026-11-29T05:31:07Z",
+      "latestRelease": {
+        "tag": "1.0.1",
+        "date": "2026-11-29T05:31:08Z",
+        "url": "https://github.com/draumaz/wristbridge/releases/tag/1.0.1"
+      }
+    },
+    "draumaz/nickel": {
+      "pushedAt": "2026-12-16T02:30:53Z",
+      "latestRelease": {
+        "tag": "1.0.3",
+        "date": "2026-11-23T11:59:41Z",
+        "url": "https://github.com/draumaz/nickel/releases/tag/1.0.3"
+      }
+    },
+    "draumaz/sustenance": {
+      "pushedAt": "2026-12-26T06:09:51Z",
+      "latestRelease": {
+        "tag": "1.9.9",
+        "date": "2026-12-25T22:54:34Z",
+        "url": "https://github.com/draumaz/sustenance/releases/tag/1.9.9"
+      }
+    },
+    "draumaz/twopane": {
+      "pushedAt": "2026-12-16T21:52:07Z",
+      "latestRelease": {
+        "tag": "1.1.0",
+        "date": "2026-12-16T21:52:11Z",
+        "url": "https://github.com/draumaz/twopane/releases/tag/1.1.0"
+      }
+    },
+    "draumaz/duo-screen-picker": {
+      "pushedAt": "2026-12-22T00:20:40Z",
+      "latestRelease": null
+    },
+    "draumaz/duo-de": {
+      "pushedAt": "2026-12-26T02:35:03Z",
+      "latestRelease": {
+        "tag": "v2026.12.23",
+        "date": "2026-12-23T12:54:48Z",
+        "url": "https://github.com/draumaz/kuu/releases/tag/v2026.12.23"
+      }
+    },
+    "draumaz/kestrel": {
+      "pushedAt": "2026-12-19T03:17:49Z",
+      "latestRelease": {
+        "tag": "v1.0.0",
+        "date": "2026-12-15T05:36:24Z",
+        "url": "https://github.com/draumaz/kestrel/releases/tag/v1.0.0"
+      }
+    },
+    "draumaz/splitswipe": {
+      "pushedAt": "2026-12-16T02:02:51Z",
+      "latestRelease": {
+        "tag": "v1.0.0",
+        "date": "2026-12-16T02:02:52Z",
+        "url": "https://github.com/draumaz/splitswipe/releases/tag/v1.0.0"
+      }
+    },
+    "draumaz/hearth": {
+      "pushedAt": "2026-12-26T04:24:53Z",
+      "latestRelease": {
+        "tag": "1.0.2",
+        "date": "2026-12-21T03:11:25Z",
+        "url": "https://github.com/draumaz/hearth/releases/tag/1.0.2"
+      }
+    },
+    "draumaz/adbtile": {
+      "pushedAt": "2026-12-16T07:54:32Z",
+      "latestRelease": {
+        "tag": "1.0.0",
+        "date": "2026-11-29T05:23:32Z",
+        "url": "https://github.com/draumaz/adbtile/releases/tag/1.0.0"
+      }
+    },
+    "draumaz/snapswitch": {
+      "pushedAt": "2026-12-16T02:31:01Z",
+      "latestRelease": null
+    },
+    "draumaz/agentic-keepawake": {
+      "pushedAt": "2026-12-04T06:09:56Z",
+      "latestRelease": null
+    },
+    "draumaz/kdeconnect-scrcpy": {
+      "pushedAt": "2026-11-25T03:47:12Z",
+      "latestRelease": null
+    },
+    "draumaz/kernel_microsoft_surfaceduo": {
+      "pushedAt": "2026-12-26T02:32:27Z",
+      "latestRelease": null
+    },
+    "draumaz/treble_experimentations": {
+      "pushedAt": "2026-12-07T12:07:13Z",
+      "latestRelease": null
+    },
+    "draumaz/treble_manifest": {
+      "pushedAt": "2026-12-07T12:04:42Z",
+      "latestRelease": null
     }
   }
 }

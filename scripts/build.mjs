@@ -1,10 +1,10 @@
 // Builds the static site into dist/. Reads content/ (apps, site settings and the
 // release data from `npm run sync`), writes one page per app, and bundles the
 // M3E components the pages use into a single script with esbuild.
-import { mkdirSync, rmSync, writeFileSync, cpSync, existsSync } from "node:fs";
+import { mkdirSync, rmSync, readFileSync, writeFileSync, cpSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { build } from "esbuild";
-import { root, contentDir, loadSite, loadApps, loadReleases, markdown, esc } from "./lib.mjs";
+import { root, contentDir, loadSite, loadApps, loadLandingRepos, loadReleases, latestReleaseOf, formatVersion, maxIsoDate, markdown, esc } from "./lib.mjs";
 
 const dist = join(root, "dist");
 const site = loadSite();
@@ -24,7 +24,6 @@ for (const app of apps) {
 // Formatting
 
 const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const monthFmt = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 const fmtDate = (iso) => (iso ? dateFmt.format(new Date(iso)) : "");
 const fmtSize = (b) => (b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`);
 
@@ -42,8 +41,7 @@ function mark(app, size) {
 }
 
 function latestRelease(slug) {
-  const r = releases.apps[slug]?.releases ?? [];
-  return r.find((x) => !x.prerelease) ?? r[0] ?? null;
+  return latestReleaseOf(releases.apps[slug]?.releases);
 }
 
 function licenseOf(app) {
@@ -117,69 +115,73 @@ const footer = (base) => `<footer class="site-footer">
 </footer>`;
 
 // ---------------------------------------------------------------------------
-// Home page
+// Landing page (hydrates root index.html with synced release and push data)
 
-function appCard(app) {
+const landingRepos = loadLandingRepos();
+
+function repoInfoFor(repo) {
+  const info = releases.repos?.[repo];
+  if (info) return info;
+  const app = apps.find((a) => a.repo === repo);
+  if (!app) return null;
   const rel = latestRelease(app.slug);
-  const also = (app.alsoOn ?? []).map((p) => platforms.get(p)?.name).filter(Boolean);
-  const meta = rel
-    ? `Version ${esc(rel.tag.replace(/^v/, ""))} · ${monthFmt.format(new Date(rel.date))}`
-    : "Build from source";
-  return `<m3e-theme color="${app.color}" class="card-theme">
-<m3e-card actionable href="${app.slug}/" class="app-card">
-  <div slot="content" class="app-card-body">
-    ${mark(app, "sm")}
-    <div class="app-card-text">
-      <h3 class="app-name">${esc(app.name)}</h3>
-      <p class="app-tagline">${esc(app.tagline)}</p>
-      <p class="app-meta">${meta}${also.length ? ` · Also on ${also.join(", ")}` : ""}</p>
-    </div>
-  </div>
-</m3e-card>
-</m3e-theme>`;
+  return {
+    pushedAt: releases.apps[app.slug]?.repo?.pushedAt ?? null,
+    latestRelease: rel ? { tag: rel.tag, date: rel.date, url: rel.url } : null,
+  };
 }
 
-function homePage() {
-  const sections = site.platforms
-    .map((p) => {
-      const list = apps.filter((a) => a.platform === p.id);
-      if (!list.length) return "";
-      return `<section class="platform" id="${p.id}" aria-labelledby="h-${p.id}">
-  <header class="platform-head">
-    ${icon(p.icon, 'class="platform-icon" aria-hidden="true"')}
-    <div>
-      <h2 id="h-${p.id}">${esc(p.name)}</h2>
-      <p>${esc(p.blurb)}</p>
-    </div>
-  </header>
-  <div class="card-grid">
-${list.map(appCard).join("\n")}
-  </div>
-</section>`;
-    })
-    .join("\n");
+function buildLandingPage() {
+  let html = readFileSync(join(root, "index.html"), "utf8");
+  let matched = 0;
 
-  const jump = site.platforms
-    .filter((p) => apps.some((a) => a.platform === p.id))
-    .map((p) => `<a class="jump-link" href="#${p.id}">${icon(p.icon, 'aria-hidden="true"')}${esc(p.name)}</a>`)
-    .join("");
+  html = html.replace(/<md-card\b([^>]*\bdata-repo="([^"]+)"[^>]*)>([\s\S]*?)<\/md-card>/g, (full, rawAttrs, repo, inner) => {
+    matched++;
+    const info = repoInfoFor(repo);
+    if (!info) return full;
 
-  return page({
-    title: `${site.title}: apps`,
-    description: site.description,
-    base: "",
-    color: site.color,
-    body: `${topBar({ base: "" })}
-<main class="wrap">
-  <div class="intro">
-    <h1>Apps</h1>
-    <p>${esc(site.intro)}</p>
-    <nav class="jump" aria-label="Platforms">${jump}</nav>
-  </div>
-  ${sections}
-</main>
-${footer("")}`,
+    const rel = info.latestRelease ?? null;
+    const pushedAt = info.pushedAt ?? "";
+    const updatedIso = maxIsoDate(pushedAt, rel?.date);
+    const updatedDate = updatedIso ? updatedIso.slice(0, 10) : "";
+
+    const cleanedAttrs = rawAttrs
+      .replace(/\s+data-(?:pushed-at|updated|tag|release-date)="[^"]*"/g, "");
+    const attrs = `${cleanedAttrs} data-pushed-at="${esc(pushedAt)}" data-updated="${esc(updatedIso ?? "")}" data-tag="${esc(rel?.tag ?? "")}" data-release-date="${esc(rel?.date ?? "")}"`;
+
+    let meta;
+    if (rel && updatedDate) {
+      meta = `<p class="project-meta">\n  <a href="https://github.com/${esc(repo)}/releases/latest" target="_blank">Version ${esc(formatVersion(rel.tag))}</a>\n  · Updated <time datetime="${updatedDate}">${updatedDate}</time>\n</p>`;
+    } else if (updatedDate) {
+      meta = `<p class="project-meta">Updated <time datetime="${updatedDate}">${updatedDate}</time></p>`;
+    } else if (rel) {
+      meta = `<p class="project-meta"><a href="https://github.com/${esc(repo)}/releases/latest" target="_blank">Version ${esc(formatVersion(rel.tag))}</a></p>`;
+    }
+
+    let nextInner = meta ? inner.replace(/<p class="project-meta">[\s\S]*?<\/p>/, meta) : inner;
+
+    if (rel) {
+      nextInner = nextInner.replace(/<div class="project-card-links">([\s\S]*?)<\/div>/, (linksBlock, linksInner) => {
+        if (linksInner.includes("/releases/latest")) return linksBlock;
+        return `<div class="project-card-links">${linksInner.trimEnd()}\n              <a href="https://github.com/${esc(repo)}/releases/latest" target="_blank">Latest release</a>\n            </div>`;
+      });
+    }
+
+    return `<md-card${attrs}>${nextInner}</md-card>`;
   });
+
+  if (matched !== landingRepos.length) {
+    throw new Error(`index.html: hydrated ${matched} data-repo cards, expected ${landingRepos.length}`);
+  }
+
+  if (releases.fetchedAt) {
+    html = html.replace(
+      /<time data-fetched-at datetime="[^"]*">[\s\S]*?<\/time>/,
+      `<time data-fetched-at datetime="${esc(releases.fetchedAt)}">${fmtDate(releases.fetchedAt)}</time>`
+    );
+  }
+
+  return html;
 }
 
 // ---------------------------------------------------------------------------
@@ -345,7 +347,7 @@ ${footer(base)}`,
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, "assets"), { recursive: true });
 
-writeFileSync(join(dist, "index.html"), homePage());
+writeFileSync(join(dist, "index.html"), buildLandingPage());
 for (const app of apps) {
   mkdirSync(join(dist, app.slug), { recursive: true });
   writeFileSync(join(dist, app.slug, "index.html"), appPage(app));
@@ -369,10 +371,14 @@ await build({
   logLevel: "warning",
 });
 
+cpSync(join(root, "styles.css"), join(dist, "styles.css"));
+cpSync(join(root, "theme.css"), join(dist, "theme.css"));
+cpSync(join(root, "kuu-symbol.webp"), join(dist, "kuu-symbol.webp"));
+cpSync(join(root, "src", "landing.js"), join(dist, "landing.js"));
 cpSync(join(root, "src", "site.css"), join(dist, "assets", "site.css"));
 cpSync(join(root, "src", "fonts", "google-sans-flex.woff2"), join(dist, "assets", "google-sans-flex.woff2"));
 cpSync(join(root, "src", "favicon.svg"), join(dist, "favicon.svg"));
 cpSync(join(contentDir, "media"), join(dist, "media"), { recursive: true });
 writeFileSync(join(dist, ".nojekyll"), "");
 
-console.log(`Built ${apps.length} app pages into dist/ (${usedIcons.size} icons, release data from ${releases.fetchedAt ?? "nowhere: run npm run sync"})`);
+console.log(`Built landing page (${landingRepos.length} cards) and ${apps.length} app pages into dist/ (${usedIcons.size} icons, release data from ${releases.fetchedAt ?? "nowhere: run npm run sync"})`);

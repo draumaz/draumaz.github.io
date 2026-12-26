@@ -3,9 +3,9 @@ name: Build and deploy
 on:
   push:
     branches: [main]
-  # Pick up new app releases even when this repo hasn't changed.
+  # Pick up new app commits and releases even when this repo hasn't changed.
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
   # An app repo's release workflow can trigger a rebuild right away (see AGENTS.md).
   repository_dispatch:
@@ -36,8 +36,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run build
-      - name: Serve the landing page at the site root
-        run: cp index.html styles.css theme.css kuu-symbol.webp dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
