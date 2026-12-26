@@ -106,6 +106,8 @@ function topBar({ base, back }) {
   <m3e-tooltip for="scheme" id="scheme-tip">Theme: follow system</m3e-tooltip>
   <m3e-icon-button slot="trailing" id="gh" href="https://github.com/${site.github}" aria-label="GitHub">${icon("code")}</m3e-icon-button>
   <m3e-tooltip for="gh">${esc(site.github)} on GitHub</m3e-tooltip>
+  ${site.kofi ? `<m3e-icon-button slot="trailing" id="kofi" href="${esc(site.kofi)}" aria-label="Ko-fi">${icon("local_cafe")}</m3e-icon-button>
+  <m3e-tooltip for="kofi">Support on Ko-fi</m3e-tooltip>` : ""}
 </m3e-app-bar>`;
 }
 
