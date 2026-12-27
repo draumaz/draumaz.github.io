@@ -125,33 +125,32 @@
         </header>
 
         <!-- Kuu -->
-        <md-card type="filled" class="project project--primary" data-repo="draumaz/duo-de">
+        <md-card type="filled" class="project project--primary" data-repo="draumaz/kuu">
           <div class="project-body">
             <div class="project-head">
               <div class="project-icon project-icon--kuu">
-                <img src="kuu-symbol.webp" alt="Kuu logo" width="96" height="63" />
+                <img src="kuu-symbol.webp" alt="Kuu logo" width="240" height="240" />
               </div>
               <div>
                 <h3 class="title">Kuu</h3>
-                <p class="tagline">A GSI-based Android 17 ROM that gives the Surface Duo a second life.</p>
+                <p class="tagline">Android 17 for the original Microsoft Surface Duo.</p>
                 <p class="project-meta">
-                  <a href="https://github.com/draumaz/duo-de/releases/latest" target="_blank">Version v2026.12.15</a>
-                  · Updated <time datetime="2026-12-15">2026-12-15</time>
+                  <a href="https://github.com/draumaz/kuu/releases/latest" target="_blank">Version v2026.12.23</a>
+                  · Updated <time datetime="2026-12-27">2026-12-27</time>
                 </p>
               </div>
             </div>
 
             <p>
-              Kuu is a clean AOSP-style GSI ROM for the Surface Duo and Surface Duo 2. It pairs
-              ponces' Treble AOSP images with desktop mode, a posture engine and dual-screen tweaks,
-              so the device switches between tablet, phone and peek modes as the hinge moves.
+              Open the Duo like a book to use two apps
+              side by side, or fold one screen back to keep using the app facing you.
             </p>
 
             <ul class="features">
-              <li><md-icon>devices</md-icon><span><strong>Posture-aware modes:</strong> switches between tablet, phone and peek modes based on hinge position and the active screen.</span></li>
-              <li><md-icon>picture_in_picture_alt</md-icon><span><strong>Floating and split windows:</strong> snap windows to the sides or corners, with 12L-style split screen.</span></li>
-              <li><md-icon>photo_camera</md-icon><span><strong>Both Duo generations:</strong> supports Surface Duo 2 cameras, pen input and wireless charging.</span></li>
-              <li><md-icon>system_update</md-icon><span><strong>Signed OTA updates:</strong> release keys and the PHH Treble updater keep builds verified and easy to update.</span></li>
+              <li><md-icon>devices</md-icon><span><strong>One app per screen.</strong> Open a link beside a conversation or keep a stopwatch next to a recipe.</span></li>
+              <li><md-icon>picture_in_picture_alt</md-icon><span><strong>Move apps.</strong> Drag an app’s top handle to the other screen to swap sides, or to the hinge to fill both screens.</span></li>
+              <li><md-icon>swipe</md-icon><span><strong>Move the dock.</strong> Swipe your favourite apps and the search bar across to the screen within reach.</span></li>
+              <li><md-icon>system_update</md-icon><span><strong>Signed OTA updates.</strong> Install new builds through the PHH Treble updater.</span></li>
             </ul>
 
             <md-chip-set class="tech">
@@ -163,34 +162,45 @@
             </md-chip-set>
 
             <div class="project-actions">
-              <md-button color="filled" href="https://github.com/draumaz/duo-de" target="_blank">
+              <md-button color="filled" href="https://github.com/draumaz/kuu" target="_blank">
                 <md-icon slot="icon">code</md-icon>
                 Source
               </md-button>
-              <md-button color="outlined" href="https://github.com/draumaz/duo-de/releases/latest" target="_blank">
+              <md-button color="outlined" href="https://github.com/draumaz/kuu/releases/latest" target="_blank">
                 <md-icon slot="icon">download</md-icon>
                 Latest release
               </md-button>
             </div>
             <p class="credit">
               Based on <a href="https://github.com/Archfx/duo-de" target="_blank">Archfx/duo-de</a> and
-              TrebleDroid GSIs. Flash at your own risk.
+              TrebleDroid GSIs. For Surface Duo 1 only. Do not flash on Surface Duo 2.
             </p>
           </div>
 
-          <div class="project-gallery" role="list" aria-label="Kuu screenshots">
-            <figure role="listitem">
-              <img src="https://raw.githubusercontent.com/draumaz/duo-de/HEAD/images/tabletmode.png" alt="Surface Duo in tablet mode showing the app drawer in a floating window" loading="lazy" />
-              <figcaption>Tablet mode</figcaption>
-            </figure>
-            <figure role="listitem">
-              <img src="https://raw.githubusercontent.com/draumaz/duo-de/HEAD/images/phonemode.png" alt="Surface Duo in phone mode with the app list" loading="lazy" />
-              <figcaption>Phone mode</figcaption>
-            </figure>
-            <figure role="listitem">
-              <img src="https://raw.githubusercontent.com/draumaz/duo-de/HEAD/images/peek_mode.jpg" alt="A partially folded Surface Duo showing the clock in peek mode" loading="lazy" />
-              <figcaption>Peek mode</figcaption>
-            </figure>
+          <!-- draumaz/kuu dev-17, 8298412383cba9e87b688c1eef75a76a2e0ab9f1 -->
+          <div class="kuu-gallery" role="group" aria-label="Kuu on Surface Duo">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="media/kuu/kuu-on-duo-night.webp" />
+              <img src="media/kuu/kuu-on-duo.webp" width="1200" height="667" alt="Surface Duo in book and tent modes with sunset and moonlit lake wallpapers" loading="lazy" />
+            </picture>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="media/kuu/kuu-launcher-night.webp" />
+              <img src="media/kuu/kuu-launcher.webp" width="1200" height="857" alt="Home on the left screen and a stopwatch on the right" loading="lazy" />
+            </picture>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="media/kuu/kuu-brew-night.webp" />
+              <img src="media/kuu/kuu-brew.webp" width="1200" height="857" alt="A pour-over guide beside the running stopwatch" loading="lazy" />
+            </picture>
+            <picture>
+              <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="media/kuu/kuu-dock-night-still.webp" />
+              <source media="(prefers-reduced-motion: reduce)" srcset="media/kuu/kuu-dock-still.webp" />
+              <source media="(prefers-color-scheme: dark)" srcset="media/kuu/kuu-dock-night.webp" />
+              <img src="media/kuu/kuu-dock.webp" width="1540" height="318" alt="The dock and search bar can move together between screens" loading="lazy" />
+            </picture>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="media/kuu/kuu-folded-night.webp" />
+              <img src="media/kuu/kuu-folded.webp" width="1200" height="529" alt="A closed Duo between two folded into single-screen mode" loading="lazy" />
+            </picture>
           </div>
         </md-card>
 

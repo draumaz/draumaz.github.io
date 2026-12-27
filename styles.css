@@ -224,13 +224,34 @@ main {
 }
 
 .project-icon--kuu {
-  background: var(--md-sys-color-surface-container-lowest);
+  clip-path: none;
+  border-radius: var(--shape-large);
 }
 
-.project-icon--kuu img {
-  object-fit: contain;
-  image-rendering: pixelated;
-  transform: scale(0.62);
+.kuu-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-self: center;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+
+.kuu-gallery picture {
+  grid-column: 1 / -1;
+}
+
+.kuu-gallery picture:nth-child(2),
+.kuu-gallery picture:nth-child(3) {
+  grid-column: auto;
+}
+
+.kuu-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--shape-large);
 }
 
 .project-icon--symbol {
