@@ -1,6 +1,7 @@
 // Builds the static site into dist/. Reads content/ (apps, site settings and the
 // release data from `npm run sync`), writes one page per app, and bundles the
 // M3E components the pages use into a single script with esbuild.
+import { createHash } from "node:crypto";
 import { mkdirSync, rmSync, readFileSync, writeFileSync, cpSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { build } from "esbuild";
@@ -132,7 +133,9 @@ function repoInfoFor(repo) {
 }
 
 function buildLandingPage() {
-  let html = readFileSync(join(root, "index.html"), "utf8");
+  const cssVersion = createHash("sha256").update(readFileSync(join(root, "styles.css"))).digest("hex").slice(0, 12);
+  let html = readFileSync(join(root, "index.html"), "utf8")
+    .replace('href="styles.css"', `href="styles.css?v=${cssVersion}"`);
   let matched = 0;
 
   html = html.replace(/<md-card\b([^>]*\bdata-repo="([^"]+)"[^>]*)>([\s\S]*?)<\/md-card>/g, (full, rawAttrs, repo, inner) => {

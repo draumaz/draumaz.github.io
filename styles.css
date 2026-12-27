@@ -249,14 +249,29 @@ main {
 }
 
 .kuda-gallery {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
 }
 
-.kuda-gallery > img,
-.kuda-gallery .kuda-web,
-.project .kuda-gallery .credit {
-  grid-column: 1 / -1;
+.kuda-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@container (width < 420px) {
+  .kuda-phones {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .kuda-phones a {
+    flex: 0 0 min(72%, 210px);
+    min-width: 0;
+    scroll-snap-align: center;
+  }
 }
 
 .project .kuda-gallery .credit {
