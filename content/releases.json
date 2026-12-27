@@ -804,6 +804,10 @@
         "url": "https://github.com/draumaz/kestrel/releases/tag/v1.0.0"
       }
     },
+    "draumaz/kuda": {
+      "pushedAt": "2026-12-27T04:38:45Z",
+      "latestRelease": null
+    },
     "draumaz/splitswipe": {
       "pushedAt": "2026-12-16T02:02:51Z",
       "latestRelease": {
