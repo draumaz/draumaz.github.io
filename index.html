@@ -204,71 +204,69 @@
           </div>
         </md-card>
 
-        <!-- Kestrel -->
-        <md-card type="filled" class="project project--secondary" data-repo="draumaz/kestrel">
+        <!-- Lexeme -->
+        <md-card type="filled" class="project project--tertiary" data-repo="draumaz/lexeme">
           <div class="project-body">
             <div class="project-head">
-              <div class="project-icon project-icon--symbol"><md-icon>forum</md-icon></div>
+              <div class="project-icon project-icon--symbol"><md-icon>dictionary</md-icon></div>
               <div>
-                <h3 class="title">Kestrel</h3>
-                <p class="tagline">A fast, private Reddit client built natively in Kotlin and Jetpack Compose.</p>
+                <h3 class="title">Lexeme</h3>
+                <p class="tagline">The full Wiktionary entry for every language, on Android.</p>
                 <p class="project-meta">
-                  <a href="https://github.com/draumaz/kestrel/releases/latest" target="_blank">Version 1.0.0</a>
+                  <a href="https://github.com/draumaz/lexeme/releases/latest" target="_blank">Version 1.0.5</a>
                   · Updated <time datetime="2026-12-15">2026-12-15</time>
                 </p>
               </div>
             </div>
 
             <p>
-              Kestrel is a Material 3 Expressive Reddit client that talks straight to Reddit with your
-              own API credentials. It sends no analytics or tracking data, and its For You feed learns
-              what you like entirely on the phone, with a label telling you why every post is there.
+              Lexeme is an Android client for English Wiktionary. Search for a word and it shows the
+              complete entry for every language on the page, with readable inflection tables,
+              stroke-order cards and wide etymology trees.
             </p>
 
             <ul class="features">
-              <li><md-icon>auto_awesome</md-icon><span><strong>On-device For You feed:</strong> ranks posts from your communities, explains each pick and lets you tune or mute a community.</span></li>
-              <li><md-icon>forum</md-icon><span><strong>Full participation:</strong> vote, comment, reply, submit text, link, image, gallery and video posts, and send private messages with attachments.</span></li>
-              <li><md-icon>palette</md-icon><span><strong>Layouts and themes:</strong> three feed layouts, swipe-to-vote, NSFW blur, AMOLED and dynamic-colour themes.</span></li>
-              <li><md-icon>offline_bolt</md-icon><span><strong>Offline and quiet:</strong> cached posts and history, swipe actions, rate-limit awareness and no Firebase or push services.</span></li>
+              <li><md-icon>table_chart</md-icon><span><strong>Inflection tables:</strong> declension and conjugation grids keep their spans, shrink to fit, and scroll sideways when they need room.</span></li>
+              <li><md-icon>draw</md-icon><span><strong>Stroke order:</strong> animations and diagrams sit in their own card at the top of each language section.</span></li>
+              <li><md-icon>account_tree</md-icon><span><strong>Etymology trees:</strong> oldest ancestor first, with branches merging when a word comes from several sources.</span></li>
+              <li><md-icon>volume_up</md-icon><span><strong>More than definitions:</strong> pronunciations, IPA, audio, images, translation tables and links between words.</span></li>
             </ul>
 
             <md-chip-set class="tech">
               <md-chip type="assist" label="Kotlin"></md-chip>
               <md-chip type="assist" label="Jetpack Compose"></md-chip>
               <md-chip type="assist" label="Material 3 Expressive"></md-chip>
-              <md-chip type="assist" label="Reddit OAuth2"></md-chip>
-              <md-chip type="assist" label="OkHttp"></md-chip>
-              <md-chip type="assist" label="Media3"></md-chip>
+              <md-chip type="assist" label="Wiktionary"></md-chip>
+              <md-chip type="assist" label="Material You"></md-chip>
             </md-chip-set>
 
             <div class="project-actions">
-              <md-button color="filled" href="https://github.com/draumaz/kestrel" target="_blank">
+              <md-button color="filled" href="https://github.com/draumaz/lexeme" target="_blank">
                 <md-icon slot="icon">code</md-icon>
                 GitHub
               </md-button>
-              <md-button color="outlined" href="https://github.com/draumaz/kestrel/releases/latest" target="_blank">
+              <md-button color="outlined" href="https://github.com/draumaz/lexeme/releases/latest" target="_blank">
                 <md-icon slot="icon">download</md-icon>
                 Latest release
               </md-button>
             </div>
             <p class="credit">
-              Forked from <a href="https://github.com/bennybar/LuliReddit" target="_blank">LuliReddit</a>
-              by bennybar. MIT License.
+              Wiktionary content licensed CC BY-SA 4.0. GPL-3.0-or-later.
             </p>
           </div>
 
-          <div class="project-gallery" role="list" aria-label="Kestrel screenshots">
+          <div class="project-gallery" role="list" aria-label="Lexeme screenshots">
             <figure role="listitem">
-              <img src="https://raw.githubusercontent.com/draumaz/kestrel/e01efeb21042e8705b9695f53da0a1acea92b89f/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Kestrel community feed" loading="lazy" />
-              <figcaption>Community feed</figcaption>
+              <img src="https://raw.githubusercontent.com/draumaz/lexeme/HEAD/docs/screenshots/home.webp" alt="Lexeme home screen" loading="lazy" />
+              <figcaption>Home</figcaption>
             </figure>
             <figure role="listitem">
-              <img src="https://raw.githubusercontent.com/draumaz/kestrel/e01efeb21042e8705b9695f53da0a1acea92b89f/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="A Reddit post with its comments in Kestrel" loading="lazy" />
-              <figcaption>Post and comments</figcaption>
+              <img src="https://raw.githubusercontent.com/draumaz/lexeme/HEAD/docs/screenshots/table.webp" alt="German declension table for Hund" loading="lazy" />
+              <figcaption>Inflection tables</figcaption>
             </figure>
             <figure role="listitem">
-              <img src="https://raw.githubusercontent.com/draumaz/kestrel/e01efeb21042e8705b9695f53da0a1acea92b89f/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Search screen in Kestrel" loading="lazy" />
-              <figcaption>Search</figcaption>
+              <img src="https://raw.githubusercontent.com/draumaz/lexeme/HEAD/docs/screenshots/tree.webp" alt="Etymology tree for butterfly" loading="lazy" />
+              <figcaption>Etymology</figcaption>
             </figure>
           </div>
         </md-card>
@@ -342,73 +340,6 @@
           </figure>
         </md-card>
 
-        <!-- Lexeme -->
-        <md-card type="filled" class="project project--tertiary" data-repo="draumaz/lexeme">
-          <div class="project-body">
-            <div class="project-head">
-              <div class="project-icon project-icon--symbol"><md-icon>dictionary</md-icon></div>
-              <div>
-                <h3 class="title">Lexeme</h3>
-                <p class="tagline">The full Wiktionary entry for every language, on Android.</p>
-                <p class="project-meta">
-                  <a href="https://github.com/draumaz/lexeme/releases/latest" target="_blank">Version 1.0.5</a>
-                  · Updated <time datetime="2026-12-15">2026-12-15</time>
-                </p>
-              </div>
-            </div>
-
-            <p>
-              Lexeme is an Android client for English Wiktionary. Search for a word and it shows the
-              complete entry for every language on the page, with readable inflection tables,
-              stroke-order cards and wide etymology trees.
-            </p>
-
-            <ul class="features">
-              <li><md-icon>table_chart</md-icon><span><strong>Inflection tables:</strong> declension and conjugation grids keep their spans, shrink to fit, and scroll sideways when they need room.</span></li>
-              <li><md-icon>draw</md-icon><span><strong>Stroke order:</strong> animations and diagrams sit in their own card at the top of each language section.</span></li>
-              <li><md-icon>account_tree</md-icon><span><strong>Etymology trees:</strong> oldest ancestor first, with branches merging when a word comes from several sources.</span></li>
-              <li><md-icon>volume_up</md-icon><span><strong>More than definitions:</strong> pronunciations, IPA, audio, images, translation tables and links between words.</span></li>
-            </ul>
-
-            <md-chip-set class="tech">
-              <md-chip type="assist" label="Kotlin"></md-chip>
-              <md-chip type="assist" label="Jetpack Compose"></md-chip>
-              <md-chip type="assist" label="Material 3 Expressive"></md-chip>
-              <md-chip type="assist" label="Wiktionary"></md-chip>
-              <md-chip type="assist" label="Material You"></md-chip>
-            </md-chip-set>
-
-            <div class="project-actions">
-              <md-button color="filled" href="https://github.com/draumaz/lexeme" target="_blank">
-                <md-icon slot="icon">code</md-icon>
-                GitHub
-              </md-button>
-              <md-button color="outlined" href="https://github.com/draumaz/lexeme/releases/latest" target="_blank">
-                <md-icon slot="icon">download</md-icon>
-                Latest release
-              </md-button>
-            </div>
-            <p class="credit">
-              Wiktionary content licensed CC BY-SA 4.0. GPL-3.0-or-later.
-            </p>
-          </div>
-
-          <div class="project-gallery" role="list" aria-label="Lexeme screenshots">
-            <figure role="listitem">
-              <img src="https://raw.githubusercontent.com/draumaz/lexeme/HEAD/docs/screenshots/home.webp" alt="Lexeme home screen" loading="lazy" />
-              <figcaption>Home</figcaption>
-            </figure>
-            <figure role="listitem">
-              <img src="https://raw.githubusercontent.com/draumaz/lexeme/HEAD/docs/screenshots/table.webp" alt="German declension table for Hund" loading="lazy" />
-              <figcaption>Inflection tables</figcaption>
-            </figure>
-            <figure role="listitem">
-              <img src="https://raw.githubusercontent.com/draumaz/lexeme/HEAD/docs/screenshots/tree.webp" alt="Etymology tree for butterfly" loading="lazy" />
-              <figcaption>Etymology</figcaption>
-            </figure>
-          </div>
-        </md-card>
-
         <header class="section-header subsection-header">
           <h3 class="subheadline">More projects</h3>
           <p class="section-sub">Apps, tools and experiments across Android, Wear OS, Linux and Minecraft.</p>
@@ -416,6 +347,24 @@
 
         <h4 class="category-title">Android</h4>
         <div class="project-grid">
+          <md-card type="filled" class="project-card" data-repo="draumaz/kestrel">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>forum</md-icon></div>
+              <div>
+                <h5 class="card-title">Kestrel</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/kestrel/releases/latest" target="_blank">Version 1.0.0</a>
+                  · Updated <time datetime="2026-12-15">2026-12-15</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">A Reddit client that ranks posts on your phone and explains why each one appears in your For You feed.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/kestrel" target="_blank">GitHub</a>
+              <a href="https://github.com/draumaz/kestrel/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
           <md-card type="filled" class="project-card" data-repo="draumaz/sustenance">
             <div class="project-card-head">
               <div class="project-card-icon"><md-icon>nutrition</md-icon></div>
