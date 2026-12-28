@@ -575,8 +575,12 @@ footer p {
   }
 }
 
-/* Keep card icons readable while the Material components load. */
-.project-card-icon md-icon:not(:defined) {
+/* Keep icons readable while the Material components load. */
+:where(md-icon:not(:defined)) {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-size: 24px;
   font-family: "Material Symbols Rounded";
   line-height: 1;
   overflow: hidden;
