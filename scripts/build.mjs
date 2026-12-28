@@ -356,6 +356,11 @@ for (const app of apps) {
   writeFileSync(join(dist, app.slug, "index.html"), appPage(app));
 }
 
+// Keep bookmarks to DuoPivot’s former project page working.
+mkdirSync(join(dist, "duo-screen-picker"), { recursive: true });
+writeFileSync(join(dist, "duo-screen-picker", "index.html"),
+  '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../duopivot/"><title>DuoPivot</title><a href="../duopivot/">DuoPivot</a>');
+
 // Icons are registered as inline SVG, so only the ones the pages use get bundled.
 const iconsModule = [...usedIcons].sort().map((n) => `import "@m3e/icons/rounded/${n}";`).join("\n");
 

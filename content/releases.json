@@ -251,6 +251,16 @@
         }
       ]
     },
+    "ibble": {
+      "repo": {
+        "description": null,
+        "license": "GPL-3.0",
+        "defaultBranch": "main",
+        "pushedAt": "2026-12-28T01:04:02Z",
+        "stars": 0
+      },
+      "releases": []
+    },
     "kuu-root": {
       "repo": {
         "description": "One-tap desktop Magisk v31+ rooting helper for Kuu (Surface Duo 1)",
@@ -684,15 +694,38 @@
         }
       ]
     },
-    "duo-screen-picker": {
+    "duopivot": {
       "repo": {
-        "description": null,
+        "description": "Dual-IMU screen selection for Surface Duo 1 custom ROMs. Pure Kotlin with on-device ML for folded flips, fold-back, tent and ramp modes.",
         "license": null,
         "defaultBranch": "main",
-        "pushedAt": "2026-12-22T00:20:40Z",
+        "pushedAt": "2026-12-28T00:54:15Z",
         "stars": 0
       },
-      "releases": []
+      "releases": [
+        {
+          "tag": "v1.0.0",
+          "name": "DuoPivot 1.0.0",
+          "date": "2026-12-28T00:45:36Z",
+          "prerelease": false,
+          "url": "https://github.com/draumaz/DuoPivot/releases/tag/v1.0.0",
+          "bodyHtml": "<p>DuoPivot 1.0.0 brings dual-IMU screen selection to <strong>Surface Duo 1 custom ROMs</strong>. It uses both halves to recognize deliberate flips, keep the stationary screen active during fold-back, detect tent turns and avoid lighting the face-down panel in ramp mode.</p>\n<p><strong>ROM maintainers</strong> can download <a href=\"https://github.com/draumaz/DuoPivot/releases/download/v1.0.0/DuoPivot-1.0.0-engine.zip\">the engine ZIP</a> and follow the <a href=\"https://github.com/draumaz/DuoPivot/blob/v1.0.0/ROM-INTEGRATION.md\">integration guide</a>. The ZIP contains Kotlin source, embedded model weights, the guide and license. It requires a ROM service to supply sensor data and control the displays. Existing users can keep the same <code>com.kuu.screenpicker</code> imports.</p>\n<p>In the side-to-side recording, stock switched back within 480 ms. DuoPivot issued 11 alternating requests, all over two seconds apart, against 15 stock composition changes. The hold-and-jostle recording still triggered one request. These are offline observations on training captures. Duo 2 is unverified.</p>\n<p><a href=\"https://github.com/draumaz/DuoPivot/blob/v1.0.0/training/README.md\">Replay all five recordings</a> using the full source archive.</p>",
+          "assets": [
+            {
+              "name": "DuoPivot-1.0.0-engine.zip",
+              "size": 13388,
+              "url": "https://github.com/draumaz/DuoPivot/releases/download/v1.0.0/DuoPivot-1.0.0-engine.zip",
+              "digest": "sha256:702c36972a72574a574194701d3d419ad5a024badecfe1a736a2e911622b9c60"
+            },
+            {
+              "name": "DuoPivot-1.0.0-engine.zip.sha256",
+              "size": 92,
+              "url": "https://github.com/draumaz/DuoPivot/releases/download/v1.0.0/DuoPivot-1.0.0-engine.zip.sha256",
+              "digest": "sha256:ae2cd4bc4d6ab87e3e64d0ab20b5e323e2d4f822bc84aba9dd628fe9466c25d7"
+            }
+          ]
+        }
+      ]
     }
   },
   "repos": {
@@ -740,6 +773,10 @@
         "url": "https://github.com/draumaz/wearos-expandnotif/releases/tag/v1.0.0"
       }
     },
+    "draumaz/ibble": {
+      "pushedAt": "2026-12-28T01:04:02Z",
+      "latestRelease": null
+    },
     "draumaz/kuu-root": {
       "pushedAt": "2026-12-21T23:13:20Z",
       "latestRelease": null
@@ -784,9 +821,13 @@
         "url": "https://github.com/draumaz/twopane/releases/tag/1.1.0"
       }
     },
-    "draumaz/duo-screen-picker": {
-      "pushedAt": "2026-12-22T00:20:40Z",
-      "latestRelease": null
+    "draumaz/DuoPivot": {
+      "pushedAt": "2026-12-28T00:54:15Z",
+      "latestRelease": {
+        "tag": "v1.0.0",
+        "date": "2026-12-28T00:45:36Z",
+        "url": "https://github.com/draumaz/DuoPivot/releases/tag/v1.0.0"
+      }
     },
     "draumaz/kuu": {
       "pushedAt": "2026-12-27T05:41:36Z",

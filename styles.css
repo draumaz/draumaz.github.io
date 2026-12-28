@@ -574,3 +574,10 @@ footer p {
     transition: none !important;
   }
 }
+
+/* Keep card icons readable while the Material components load. */
+.project-card-icon md-icon:not(:defined) {
+  font-family: "Material Symbols Rounded";
+  line-height: 1;
+  overflow: hidden;
+}
