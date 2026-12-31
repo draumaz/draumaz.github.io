@@ -119,10 +119,25 @@
       </section>
 
       <section id="projects" class="projects">
-        <header class="section-header">
+        <header class="projects-heading">
           <h2 class="headline">Projects</h2>
-          <p class="section-sub">Featured apps, followed by everything else I maintain — mostly Android, Wear OS, Linux tools and Surface Duo experiments.</p>
+          <a href="#more-projects">More projects <md-icon aria-hidden="true">arrow_downward</md-icon></a>
         </header>
+
+        <section class="featured" aria-label="Featured projects">
+          <div class="slider-controls" hidden>
+            <button type="button" class="rotation" aria-label="Pause slideshow">
+              <md-icon aria-hidden="true">pause</md-icon>
+            </button>
+            <div class="project-picker"></div>
+            <button type="button" class="previous" aria-label="Previous project">
+              <md-icon aria-hidden="true">chevron_left</md-icon>
+            </button>
+            <button type="button" class="next" aria-label="Next project">
+              <md-icon aria-hidden="true">chevron_right</md-icon>
+            </button>
+          </div>
+          <div class="slides">
 
         <!-- Kuu -->
         <md-card type="filled" class="project project--primary" data-repo="draumaz/kuu">
@@ -536,7 +551,10 @@
           </div>
         </md-card>
 
-        <header class="section-header subsection-header">
+          </div>
+        </section>
+
+        <header id="more-projects" class="section-header subsection-header">
           <h3 class="subheadline">More projects</h3>
           <p class="section-sub">Apps, tools and experiments across Android, Wear OS, Linux and Minecraft.</p>
         </header>

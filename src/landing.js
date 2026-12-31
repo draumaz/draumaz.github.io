@@ -210,26 +210,154 @@ async function refresh() {
 
 refresh().catch(() => {});
 
-// Swipes select the same radio buttons as the thumbnails and arrow keys.
-for (const gallery of document.querySelectorAll(".screenshot-gallery")) {
-  const views = [...gallery.querySelectorAll('input[type="radio"]')];
+// A horizontal gesture belongs to the innermost gallery or slider.
+function onSwipe(area, accepts, move) {
   let start;
-
-  gallery.addEventListener("touchstart", (event) => {
-    start = event.touches.length === 1 && event.target.matches(".screenshot-gallery > img")
-      ? event.touches[0] : null;
+  area.addEventListener("touchstart", (event) => {
+    start = event.touches.length === 1 && accepts(event.target) ? event.touches[0] : null;
   }, { passive: true });
-
-  gallery.addEventListener("touchcancel", () => { start = null; });
-  gallery.addEventListener("touchend", (event) => {
+  area.addEventListener("touchcancel", () => { start = null; });
+  area.addEventListener("touchend", (event) => {
     if (!start) return;
     const end = event.changedTouches[0];
     const dx = end.clientX - start.clientX;
     const dy = end.clientY - start.clientY;
     start = null;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-
-    const current = views.findIndex((view) => view.checked);
-    views[(current + (dx < 0 ? 1 : -1) + views.length) % views.length].click();
+    if (Math.abs(dx) >= 40 && Math.abs(dx) >= Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
   });
 }
+
+for (const gallery of document.querySelectorAll(".screenshot-gallery")) {
+  const views = [...gallery.querySelectorAll('input[type="radio"]')];
+  onSwipe(gallery, (target) => target.matches(".screenshot-gallery > img"), (step) => {
+    const current = views.findIndex((view) => view.checked);
+    views[(current + step + views.length) % views.length].click();
+  });
+}
+
+function setupFeatured(section) {
+  const track = section.querySelector(".slides");
+  const cards = [...track.querySelectorAll(".project")];
+  if (cards.length < 2) return;
+
+  const controls = section.querySelector(".slider-controls");
+  const rotation = controls.querySelector(".rotation");
+  const picker = controls.querySelector(".project-picker");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+  let playing = !reduced.matches;
+  let visible = false;
+  let hovering = false;
+  let timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && visible && !hovering && !document.hidden) {
+      timer = setTimeout(() => show(current + 1), 5000);
+    }
+  }
+
+  function setPlaying(value) {
+    playing = value;
+    rotation.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
+    rotation.querySelector("md-icon").textContent = playing ? "pause" : "play_arrow";
+    track.setAttribute("aria-live", playing ? "off" : "polite");
+    schedule();
+  }
+
+  function setDetails(button, expanded) {
+    button.setAttribute("aria-expanded", String(expanded));
+    button.textContent = expanded ? "Hide details" : "Show details";
+  }
+
+  const choices = cards.map((card, index) => {
+    const name = card.querySelector(".title").textContent;
+    const choice = document.createElement("button");
+    choice.type = "button";
+    choice.textContent = name;
+    choice.setAttribute("aria-label", name);
+    choice.addEventListener("click", () => select(index));
+    picker.append(choice);
+
+    card.setAttribute("role", "group");
+    card.setAttribute("aria-roledescription", "slide");
+    card.setAttribute("aria-label", name + ", " + (index + 1) + " of " + cards.length);
+
+    const details = document.createElement("button");
+    details.type = "button";
+    details.className = "project-details";
+    setDetails(details, false);
+    details.addEventListener("click", () => setDetails(details, details.ariaExpanded !== "true"));
+    card.querySelector(".project-head").after(details);
+    return choice;
+  });
+
+  function show(index) {
+    const next = (index + cards.length) % cards.length;
+    if (next !== current) setDetails(cards[current].querySelector(".project-details"), false);
+    cards.forEach((card, i) => {
+      card.inert = i !== next;
+      if (i === next) choices[i].setAttribute("aria-current", "true");
+      else choices[i].removeAttribute("aria-current");
+    });
+    if (!reduced.matches && next !== current) {
+      for (const card of cards) card.getAnimations().forEach((animation) => animation.cancel());
+      const direction = index > current ? 1 : -1;
+      const motion = { duration: 400, easing: "cubic-bezier(.2, 0, 0, 1)" };
+      cards[current].animate([
+        { visibility: "visible", opacity: 1, translate: "0 0" },
+        { visibility: "visible", opacity: 0, translate: -direction * 100 + "% 0" },
+      ], motion);
+      cards[next].animate([
+        { translate: direction * 100 + "% 0" },
+        { translate: "0 0" },
+      ], motion);
+    }
+    current = next;
+    schedule();
+  }
+
+  function select(index) {
+    setPlaying(false);
+    show(index);
+  }
+
+  rotation.addEventListener("click", () => setPlaying(!playing));
+  controls.querySelector(".previous").addEventListener("click", () => select(current - 1));
+  controls.querySelector(".next").addEventListener("click", () => select(current + 1));
+  controls.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    select(current + (event.key === "ArrowLeft" ? -1 : 1));
+    choices[current].focus({ preventScroll: true });
+  });
+
+  onSwipe(track, (target) => !target.closest(".screenshot-gallery, .kuda-phones"), (step) => select(current + step));
+  track.addEventListener("touchstart", (event) => {
+    if (event.target.closest(".screenshot-gallery, .kuda-phones")) setPlaying(false);
+    else clearTimeout(timer);
+  }, { passive: true });
+  track.addEventListener("touchend", schedule);
+  track.addEventListener("touchcancel", schedule);
+  track.addEventListener("focusin", () => setPlaying(false));
+  track.addEventListener("click", () => setPlaying(false));
+  track.addEventListener("pointerenter", (event) => {
+    hovering = event.pointerType === "mouse";
+    schedule();
+  });
+  track.addEventListener("pointerleave", () => { hovering = false; schedule(); });
+  reduced.addEventListener("change", () => setPlaying(false));
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(track);
+
+  section.dataset.slider = "";
+  section.setAttribute("aria-roledescription", "carousel");
+  show(0);
+  setPlaying(playing);
+  controls.hidden = false;
+}
+
+setupFeatured(document.querySelector(".featured"));
