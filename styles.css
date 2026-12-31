@@ -203,14 +203,16 @@ main {
   width: 100%;
 }
 
-.split-pause {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 14px;
-  cursor: pointer;
-  accent-color: var(--accent);
+.split-toggle {
+  --md-button-unselected-container-color: var(--md-sys-color-secondary);
+  --md-button-unselected-label-text-color: var(--md-sys-color-on-secondary);
+  --md-button-unselected-icon-color: var(--md-sys-color-on-secondary);
+  margin-top: 8px;
+}
+
+.split-toggle[selected] .when-paused,
+.split-toggle:not([selected]) .when-playing {
+  display: none;
 }
 
 .swipe-hands {
@@ -255,11 +257,11 @@ main {
   .swipe-hands { animation-name: grip-phone; }
   .swipe-thumb { animation-name: swipe-up; }
 
-  .split-demo:has(input:checked) { --play-state: paused; }
+  .split-demo:not(:has(.split-toggle:defined[selected])) { --play-state: paused; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .split-pause { display: none; }
+  .split-toggle { display: none; }
 }
 
 .project-body p {
@@ -531,7 +533,12 @@ main {
   color: inherit;
 }
 
-.lexeme-gallery {
+.screenshot-gallery--four {
+  --views: 4;
+  --thumb-width: 60%;
+}
+
+.screenshot-gallery {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(84px, 1fr);
   gap: 12px 20px;
@@ -540,29 +547,29 @@ main {
   width: min(100%, 480px);
 }
 
-.lexeme-gallery img {
+.screenshot-gallery img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: var(--shape-large);
 }
 
-.lexeme-gallery > img {
+.screenshot-gallery > img {
   touch-action: pan-y pinch-zoom;
-  grid-area: 1 / 1 / 4 / 2;
+  grid-area: 1 / 1 / span var(--views, 3) / 2;
   opacity: 0;
   visibility: hidden;
   transition: opacity 260ms var(--motion-effects), visibility 260ms;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
 }
 
-.lexeme-gallery label:has(:checked) + img {
+.screenshot-gallery label:has(:checked) + img {
   z-index: 1;
   opacity: 1;
   visibility: visible;
 }
 
-.lexeme-gallery label {
+.screenshot-gallery label {
   position: relative;
   width: 100%;
   cursor: pointer;
@@ -571,7 +578,7 @@ main {
   font-weight: 500;
 }
 
-.lexeme-gallery input {
+.screenshot-gallery input {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -579,18 +586,18 @@ main {
   cursor: pointer;
 }
 
-.lexeme-gallery label img {
-  width: 80%;
+.screenshot-gallery label img {
+  width: var(--thumb-width, 80%);
   margin: 0 auto 8px;
   border-radius: var(--shape-medium);
 }
 
-.lexeme-gallery label:has(:checked) img {
+.screenshot-gallery label:has(:checked) img {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
-.lexeme-gallery label:has(:focus-visible) {
+.screenshot-gallery label:has(:focus-visible) {
   outline: 2px solid currentColor;
   outline-offset: 5px;
 }
@@ -636,23 +643,23 @@ footer p {
 }
 
 @media (width < 480px) {
-  .lexeme-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .screenshot-gallery {
+    grid-template-columns: repeat(var(--views, 3), minmax(0, 1fr));
     gap: 20px 8px;
     align-items: start;
   }
 
-  .lexeme-gallery > img {
-    grid-area: 1 / 1 / 2 / 4;
+  .screenshot-gallery > img {
+    grid-area: 1 / 1 / 2 / -1;
     max-width: 280px;
   }
 
-  .lexeme-gallery label {
+  .screenshot-gallery label {
     font-size: 13px;
     overflow-wrap: anywhere;
   }
 
-  .lexeme-gallery label img {
+  .screenshot-gallery label img {
     max-width: 70px;
     border-radius: 12px;
   }

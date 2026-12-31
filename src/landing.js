@@ -211,13 +211,12 @@ async function refresh() {
 refresh().catch(() => {});
 
 // Swipes select the same radio buttons as the thumbnails and arrow keys.
-const gallery = document.querySelector(".lexeme-gallery");
-if (gallery) {
-  const views = [...gallery.querySelectorAll('input[name="lexeme-view"]')];
+for (const gallery of document.querySelectorAll(".screenshot-gallery")) {
+  const views = [...gallery.querySelectorAll('input[type="radio"]')];
   let start;
 
   gallery.addEventListener("touchstart", (event) => {
-    start = event.touches.length === 1 && event.target.matches(".lexeme-gallery > img")
+    start = event.touches.length === 1 && event.target.matches(".screenshot-gallery > img")
       ? event.touches[0] : null;
   }, { passive: true });
 

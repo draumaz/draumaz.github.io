@@ -255,7 +255,7 @@
             </p>
           </div>
 
-          <div class="lexeme-gallery" role="group" aria-label="Lexeme screenshots">
+          <div class="screenshot-gallery" role="group" aria-label="Lexeme screenshots">
             <label>
               <input type="radio" name="lexeme-view" checked />
               <img src="media/lexeme/home.webp" width="400" height="842" alt="" loading="lazy" />
@@ -454,10 +454,85 @@
                 </g>
               </g>
             </svg>
-            <label class="split-pause">
-              <input type="checkbox" />
-              Pause animation
+            <md-button class="split-toggle" color="filled" toggle selected aria-label="SplitSwipe animation">
+              <md-icon slot="icon" class="when-playing">pause</md-icon>
+              <md-icon slot="icon" class="when-paused">play_arrow</md-icon>
+              <span class="when-playing">Pause</span>
+              <span class="when-paused">Play</span>
+            </md-button>
+          </div>
+        </md-card>
+
+        <!-- Pacepip -->
+        <md-card type="filled" class="project project--primary" data-repo="draumaz/pacepip">
+          <div class="project-body">
+            <div class="project-head">
+              <div class="project-icon">
+                <img src="media/pacepip/pacepip.svg" alt="" width="80" height="80" />
+              </div>
+              <div>
+                <h3 class="title">Pacepip</h3>
+                <p class="tagline">Follow a Fitbit workout from your Pixel Watch on your Android phone.</p>
+                <p class="project-meta">Updated <time datetime="2026-12-31">2026-12-31</time></p>
+              </div>
+            </div>
+
+            <p>
+              Start a workout in Fitbit Exercise on your watch. Pacepip shows a timer on your
+              phone so you can check it without lifting your wrist. Tap the notification to open
+              the full-screen dashboard.
+            </p>
+
+            <ul class="features">
+              <li><md-icon>monitor_heart</md-icon><span><strong>Live readings.</strong> Swipe between the overview and individual readings such as heart rate, calories and Active Zone Minutes.</span></li>
+              <li><md-icon>timer</md-icon><span><strong>Status bar timer.</strong> On Android 16 or later, keep an eye on elapsed time while using other apps.</span></li>
+              <li><md-icon>watch</md-icon><span><strong>Watch setup.</strong> Install Pacepip on both devices. Allow notification access on the watch for the timer and enable Accessibility for Fitbit’s live readings.</span></li>
+            </ul>
+
+            <md-chip-set class="tech">
+              <md-chip type="assist" label="Android 14+"></md-chip>
+              <md-chip type="assist" label="Pixel Watch"></md-chip>
+              <md-chip type="assist" label="Fitbit"></md-chip>
+            </md-chip-set>
+
+            <div class="project-actions">
+              <md-button color="filled" href="https://github.com/draumaz/pacepip" target="_blank">
+                <md-icon slot="icon">code</md-icon>
+                GitHub
+              </md-button>
+              <md-button color="outlined" href="https://github.com/draumaz/pacepip/blob/main/docs/development.md#build-and-install" target="_blank">
+                <md-icon slot="icon">build</md-icon>
+                Build and install
+              </md-button>
+            </div>
+            <p class="credit">Screenshots use sample data. Try Preview workout on your phone to explore the dashboard.</p>
+          </div>
+
+          <div class="screenshot-gallery screenshot-gallery--four" role="group" aria-label="Pacepip screenshots">
+            <label>
+              <input type="radio" name="pacepip-view" checked />
+              <img src="media/pacepip/dashboard.webp" width="713" height="1600" alt="" loading="lazy" />
+              Run
             </label>
+            <img src="media/pacepip/dashboard.webp" width="713" height="1600" alt="Running dashboard showing heart rate, distance, calories, pace and elapsed time" loading="lazy" />
+            <label>
+              <input type="radio" name="pacepip-view" />
+              <img src="media/pacepip/chip.webp" width="713" height="1600" alt="" loading="lazy" />
+              Timer
+            </label>
+            <img src="media/pacepip/chip.webp" width="713" height="1600" alt="Workout timer beside the clock in the Android status bar" loading="lazy" />
+            <label>
+              <input type="radio" name="pacepip-view" />
+              <img src="media/pacepip/expanded.webp" width="713" height="1600" alt="" loading="lazy" />
+              Stats
+            </label>
+            <img src="media/pacepip/expanded.webp" width="713" height="1600" alt="Expanded timer showing heart rate and distance over the home screen" loading="lazy" />
+            <label>
+              <input type="radio" name="pacepip-view" />
+              <img src="media/pacepip/live-update.webp" width="713" height="1600" alt="" loading="lazy" />
+              Shade
+            </label>
+            <img src="media/pacepip/live-update.webp" width="713" height="1600" alt="Fitbit workout Live Update below the Android quick settings tiles" loading="lazy" />
           </div>
         </md-card>
 
