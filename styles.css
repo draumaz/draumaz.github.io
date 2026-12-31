@@ -192,10 +192,77 @@ main {
   color: var(--on-accent-container);
 }
 
-.split-gesture {
-  width: 100%;
-  max-width: 440px;
+.split-demo {
   place-self: center;
+  width: min(100%, 254px);
+  text-align: center;
+}
+
+.split-gesture {
+  display: block;
+  width: 100%;
+}
+
+.split-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.swipe-touch {
+  opacity: 0;
+}
+
+/* The map loses 152 SVG units as the lower pane enters. Pan by half
+   that distance to keep the route centred without stretching it. */
+@keyframes split-window {
+  0%, 29%, 88%, 100% { height: 296px; }
+  44%, 74% { height: 144px; }
+}
+
+@keyframes split-slide {
+  0%, 29%, 88%, 100% { transform: translateY(var(--offset)); }
+  44%, 74% { transform: translateY(0); }
+}
+
+@keyframes swipe-up {
+  0%, 10% { opacity: 0; transform: translateY(6px); }
+  15%, 20% { opacity: 1; transform: translateY(0); }
+  32% { opacity: 1; transform: translateY(-128px); }
+  37%, 100% { opacity: 0; transform: translateY(-144px); }
+}
+
+@keyframes swipe-trails {
+  0%, 20%, 36%, 100% { transform: scaleY(0); }
+  30% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .split-gesture :is(.map-window, .map-content, .checklist, .swipe-touch, .touch-trails) {
+    animation-duration: 5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: var(--motion-effects);
+    animation-play-state: var(--play-state, running);
+  }
+
+  .map-window { animation-name: split-window; }
+  .map-content { animation-name: split-slide; --offset: 76px; }
+  .checklist { animation-name: split-slide; --offset: 152px; }
+  .swipe-touch { animation-name: swipe-up; }
+  .touch-trails {
+    transform-origin: 0 320px;
+    animation-name: swipe-trails;
+  }
+
+  .split-demo:has(input:checked) { --play-state: paused; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-pause { display: none; }
 }
 
 .project-body p {
@@ -467,50 +534,63 @@ main {
   color: inherit;
 }
 
-.project-gallery {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  justify-content: safe center;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 8px;
+.lexeme-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(84px, 1fr);
+  gap: 12px 20px;
+  place-items: center;
+  place-self: center;
+  width: min(100%, 480px);
 }
 
-.project-gallery figure {
-  flex: 1 1 0;
-  min-width: 120px;
-  max-width: 190px;
-  margin: 0;
-  scroll-snap-align: center;
-  text-align: center;
-}
-
-.project-gallery img {
-  width: 100%;
+.lexeme-gallery img {
   display: block;
+  width: 100%;
+  height: auto;
   border-radius: var(--shape-large);
+}
+
+.lexeme-gallery > img {
+  display: none;
+  grid-area: 1 / 1 / 4 / 2;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
-  transition: transform 450ms var(--motion-spatial), border-radius 450ms var(--motion-spatial);
 }
 
-.project-gallery figure:nth-child(2) img {
-  transform: translateY(24px);
+.lexeme-gallery label:has(:checked) + img {
+  display: block;
 }
 
-.project-gallery figure:hover img {
-  transform: translateY(-6px) scale(1.03);
-  border-radius: var(--shape-extra-large);
-}
-
-.project-gallery figcaption {
-  margin-top: 10px;
+.lexeme-gallery label {
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  text-align: center;
   font-size: 14px;
   font-weight: 500;
 }
 
-.project-gallery figure:nth-child(2) figcaption {
-  margin-top: 34px;
+.lexeme-gallery input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lexeme-gallery label img {
+  width: 80%;
+  margin: 0 auto 8px;
+  border-radius: var(--shape-medium);
+}
+
+.lexeme-gallery label:has(:checked) img {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.lexeme-gallery label:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
 }
 
 /* ---------- Footer ---------- */
@@ -551,13 +631,30 @@ footer p {
     padding: 28px 24px;
     --md-filled-card-container-shape: var(--shape-extra-large);
   }
-
-  .project-gallery {
-    justify-content: flex-start;
-  }
 }
 
 @media (width < 480px) {
+  .lexeme-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 8px;
+    align-items: start;
+  }
+
+  .lexeme-gallery > img {
+    grid-area: 1 / 1 / 2 / 4;
+    max-width: 280px;
+  }
+
+  .lexeme-gallery label {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .lexeme-gallery label img {
+    max-width: 70px;
+    border-radius: 12px;
+  }
+
   .project-head {
     flex-direction: column;
     align-items: flex-start;
