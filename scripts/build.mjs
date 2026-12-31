@@ -132,9 +132,24 @@ function repoInfoFor(repo) {
   };
 }
 
+function pullRequestRow({ repo, number, title, merged }) {
+  return `<li>
+              <a href="https://github.com/${esc(repo)}/pull/${number}" target="_blank" rel="noopener">
+                <md-icon aria-hidden="true">merge</md-icon>
+                <span class="pr-title">${esc(title)}</span>
+                <span class="pr-repo">${esc(repo)} #${number}</span>
+                <time datetime="${esc(merged)}">Merged ${fmtDate(merged)}</time>
+                <md-icon aria-hidden="true">open_in_new</md-icon>
+              </a>
+            </li>`;
+}
+
 function buildLandingPage() {
+  const prs = JSON.parse(readFileSync(join(contentDir, "merged-prs.json"), "utf8"));
   const version = (file) => createHash("sha256").update(readFileSync(join(root, file))).digest("hex").slice(0, 12);
   let html = readFileSync(join(root, "index.html"), "utf8")
+    .replace("{{prCount}}", prs.length)
+    .replace("{{mergedPRs}}", () => prs.map(pullRequestRow).join("\n            "))
     .replace('href="styles.css"', `href="styles.css?v=${version("styles.css")}"`)
     .replace('src="landing.js"', `src="landing.js?v=${version("src/landing.js")}"`);
   let matched = 0;

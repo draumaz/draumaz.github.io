@@ -361,3 +361,25 @@ function setupFeatured(section) {
 }
 
 setupFeatured(document.querySelector(".featured"));
+
+// The fragments also support direct links and browser history.
+const workTabs = document.querySelector(".work-tabs");
+const tabs = [...workTabs.querySelectorAll('[role="tab"]')];
+function syncWorkTabs() {
+  const active = location.hash === "#merged-prs" ? tabs[1] : tabs[0];
+  for (const tab of tabs) {
+    tab.setAttribute("aria-selected", String(tab === active));
+    tab.tabIndex = tab === active ? 0 : -1;
+  }
+}
+
+workTabs.addEventListener("keydown", (event) => {
+  const index = tabs.indexOf(event.target);
+  const next = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1, " ": index }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  tabs[next].focus({ preventScroll: true });
+  tabs[next].click();
+});
+window.addEventListener("hashchange", syncWorkTabs);
+syncWorkTabs();

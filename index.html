@@ -118,12 +118,22 @@
         </div>
       </section>
 
-      <section id="projects" class="projects">
+      <section class="projects">
         <header class="projects-heading">
-          <h2 class="headline">Projects</h2>
+          <div class="work-tabs" role="tablist" aria-label="My work">
+            <a id="projects" role="tab" href="#projects" aria-controls="project-list">Projects</a>
+            <a id="merged-prs" role="tab" href="#merged-prs" aria-controls="pr-list">Merged PRs <span>{{prCount}}</span></a>
+          </div>
           <a href="#more-projects">More projects <md-icon aria-hidden="true">arrow_downward</md-icon></a>
         </header>
 
+        <div id="pr-list" role="tabpanel" aria-labelledby="merged-prs">
+          <ul class="pull-requests">
+            {{mergedPRs}}
+          </ul>
+        </div>
+
+        <div id="project-list" role="tabpanel" aria-labelledby="projects">
         <section class="featured" aria-label="Featured projects">
           <div class="slider-controls" hidden>
             <button type="button" class="rotation" aria-label="Pause slideshow">
@@ -934,6 +944,7 @@
               <a href="https://github.com/draumaz/jaffamod" target="_blank">GitHub</a>
             </div>
           </md-card>
+        </div>
         </div>
       </section>
     </main>
