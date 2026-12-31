@@ -133,9 +133,10 @@ function repoInfoFor(repo) {
 }
 
 function buildLandingPage() {
-  const cssVersion = createHash("sha256").update(readFileSync(join(root, "styles.css"))).digest("hex").slice(0, 12);
+  const version = (file) => createHash("sha256").update(readFileSync(join(root, file))).digest("hex").slice(0, 12);
   let html = readFileSync(join(root, "index.html"), "utf8")
-    .replace('href="styles.css"', `href="styles.css?v=${cssVersion}"`);
+    .replace('href="styles.css"', `href="styles.css?v=${version("styles.css")}"`)
+    .replace('src="landing.js"', `src="landing.js?v=${version("src/landing.js")}"`);
   let matched = 0;
 
   html = html.replace(/<md-card\b([^>]*\bdata-repo="([^"]+)"[^>]*)>([\s\S]*?)<\/md-card>/g, (full, rawAttrs, repo, inner) => {

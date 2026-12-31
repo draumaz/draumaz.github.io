@@ -209,3 +209,28 @@ async function refresh() {
 }
 
 refresh().catch(() => {});
+
+// Swipes select the same radio buttons as the thumbnails and arrow keys.
+const gallery = document.querySelector(".lexeme-gallery");
+if (gallery) {
+  const views = [...gallery.querySelectorAll('input[name="lexeme-view"]')];
+  let start;
+
+  gallery.addEventListener("touchstart", (event) => {
+    start = event.touches.length === 1 && event.target.matches(".lexeme-gallery > img")
+      ? event.touches[0] : null;
+  }, { passive: true });
+
+  gallery.addEventListener("touchcancel", () => { start = null; });
+  gallery.addEventListener("touchend", (event) => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+
+    const current = views.findIndex((view) => view.checked);
+    views[(current + (dx < 0 ? 1 : -1) + views.length) % views.length].click();
+  });
+}

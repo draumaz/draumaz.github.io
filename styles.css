@@ -194,7 +194,7 @@ main {
 
 .split-demo {
   place-self: center;
-  width: min(100%, 254px);
+  width: min(100%, 430px);
   text-align: center;
 }
 
@@ -213,7 +213,7 @@ main {
   accent-color: var(--accent);
 }
 
-.swipe-touch {
+.swipe-hands {
   opacity: 0;
 }
 
@@ -229,20 +229,20 @@ main {
   44%, 74% { transform: translateY(0); }
 }
 
-@keyframes swipe-up {
-  0%, 10% { opacity: 0; transform: translateY(6px); }
-  15%, 20% { opacity: 1; transform: translateY(0); }
-  32% { opacity: 1; transform: translateY(-128px); }
-  37%, 100% { opacity: 0; transform: translateY(-144px); }
+@keyframes grip-phone {
+  0%, 6%, 44%, 100% { opacity: 0; }
+  14%, 35% { opacity: 1; }
+  0%, 20%, 100% { transform: translateY(0); }
+  34%, 44% { transform: translateY(-38px); }
 }
 
-@keyframes swipe-trails {
-  0%, 20%, 36%, 100% { transform: scaleY(0); }
-  30% { transform: scaleY(1); }
+@keyframes swipe-up {
+  0%, 20%, 100% { transform: rotate(14deg); }
+  34%, 44% { transform: rotate(-44deg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .split-gesture :is(.map-window, .map-content, .checklist, .swipe-touch, .touch-trails) {
+  .split-gesture :is(.map-window, .map-content, .checklist, .swipe-hands, .swipe-thumb) {
     animation-duration: 5s;
     animation-iteration-count: infinite;
     animation-timing-function: var(--motion-effects);
@@ -252,11 +252,8 @@ main {
   .map-window { animation-name: split-window; }
   .map-content { animation-name: split-slide; --offset: 76px; }
   .checklist { animation-name: split-slide; --offset: 152px; }
-  .swipe-touch { animation-name: swipe-up; }
-  .touch-trails {
-    transform-origin: 0 320px;
-    animation-name: swipe-trails;
-  }
+  .swipe-hands { animation-name: grip-phone; }
+  .swipe-thumb { animation-name: swipe-up; }
 
   .split-demo:has(input:checked) { --play-state: paused; }
 }
@@ -551,6 +548,7 @@ main {
 }
 
 .lexeme-gallery > img {
+  touch-action: pan-y pinch-zoom;
   grid-area: 1 / 1 / 4 / 2;
   opacity: 0;
   visibility: hidden;
