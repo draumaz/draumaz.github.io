@@ -5,7 +5,11 @@ GitHub releases.
 
 It's a static site built with [M3E](https://github.com/matraic/m3e) web components. App pages are
 written in `content/apps/`, release data comes from the GitHub API, and a GitHub Actions workflow
-rebuilds and deploys it on every push and once a day.
+rebuilds and deploys it on pushes to `main`, every two hours, and on request.
+
+Keep **Settings → Pages → Build and deployment → Source** set to **GitHub Actions**.
+The [deployment workflow](.github/workflows/deploy.yml) publishes `dist/`. Publishing directly
+from the branch would serve the unbuilt templates and omit generated pages and assets.
 
 ```sh
 npm ci

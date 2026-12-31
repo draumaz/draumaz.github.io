@@ -192,6 +192,12 @@ main {
   color: var(--on-accent-container);
 }
 
+.split-gesture {
+  width: 100%;
+  max-width: 440px;
+  place-self: center;
+}
+
 .project-body p {
   margin: 0 0 20px;
   font-size: 17px;

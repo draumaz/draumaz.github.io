@@ -344,6 +344,96 @@
           </figure>
         </md-card>
 
+        <!-- SplitSwipe -->
+        <md-card type="filled" class="project project--secondary" data-repo="draumaz/splitswipe">
+          <div class="project-body">
+            <div class="project-head">
+              <div class="project-icon project-icon--symbol"><md-icon>swipe_up</md-icon></div>
+              <div>
+                <h3 class="title">SplitSwipe</h3>
+                <p class="tagline">Toggle Android split screen with a two-finger swipe.</p>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/splitswipe/releases/latest" target="_blank">Version 1.0.0</a>
+                  · Updated <time datetime="2026-12-15">2026-12-15</time>
+                </p>
+              </div>
+            </div>
+
+            <p>
+              Swipe up from the bottom edge with two fingers to put the current app in split screen.
+              Choose a second app, then repeat the gesture to go back to full screen.
+            </p>
+
+            <ul class="features">
+              <li><md-icon>settings_accessibility</md-icon><span><strong>Set up the gesture.</strong> Start <a href="https://shizuku.rikka.app/" target="_blank">Shizuku</a>, grant SplitSwipe access and turn on Split screen gesture. Keep Shizuku running.</span></li>
+              <li><md-icon>vibration</md-icon><span><strong>Optional haptics.</strong> Get a short vibration when the gesture triggers.</span></li>
+            </ul>
+
+            <md-chip-set class="tech">
+              <md-chip type="assist" label="Android 8+"></md-chip>
+              <md-chip type="assist" label="Shizuku"></md-chip>
+              <md-chip type="assist" label="No root"></md-chip>
+            </md-chip-set>
+
+            <div class="project-actions">
+              <md-button color="filled" href="https://github.com/draumaz/splitswipe" target="_blank">
+                <md-icon slot="icon">code</md-icon>
+                GitHub
+              </md-button>
+              <md-button color="outlined" href="https://github.com/draumaz/splitswipe/releases/latest" target="_blank">
+                <md-icon slot="icon">download</md-icon>
+                Latest release
+              </md-button>
+            </div>
+            <p class="credit">Gesture adapted from <a href="https://github.com/sameerasw/essentials" target="_blank">Essentials</a> by sameerasw (MIT).</p>
+          </div>
+
+          <svg class="split-gesture" viewBox="0 0 440 370" role="img" aria-label="Two fingers swipe up on a full-screen map. The map then shares the screen with a checklist.">
+            <defs>
+              <g id="split-phone">
+                <rect width="182" height="360" rx="34" fill="currentColor"/>
+                <rect x="7" y="7" width="168" height="346" rx="28" fill="var(--md-sys-color-surface)"/>
+                <circle cx="91" cy="19" r="4" fill="currentColor"/>
+                <path d="M63 342h56" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <g id="split-map" fill="none">
+                <path d="M-18 38L172 97M-4 126L166 4M64 -8L12 160M140 -5L100 160" stroke="var(--md-sys-color-surface)" stroke-width="10"/>
+                <path d="M34 112L48 70L99 86L114 40" stroke="var(--md-sys-color-primary)" stroke-width="6" stroke-linejoin="round"/>
+                <circle cx="34" cy="112" r="8" fill="var(--md-sys-color-primary)" stroke="var(--md-sys-color-surface)" stroke-width="3"/>
+                <path d="M114 52Q97 35 97 26a17 17 0 0 1 34 0Q131 35 114 52" fill="var(--accent)"/>
+                <circle cx="114" cy="26" r="6" fill="var(--md-sys-color-on-secondary)"/>
+              </g>
+              <g id="split-finger" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M0 68V0m-12 12L0 0l12 12"/>
+                <circle cy="86" r="11" fill="var(--md-sys-color-surface)"/>
+              </g>
+              <clipPath id="split-map-frame"><rect width="154" height="144" rx="17"/></clipPath>
+            </defs>
+            <g transform="translate(2 5)">
+              <use href="#split-phone"/>
+              <rect x="14" y="32" width="154" height="296" rx="17" fill="var(--md-sys-color-primary-container)"/>
+              <g transform="translate(14 32)" clip-path="url(#split-map-frame)"><use href="#split-map"/></g>
+              <use href="#split-finger" x="70" y="211"/>
+              <use href="#split-finger" x="112" y="211"/>
+            </g>
+            <path d="M201 185h38m-15-15 15 15-15 15" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="translate(256 5)">
+              <use href="#split-phone"/>
+              <g transform="translate(14 32)" clip-path="url(#split-map-frame)">
+                <rect width="154" height="144" fill="var(--md-sys-color-primary-container)"/>
+                <use href="#split-map"/>
+              </g>
+              <path d="M75 184h32" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <rect x="14" y="192" width="154" height="136" rx="17" fill="var(--md-sys-color-tertiary-container)"/>
+              <g fill="none" stroke="var(--md-sys-color-tertiary)" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M35 220l6 6 10-12M35 260l6 6 10-12" stroke-width="5"/>
+                <circle cx="43" cy="300" r="8" stroke-width="3"/>
+                <path d="M68 220h72M68 260h54M68 300h65" stroke-width="8"/>
+              </g>
+            </g>
+          </svg>
+        </md-card>
+
         <header class="section-header subsection-header">
           <h3 class="subheadline">More projects</h3>
           <p class="section-sub">Apps, tools and experiments across Android, Wear OS, Linux and Minecraft.</p>
@@ -402,24 +492,6 @@
             <div class="project-card-links">
               <a href="https://github.com/draumaz/artlock" target="_blank">GitHub</a>
               <a href="https://github.com/draumaz/artlock/releases/latest" target="_blank">Latest release</a>
-            </div>
-          </md-card>
-
-          <md-card type="filled" class="project-card" data-repo="draumaz/splitswipe">
-            <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>swipe_up</md-icon></div>
-              <div>
-                <h5 class="card-title">SplitSwipe</h5>
-                <p class="project-meta">
-                  <a href="https://github.com/draumaz/splitswipe/releases/latest" target="_blank">Version 1.0.0</a>
-                  · Updated <time datetime="2026-12-15">2026-12-15</time>
-                </p>
-              </div>
-            </div>
-            <p class="card-tagline">A rootless two-finger swipe-up split screen gesture for Pixels, powered by Shizuku.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/draumaz/splitswipe" target="_blank">GitHub</a>
-              <a href="https://github.com/draumaz/splitswipe/releases/latest" target="_blank">Latest release</a>
             </div>
           </md-card>
 
