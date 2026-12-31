@@ -551,13 +551,17 @@ main {
 }
 
 .lexeme-gallery > img {
-  display: none;
   grid-area: 1 / 1 / 4 / 2;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms var(--motion-effects), visibility 260ms;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
 }
 
 .lexeme-gallery label:has(:checked) + img {
-  display: block;
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
 }
 
 .lexeme-gallery label {
