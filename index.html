@@ -149,6 +149,79 @@
           </div>
           <div class="slides">
 
+        <!-- Kuda -->
+        <md-card type="filled" class="project project--primary" data-repo="draumaz/kuda">
+          <div class="project-body">
+            <div class="project-head">
+              <div class="project-icon project-icon--symbol"><md-icon>route</md-icon></div>
+              <div>
+                <h3 class="title">Kuda</h3>
+                <p class="tagline">A clean-room alternative to Google Maps Timeline that you host yourself.</p>
+                <p class="project-meta">Updated <time datetime="2026-12-27">2026-12-27</time></p>
+              </div>
+            </div>
+
+            <p>
+              Kuda taps into Google’s black-box location tracking through the public
+              APIs in Google Play services. Your Android phone sends location and activity
+              readings to your own server, where Kuda’s open-source code turns them into
+              trips and visits.
+            </p>
+
+            <ul class="features">
+              <li><md-icon>directions_walk</md-icon><span><strong>Follow a route</strong> by colour to see which stretches you walked, cycled or drove.</span></li>
+              <li><md-icon>location_on</md-icon><span><strong>Confirm a visit</strong> or pick a nearby place if Kuda guessed wrong. Give familiar stops your own names.</span></li>
+              <li><md-icon>map</md-icon><span><strong>Explore your history</strong> with a heatmap of frequent stops or a map that reveals areas as you visit them.</span></li>
+              <li><md-icon>swap_vert</md-icon><span><strong>Import Google Maps Timeline</strong> data or export a date range as GPX or GeoJSON.</span></li>
+            </ul>
+
+            <md-chip-set class="tech">
+              <md-chip type="assist" label="Kotlin"></md-chip>
+              <md-chip type="assist" label="Go"></md-chip>
+              <md-chip type="assist" label="SQLite"></md-chip>
+              <md-chip type="assist" label="MapLibre"></md-chip>
+            </md-chip-set>
+
+            <div class="project-actions">
+              <md-button color="filled" href="https://github.com/draumaz/kuda" target="_blank">
+                <md-icon slot="icon">code</md-icon>
+                GitHub
+              </md-button>
+              <md-button color="outlined" href="https://github.com/draumaz/kuda/releases/latest" target="_blank">
+                <md-icon slot="icon">download</md-icon>
+                Latest release
+              </md-button>
+              <md-button color="outlined" href="https://github.com/draumaz/kuda#quickstart-server" target="_blank">
+                <md-icon slot="icon">dns</md-icon>
+                Server setup
+              </md-button>
+            </div>
+          </div>
+
+          <figure class="kuda-gallery">
+            <img src="media/kuda/hero.webp" width="2172" height="724" alt="Kuda illustration of a route through a riverside town" loading="lazy" />
+            <div class="kuda-phones">
+              <a href="media/kuda/android-timeline.webp">
+                <img src="media/kuda/android-timeline.webp" width="810" height="1755" alt="Android timeline of a bike ride from the Eiffel Tower and a walk to the Louvre" loading="lazy" />
+              </a>
+              <a href="media/kuda/android-visit.webp">
+                <img src="media/kuda/android-visit.webp" width="810" height="1755" alt="Editing a visit with suggested places near the Eiffel Tower" loading="lazy" />
+              </a>
+              <a href="media/kuda/android-heatmap.webp">
+                <img src="media/kuda/android-heatmap.webp" width="810" height="1755" alt="Heatmap of frequent stops across Paris in dark mode" loading="lazy" />
+              </a>
+            </div>
+            <a href="media/kuda/web-timeline.webp">
+              <img src="media/kuda/web-timeline.webp" width="1690" height="884" alt="Web timeline with five stops along the Seine and cycling and walking routes" loading="lazy" />
+            </a>
+            <figcaption class="credit">
+              Sample trips in Paris. Maps by <a href="https://openfreemap.org/">OpenFreeMap</a> and
+              <a href="https://openmaptiles.org/">OpenMapTiles</a>.
+              Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
+            </figcaption>
+          </figure>
+        </md-card>
+
         <!-- Kuu -->
         <md-card type="filled" class="project project--primary" data-repo="draumaz/kuu">
           <div class="project-body">
@@ -302,77 +375,77 @@
           </div>
         </md-card>
 
-        <!-- Kuda -->
-        <md-card type="filled" class="project project--primary" data-repo="draumaz/kuda">
+        <!-- Pacepip -->
+        <md-card type="filled" class="project project--primary" data-repo="draumaz/pacepip">
           <div class="project-body">
             <div class="project-head">
-              <div class="project-icon project-icon--symbol"><md-icon>route</md-icon></div>
+              <div class="project-icon">
+                <img src="media/pacepip/pacepip.svg" alt="" width="80" height="80" />
+              </div>
               <div>
-                <h3 class="title">Kuda</h3>
-                <p class="tagline">A clean-room alternative to Google Maps Timeline that you host yourself.</p>
-                <p class="project-meta">Updated <time datetime="2026-12-27">2026-12-27</time></p>
+                <h3 class="title">Pacepip</h3>
+                <p class="tagline">Follow a Fitbit workout from your Pixel Watch on your Android phone.</p>
+                <p class="project-meta">Updated <time datetime="2026-12-31">2026-12-31</time></p>
               </div>
             </div>
 
             <p>
-              Kuda taps into Google’s black-box location tracking through the public
-              APIs in Google Play services. Your Android phone sends location and activity
-              readings to your own server, where Kuda’s open-source code turns them into
-              trips and visits.
+              Start a workout in Fitbit Exercise on your watch. Pacepip shows a timer on your
+              phone so you can check it without lifting your wrist. Tap the notification to open
+              the full-screen dashboard.
             </p>
 
             <ul class="features">
-              <li><md-icon>directions_walk</md-icon><span><strong>Follow a route</strong> by colour to see which stretches you walked, cycled or drove.</span></li>
-              <li><md-icon>location_on</md-icon><span><strong>Confirm a visit</strong> or pick a nearby place if Kuda guessed wrong. Give familiar stops your own names.</span></li>
-              <li><md-icon>map</md-icon><span><strong>Explore your history</strong> with a heatmap of frequent stops or a map that reveals areas as you visit them.</span></li>
-              <li><md-icon>swap_vert</md-icon><span><strong>Import Google Maps Timeline</strong> data or export a date range as GPX or GeoJSON.</span></li>
+              <li><md-icon>monitor_heart</md-icon><span><strong>Live readings.</strong> Swipe between the overview and individual readings such as heart rate, calories and Active Zone Minutes.</span></li>
+              <li><md-icon>timer</md-icon><span><strong>Status bar timer.</strong> On Android 16 or later, keep an eye on elapsed time while using other apps.</span></li>
+              <li><md-icon>watch</md-icon><span><strong>Watch setup.</strong> Install Pacepip on both devices. Allow notification access on the watch for the timer and enable Accessibility for Fitbit’s live readings.</span></li>
             </ul>
 
             <md-chip-set class="tech">
-              <md-chip type="assist" label="Kotlin"></md-chip>
-              <md-chip type="assist" label="Go"></md-chip>
-              <md-chip type="assist" label="SQLite"></md-chip>
-              <md-chip type="assist" label="MapLibre"></md-chip>
+              <md-chip type="assist" label="Android 14+"></md-chip>
+              <md-chip type="assist" label="Pixel Watch"></md-chip>
+              <md-chip type="assist" label="Fitbit"></md-chip>
             </md-chip-set>
 
             <div class="project-actions">
-              <md-button color="filled" href="https://github.com/draumaz/kuda" target="_blank">
+              <md-button color="filled" href="https://github.com/draumaz/pacepip" target="_blank">
                 <md-icon slot="icon">code</md-icon>
                 GitHub
               </md-button>
-              <md-button color="outlined" href="https://github.com/draumaz/kuda/releases/latest" target="_blank">
-                <md-icon slot="icon">download</md-icon>
-                Latest release
-              </md-button>
-              <md-button color="outlined" href="https://github.com/draumaz/kuda#quickstart-server" target="_blank">
-                <md-icon slot="icon">dns</md-icon>
-                Server setup
+              <md-button color="outlined" href="https://github.com/draumaz/pacepip/blob/main/docs/development.md#build-and-install" target="_blank">
+                <md-icon slot="icon">build</md-icon>
+                Build and install
               </md-button>
             </div>
+            <p class="credit">Screenshots use sample data. Try Preview workout on your phone to explore the dashboard.</p>
           </div>
 
-          <figure class="kuda-gallery">
-            <img src="media/kuda/hero.webp" width="2172" height="724" alt="Kuda illustration of a route through a riverside town" loading="lazy" />
-            <div class="kuda-phones">
-              <a href="media/kuda/android-timeline.webp">
-                <img src="media/kuda/android-timeline.webp" width="810" height="1755" alt="Android timeline of a bike ride from the Eiffel Tower and a walk to the Louvre" loading="lazy" />
-              </a>
-              <a href="media/kuda/android-visit.webp">
-                <img src="media/kuda/android-visit.webp" width="810" height="1755" alt="Editing a visit with suggested places near the Eiffel Tower" loading="lazy" />
-              </a>
-              <a href="media/kuda/android-heatmap.webp">
-                <img src="media/kuda/android-heatmap.webp" width="810" height="1755" alt="Heatmap of frequent stops across Paris in dark mode" loading="lazy" />
-              </a>
-            </div>
-            <a href="media/kuda/web-timeline.webp">
-              <img src="media/kuda/web-timeline.webp" width="1690" height="884" alt="Web timeline with five stops along the Seine and cycling and walking routes" loading="lazy" />
-            </a>
-            <figcaption class="credit">
-              Sample trips in Paris. Maps by <a href="https://openfreemap.org/">OpenFreeMap</a> and
-              <a href="https://openmaptiles.org/">OpenMapTiles</a>.
-              Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
-            </figcaption>
-          </figure>
+          <div class="screenshot-gallery screenshot-gallery--four" role="group" aria-label="Pacepip screenshots">
+            <label>
+              <input type="radio" name="pacepip-view" checked />
+              <img src="media/pacepip/dashboard.webp" width="713" height="1600" alt="" loading="lazy" />
+              Run
+            </label>
+            <img src="media/pacepip/dashboard.webp" width="713" height="1600" alt="Running dashboard showing heart rate, distance, calories, pace and elapsed time" loading="lazy" />
+            <label>
+              <input type="radio" name="pacepip-view" />
+              <img src="media/pacepip/chip.webp" width="713" height="1600" alt="" loading="lazy" />
+              Timer
+            </label>
+            <img src="media/pacepip/chip.webp" width="713" height="1600" alt="Workout timer beside the clock in the Android status bar" loading="lazy" />
+            <label>
+              <input type="radio" name="pacepip-view" />
+              <img src="media/pacepip/expanded.webp" width="713" height="1600" alt="" loading="lazy" />
+              Stats
+            </label>
+            <img src="media/pacepip/expanded.webp" width="713" height="1600" alt="Expanded timer showing heart rate and distance over the home screen" loading="lazy" />
+            <label>
+              <input type="radio" name="pacepip-view" />
+              <img src="media/pacepip/live-update.webp" width="713" height="1600" alt="" loading="lazy" />
+              Shade
+            </label>
+            <img src="media/pacepip/live-update.webp" width="713" height="1600" alt="Fitbit workout Live Update below the Android quick settings tiles" loading="lazy" />
+          </div>
         </md-card>
 
         <!-- SplitSwipe -->
@@ -488,79 +561,6 @@
           </div>
         </md-card>
 
-        <!-- Pacepip -->
-        <md-card type="filled" class="project project--primary" data-repo="draumaz/pacepip">
-          <div class="project-body">
-            <div class="project-head">
-              <div class="project-icon">
-                <img src="media/pacepip/pacepip.svg" alt="" width="80" height="80" />
-              </div>
-              <div>
-                <h3 class="title">Pacepip</h3>
-                <p class="tagline">Follow a Fitbit workout from your Pixel Watch on your Android phone.</p>
-                <p class="project-meta">Updated <time datetime="2026-12-31">2026-12-31</time></p>
-              </div>
-            </div>
-
-            <p>
-              Start a workout in Fitbit Exercise on your watch. Pacepip shows a timer on your
-              phone so you can check it without lifting your wrist. Tap the notification to open
-              the full-screen dashboard.
-            </p>
-
-            <ul class="features">
-              <li><md-icon>monitor_heart</md-icon><span><strong>Live readings.</strong> Swipe between the overview and individual readings such as heart rate, calories and Active Zone Minutes.</span></li>
-              <li><md-icon>timer</md-icon><span><strong>Status bar timer.</strong> On Android 16 or later, keep an eye on elapsed time while using other apps.</span></li>
-              <li><md-icon>watch</md-icon><span><strong>Watch setup.</strong> Install Pacepip on both devices. Allow notification access on the watch for the timer and enable Accessibility for Fitbit’s live readings.</span></li>
-            </ul>
-
-            <md-chip-set class="tech">
-              <md-chip type="assist" label="Android 14+"></md-chip>
-              <md-chip type="assist" label="Pixel Watch"></md-chip>
-              <md-chip type="assist" label="Fitbit"></md-chip>
-            </md-chip-set>
-
-            <div class="project-actions">
-              <md-button color="filled" href="https://github.com/draumaz/pacepip" target="_blank">
-                <md-icon slot="icon">code</md-icon>
-                GitHub
-              </md-button>
-              <md-button color="outlined" href="https://github.com/draumaz/pacepip/blob/main/docs/development.md#build-and-install" target="_blank">
-                <md-icon slot="icon">build</md-icon>
-                Build and install
-              </md-button>
-            </div>
-            <p class="credit">Screenshots use sample data. Try Preview workout on your phone to explore the dashboard.</p>
-          </div>
-
-          <div class="screenshot-gallery screenshot-gallery--four" role="group" aria-label="Pacepip screenshots">
-            <label>
-              <input type="radio" name="pacepip-view" checked />
-              <img src="media/pacepip/dashboard.webp" width="713" height="1600" alt="" loading="lazy" />
-              Run
-            </label>
-            <img src="media/pacepip/dashboard.webp" width="713" height="1600" alt="Running dashboard showing heart rate, distance, calories, pace and elapsed time" loading="lazy" />
-            <label>
-              <input type="radio" name="pacepip-view" />
-              <img src="media/pacepip/chip.webp" width="713" height="1600" alt="" loading="lazy" />
-              Timer
-            </label>
-            <img src="media/pacepip/chip.webp" width="713" height="1600" alt="Workout timer beside the clock in the Android status bar" loading="lazy" />
-            <label>
-              <input type="radio" name="pacepip-view" />
-              <img src="media/pacepip/expanded.webp" width="713" height="1600" alt="" loading="lazy" />
-              Stats
-            </label>
-            <img src="media/pacepip/expanded.webp" width="713" height="1600" alt="Expanded timer showing heart rate and distance over the home screen" loading="lazy" />
-            <label>
-              <input type="radio" name="pacepip-view" />
-              <img src="media/pacepip/live-update.webp" width="713" height="1600" alt="" loading="lazy" />
-              Shade
-            </label>
-            <img src="media/pacepip/live-update.webp" width="713" height="1600" alt="Fitbit workout Live Update below the Android quick settings tiles" loading="lazy" />
-          </div>
-        </md-card>
-
           </div>
         </section>
 
@@ -571,42 +571,6 @@
 
         <h4 class="category-title">Android</h4>
         <div class="project-grid">
-          <md-card type="filled" class="project-card" data-repo="draumaz/kestrel">
-            <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>forum</md-icon></div>
-              <div>
-                <h5 class="card-title">Kestrel</h5>
-                <p class="project-meta">
-                  <a href="https://github.com/draumaz/kestrel/releases/latest" target="_blank">Version 1.0.0</a>
-                  · Updated <time datetime="2026-12-15">2026-12-15</time>
-                </p>
-              </div>
-            </div>
-            <p class="card-tagline">A Reddit client that ranks posts on your phone and explains why each one appears in your For You feed.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/draumaz/kestrel" target="_blank">GitHub</a>
-              <a href="https://github.com/draumaz/kestrel/releases/latest" target="_blank">Latest release</a>
-            </div>
-          </md-card>
-
-          <md-card type="filled" class="project-card" data-repo="draumaz/sustenance">
-            <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>nutrition</md-icon></div>
-              <div>
-                <h5 class="card-title">Sustenance</h5>
-                <p class="project-meta">
-                  <a href="https://github.com/draumaz/sustenance/releases/latest" target="_blank">Version 1.9.8</a>
-                  · Updated <time datetime="2026-12-15">2026-12-15</time>
-                </p>
-              </div>
-            </div>
-            <p class="card-tagline">A private, offline nutrition summary powered by Health Connect.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/draumaz/sustenance" target="_blank">GitHub</a>
-              <a href="https://github.com/draumaz/sustenance/releases/latest" target="_blank">Latest release</a>
-            </div>
-          </md-card>
-
           <md-card type="filled" class="project-card" data-repo="draumaz/artlock">
             <div class="project-card-head">
               <div class="project-card-icon"><md-icon>album</md-icon></div>
@@ -622,60 +586,6 @@
             <div class="project-card-links">
               <a href="https://github.com/draumaz/artlock" target="_blank">GitHub</a>
               <a href="https://github.com/draumaz/artlock/releases/latest" target="_blank">Latest release</a>
-            </div>
-          </md-card>
-
-          <md-card type="filled" class="project-card" data-repo="draumaz/twopane">
-            <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>menu_book</md-icon></div>
-              <div>
-                <h5 class="card-title">TwoPane</h5>
-                <p class="project-meta">
-                  <a href="https://github.com/draumaz/twopane/releases/latest" target="_blank">Version 1.0.0</a>
-                  · Updated <time datetime="2026-12-15">2026-12-15</time>
-                </p>
-              </div>
-            </div>
-            <p class="card-tagline">An e-reader built for the Surface Duo and wide foldables, where the hinge is the spine.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/draumaz/twopane" target="_blank">GitHub</a>
-              <a href="https://github.com/draumaz/twopane/releases/latest" target="_blank">Latest release</a>
-            </div>
-          </md-card>
-
-          <md-card type="filled" class="project-card" data-repo="draumaz/nickel">
-            <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>savings</md-icon></div>
-              <div>
-                <h5 class="card-title">Nickel</h5>
-                <p class="project-meta">
-                  <a href="https://github.com/draumaz/nickel/releases/latest" target="_blank">Version 1.0.3</a>
-                  · Updated <time datetime="2026-12-15">2026-12-15</time>
-                </p>
-              </div>
-            </div>
-            <p class="card-tagline">A cozy expense tracker for Android that never goes online.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/draumaz/nickel" target="_blank">GitHub</a>
-              <a href="https://github.com/draumaz/nickel/releases/latest" target="_blank">Latest release</a>
-            </div>
-          </md-card>
-
-          <md-card type="filled" class="project-card" data-repo="draumaz/hidenav">
-            <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>visibility_off</md-icon></div>
-              <div>
-                <h5 class="card-title">HideNav</h5>
-                <p class="project-meta">
-                  <a href="https://github.com/draumaz/hidenav/releases/latest" target="_blank">Version 1.0.3</a>
-                  · Updated <time datetime="2026-12-15">2026-12-15</time>
-                </p>
-              </div>
-            </div>
-            <p class="card-tagline">Hides the gesture navigation pill on Pixel phones without root, using Shizuku.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/draumaz/hidenav" target="_blank">GitHub</a>
-              <a href="https://github.com/draumaz/hidenav/releases/latest" target="_blank">Latest release</a>
             </div>
           </md-card>
 
@@ -697,6 +607,24 @@
             </div>
           </md-card>
 
+          <md-card type="filled" class="project-card" data-repo="draumaz/hidenav">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>visibility_off</md-icon></div>
+              <div>
+                <h5 class="card-title">HideNav</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/hidenav/releases/latest" target="_blank">Version 1.0.3</a>
+                  · Updated <time datetime="2026-12-15">2026-12-15</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">Hides the gesture navigation pill on Pixel phones without root, using Shizuku.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/hidenav" target="_blank">GitHub</a>
+              <a href="https://github.com/draumaz/hidenav/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
           <md-card type="filled" class="project-card" data-repo="draumaz/ibble">
             <div class="project-card-head">
               <div class="project-card-icon"><md-icon>draw</md-icon></div>
@@ -711,71 +639,76 @@
               <a href="ibble/#building">How to build</a>
             </div>
           </md-card>
-        </div>
 
-        <h4 class="category-title">Wear OS</h4>
-        <div class="project-grid">
-          <md-card type="filled" class="project-card" data-repo="draumaz/adbtile">
+          <md-card type="filled" class="project-card" data-repo="draumaz/kestrel">
             <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>developer_mode</md-icon></div>
+              <div class="project-card-icon"><md-icon>forum</md-icon></div>
               <div>
-                <h5 class="card-title">ADB Tile</h5>
+                <h5 class="card-title">Kestrel</h5>
                 <p class="project-meta">
-                  <a href="https://github.com/draumaz/adbtile/releases/latest" target="_blank">Version 1.0.0</a>
+                  <a href="https://github.com/draumaz/kestrel/releases/latest" target="_blank">Version 1.0.0</a>
                   · Updated <time datetime="2026-12-15">2026-12-15</time>
                 </p>
               </div>
             </div>
-            <p class="card-tagline">A Wear OS tile with one big button that turns wireless debugging on and off.</p>
+            <p class="card-tagline">A Reddit client that ranks posts on your phone and explains why each one appears in your For You feed.</p>
             <div class="project-card-links">
-              <a href="https://github.com/draumaz/adbtile" target="_blank">GitHub</a>
-              <a href="https://github.com/draumaz/adbtile/releases/latest" target="_blank">Latest release</a>
+              <a href="https://github.com/draumaz/kestrel" target="_blank">GitHub</a>
+              <a href="https://github.com/draumaz/kestrel/releases/latest" target="_blank">Latest release</a>
             </div>
           </md-card>
 
-          <md-card type="filled" class="project-card" data-repo="draumaz/flick">
+          <md-card type="filled" class="project-card" data-repo="draumaz/nickel">
             <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>gesture</md-icon></div>
+              <div class="project-card-icon"><md-icon>savings</md-icon></div>
               <div>
-                <h5 class="card-title">Flick</h5>
-                <p class="project-meta">Updated <time datetime="2026-12-15">2026-12-15</time></p>
-              </div>
-            </div>
-            <p class="card-tagline">Pixel Watch 3 wrist and double-pinch gestures backported to the Pixel Watch 2.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/draumaz/flick" target="_blank">GitHub</a>
-            </div>
-          </md-card>
-
-          <md-card type="filled" class="project-card" data-repo="draumaz/snapswitch">
-            <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>lightbulb</md-icon></div>
-              <div>
-                <h5 class="card-title">snapswitch</h5>
-                <p class="project-meta">Updated <time datetime="2026-12-15">2026-12-15</time></p>
-              </div>
-            </div>
-            <p class="card-tagline">Point at a Home Assistant device and snap your fingers to switch it, from Wear OS.</p>
-            <div class="project-card-links">
-              <a href="https://github.com/draumaz/snapswitch" target="_blank">GitHub</a>
-            </div>
-          </md-card>
-
-          <md-card type="filled" class="project-card" data-repo="draumaz/wearos-expandnotif">
-            <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>notifications_active</md-icon></div>
-              <div>
-                <h5 class="card-title">wearos-expandnotif</h5>
+                <h5 class="card-title">Nickel</h5>
                 <p class="project-meta">
-                  <a href="https://github.com/draumaz/wearos-expandnotif/releases/latest" target="_blank">Version 1.0.0</a>
+                  <a href="https://github.com/draumaz/nickel/releases/latest" target="_blank">Version 1.0.3</a>
                   · Updated <time datetime="2026-12-15">2026-12-15</time>
                 </p>
               </div>
             </div>
-            <p class="card-tagline">Opens new Wear OS notifications full screen, even while you're inside an app.</p>
+            <p class="card-tagline">A cozy expense tracker for Android that never goes online.</p>
             <div class="project-card-links">
-              <a href="https://github.com/draumaz/wearos-expandnotif" target="_blank">GitHub</a>
-              <a href="https://github.com/draumaz/wearos-expandnotif/releases/latest" target="_blank">Latest release</a>
+              <a href="https://github.com/draumaz/nickel" target="_blank">GitHub</a>
+              <a href="https://github.com/draumaz/nickel/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card" data-repo="draumaz/sustenance">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>nutrition</md-icon></div>
+              <div>
+                <h5 class="card-title">Sustenance</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/sustenance/releases/latest" target="_blank">Version 1.9.8</a>
+                  · Updated <time datetime="2026-12-15">2026-12-15</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">A private, offline nutrition summary powered by Health Connect.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/sustenance" target="_blank">GitHub</a>
+              <a href="https://github.com/draumaz/sustenance/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card" data-repo="draumaz/twopane">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>menu_book</md-icon></div>
+              <div>
+                <h5 class="card-title">TwoPane</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/twopane/releases/latest" target="_blank">Version 1.0.0</a>
+                  · Updated <time datetime="2026-12-15">2026-12-15</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">An e-reader built for the Surface Duo and wide foldables, where the hinge is the spine.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/twopane" target="_blank">GitHub</a>
+              <a href="https://github.com/draumaz/twopane/releases/latest" target="_blank">Latest release</a>
             </div>
           </md-card>
         </div>
@@ -854,22 +787,25 @@
           </md-card>
         </div>
 
-        <h4 class="category-title">Surface Duo &amp; Android platform</h4>
+        <h4 class="category-title">Minecraft: Java Edition</h4>
         <div class="project-grid">
-          <md-card type="filled" class="project-card" data-repo="draumaz/kernel_microsoft_surfaceduo">
+          <md-card type="filled" class="project-card" data-repo="draumaz/jaffamod">
             <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>memory</md-icon></div>
+              <div class="project-card-icon"><md-icon>cookie</md-icon></div>
               <div>
-                <h5 class="card-title">kernel_microsoft_surfaceduo</h5>
-                <p class="project-meta">Updated <time datetime="2026-12-15">2026-12-15</time></p>
+                <h5 class="card-title">jaffamod</h5>
+                <p class="project-meta">Updated <time datetime="2026-10-29">2026-10-29</time></p>
               </div>
             </div>
-            <p class="card-tagline">Actively maintained and optimized kernel sources for the Surface Duo 1, on the 4.14 and 5.4 branches.</p>
+            <p class="card-tagline">My Jaffa Cake mod from 2012, ported to Minecraft 26.3</p>
             <div class="project-card-links">
-              <a href="https://github.com/draumaz/kernel_microsoft_surfaceduo" target="_blank">GitHub</a>
+              <a href="https://github.com/draumaz/jaffamod" target="_blank">GitHub</a>
             </div>
           </md-card>
+        </div>
 
+        <h4 class="category-title">Surface Duo &amp; Android platform</h4>
+        <div class="project-grid">
           <md-card type="filled" class="project-card" data-repo="draumaz/DuoPivot">
             <div class="project-card-head">
               <div class="project-card-icon"><md-icon>devices_fold</md-icon></div>
@@ -882,6 +818,20 @@
             <div class="project-card-links">
               <a href="https://github.com/draumaz/DuoPivot" target="_blank">GitHub</a>
               <a href="duopivot/">ROM integration</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card" data-repo="draumaz/kernel_microsoft_surfaceduo">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>memory</md-icon></div>
+              <div>
+                <h5 class="card-title">kernel_microsoft_surfaceduo</h5>
+                <p class="project-meta">Updated <time datetime="2026-12-15">2026-12-15</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Actively maintained and optimized kernel sources for the Surface Duo 1, on the 4.14 and 5.4 branches.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/kernel_microsoft_surfaceduo" target="_blank">GitHub</a>
             </div>
           </md-card>
 
@@ -929,19 +879,69 @@
           </md-card>
         </div>
 
-        <h4 class="category-title">Minecraft: Java Edition</h4>
+        <h4 class="category-title">Wear OS</h4>
         <div class="project-grid">
-          <md-card type="filled" class="project-card" data-repo="draumaz/jaffamod">
+          <md-card type="filled" class="project-card" data-repo="draumaz/adbtile">
             <div class="project-card-head">
-              <div class="project-card-icon"><md-icon>cookie</md-icon></div>
+              <div class="project-card-icon"><md-icon>developer_mode</md-icon></div>
               <div>
-                <h5 class="card-title">jaffamod</h5>
-                <p class="project-meta">Updated <time datetime="2026-10-29">2026-10-29</time></p>
+                <h5 class="card-title">ADB Tile</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/adbtile/releases/latest" target="_blank">Version 1.0.0</a>
+                  · Updated <time datetime="2026-12-15">2026-12-15</time>
+                </p>
               </div>
             </div>
-            <p class="card-tagline">My Jaffa Cake mod from 2012, ported to Minecraft 26.3</p>
+            <p class="card-tagline">A Wear OS tile with one big button that turns wireless debugging on and off.</p>
             <div class="project-card-links">
-              <a href="https://github.com/draumaz/jaffamod" target="_blank">GitHub</a>
+              <a href="https://github.com/draumaz/adbtile" target="_blank">GitHub</a>
+              <a href="https://github.com/draumaz/adbtile/releases/latest" target="_blank">Latest release</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card" data-repo="draumaz/flick">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>gesture</md-icon></div>
+              <div>
+                <h5 class="card-title">Flick</h5>
+                <p class="project-meta">Updated <time datetime="2026-12-15">2026-12-15</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Pixel Watch 3 wrist and double-pinch gestures backported to the Pixel Watch 2.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/flick" target="_blank">GitHub</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card" data-repo="draumaz/snapswitch">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>lightbulb</md-icon></div>
+              <div>
+                <h5 class="card-title">snapswitch</h5>
+                <p class="project-meta">Updated <time datetime="2026-12-15">2026-12-15</time></p>
+              </div>
+            </div>
+            <p class="card-tagline">Point at a Home Assistant device and snap your fingers to switch it, from Wear OS.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/snapswitch" target="_blank">GitHub</a>
+            </div>
+          </md-card>
+
+          <md-card type="filled" class="project-card" data-repo="draumaz/wearos-expandnotif">
+            <div class="project-card-head">
+              <div class="project-card-icon"><md-icon>notifications_active</md-icon></div>
+              <div>
+                <h5 class="card-title">wearos-expandnotif</h5>
+                <p class="project-meta">
+                  <a href="https://github.com/draumaz/wearos-expandnotif/releases/latest" target="_blank">Version 1.0.0</a>
+                  · Updated <time datetime="2026-12-15">2026-12-15</time>
+                </p>
+              </div>
+            </div>
+            <p class="card-tagline">Opens new Wear OS notifications full screen, even while you're inside an app.</p>
+            <div class="project-card-links">
+              <a href="https://github.com/draumaz/wearos-expandnotif" target="_blank">GitHub</a>
+              <a href="https://github.com/draumaz/wearos-expandnotif/releases/latest" target="_blank">Latest release</a>
             </div>
           </md-card>
         </div>
