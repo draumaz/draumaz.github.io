@@ -1,12 +1,12 @@
 [
-  { "repo": "fastfetch-cli/fastfetch", "number": 180, "merged": "2022-06-17", "title": "Add Alpine Linux logos" },
-  { "repo": "fastfetch-cli/fastfetch", "number": 340, "merged": "2022-11-24", "title": "add CRUX logo" },
-  { "repo": "fastfetch-cli/fastfetch", "number": 160, "merged": "2022-05-15", "title": "Add Devuan logo" },
-  { "repo": "fastfetch-cli/fastfetch", "number": 244, "merged": "2022-09-20", "title": "Add FreeBSD logo" },
-  { "repo": "fastfetch-cli/fastfetch", "number": 207, "merged": "2022-08-02", "title": "Add KISS Linux logo" },
-  { "repo": "fastfetch-cli/fastfetch", "number": 164, "merged": "2022-05-23", "title": "Add Rocky Linux logo" },
-  { "repo": "alan7383/kittytune", "number": 129, "merged": "2026-12-08", "title": "feat(player): show bottom sheet artist picker for multi-artist tracks" },
-  { "repo": "alba4k/albafetch", "number": 19, "merged": "2022-07-18", "title": "Fix compile failure on macOS" },
-  { "repo": "alan7383/kittytune", "number": 130, "merged": "2026-12-08", "title": "fix(ui): remove pull-to-refresh container background and fit side player controls above fold" },
-  { "repo": "artemnikonov/hpengine", "number": 58, "merged": "2026-12-31", "title": "Use the HPEngine name and shield icon on Android" }
+  { "repo": "artemnikonov/hpengine", "number": 58, "merged": "2026-12-31T09:10:33Z", "title": "Use the HPEngine name and shield icon on Android" },
+  { "repo": "alan7383/kittytune", "number": 129, "merged": "2026-12-08T15:04:49Z", "title": "feat(player): show bottom sheet artist picker for multi-artist tracks" },
+  { "repo": "alan7383/kittytune", "number": 130, "merged": "2026-12-08T15:04:44Z", "title": "fix(ui): remove pull-to-refresh container background and fit side player controls above fold" },
+  { "repo": "fastfetch-cli/fastfetch", "number": 340, "merged": "2022-11-24T13:12:08Z", "title": "add CRUX logo" },
+  { "repo": "fastfetch-cli/fastfetch", "number": 244, "merged": "2022-09-20T07:47:04Z", "title": "Add FreeBSD logo" },
+  { "repo": "fastfetch-cli/fastfetch", "number": 207, "merged": "2022-08-02T13:14:42Z", "title": "Add KISS Linux logo" },
+  { "repo": "alba4k/albafetch", "number": 19, "merged": "2022-07-18T17:33:08Z", "title": "Fix compile failure on macOS" },
+  { "repo": "fastfetch-cli/fastfetch", "number": 180, "merged": "2022-06-17T08:44:54Z", "title": "Add Alpine Linux logos" },
+  { "repo": "fastfetch-cli/fastfetch", "number": 164, "merged": "2022-05-23T10:34:06Z", "title": "Add Rocky Linux logo" },
+  { "repo": "fastfetch-cli/fastfetch", "number": 160, "merged": "2022-05-15T21:46:56Z", "title": "Add Devuan logo" }
 ]

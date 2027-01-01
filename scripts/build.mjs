@@ -145,7 +145,8 @@ function pullRequestRow({ repo, number, title, merged }) {
 }
 
 function buildLandingPage() {
-  const prs = JSON.parse(readFileSync(join(contentDir, "merged-prs.json"), "utf8"));
+  const prs = JSON.parse(readFileSync(join(contentDir, "merged-prs.json"), "utf8"))
+    .sort((a, b) => Date.parse(b.merged) - Date.parse(a.merged));
   const version = (file) => createHash("sha256").update(readFileSync(join(root, file))).digest("hex").slice(0, 12);
   let html = readFileSync(join(root, "index.html"), "utf8")
     .replace("{{prCount}}", prs.length)
